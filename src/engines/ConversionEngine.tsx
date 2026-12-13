@@ -222,7 +222,7 @@ export function ConversionEngine({ tool }: ConversionEngineProps) {
         {/* Input / Swap / Output Grid */}
         <div className="grid grid-cols-1 lg:grid-cols-[1fr_auto_1fr] items-stretch gap-4">
           {/* From Card */}
-          <div className="glass p-4 sm:p-5 space-y-3">
+          <div className="glass p-4 sm:p-5 space-y-3 min-w-0">
             <div className="flex items-center justify-between">
               <label
                 htmlFor="fk-conv-input"
@@ -277,7 +277,7 @@ export function ConversionEngine({ tool }: ConversionEngineProps) {
           </div>
 
           {/* To Card */}
-          <div className="glass p-4 sm:p-5 space-y-3">
+          <div className="glass p-4 sm:p-5 space-y-3 min-w-0">
             <div className="flex items-center justify-between">
               <span className="text-xs font-semibold uppercase tracking-wider fk-text-muted">
                 To

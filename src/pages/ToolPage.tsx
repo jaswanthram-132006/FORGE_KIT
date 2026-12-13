@@ -63,33 +63,33 @@ export function ToolPage({
         aria-label="Breadcrumb"
         className="flex flex-wrap items-center gap-2 text-xs sm:text-sm fk-text-secondary"
       >
-        <Link to="/" className="glass-pill px-3.5 py-1.5 hover:fk-text-primary">
+        <Link to="/" className="glass-pill px-3.5 py-1.5 min-h-[44px] inline-flex items-center hover:fk-text-primary">
           Home
         </Link>
-        <ChevronRight className="w-4 h-4 opacity-60" aria-hidden="true" />
+        <ChevronRight className="w-4 h-4 opacity-60 shrink-0" aria-hidden="true" />
         {category && (
           <>
             <Link
               to={`/category/${category.id}`}
-              className="glass-pill px-3.5 py-1.5 hover:fk-text-primary"
+              className="glass-pill px-3.5 py-1.5 min-h-[44px] inline-flex items-center hover:fk-text-primary"
             >
               {category.shortName}
             </Link>
-            <ChevronRight className="w-4 h-4 opacity-60" aria-hidden="true" />
+            <ChevronRight className="w-4 h-4 opacity-60 shrink-0" aria-hidden="true" />
           </>
         )}
-        <span className="glass-pill fk-active-surface px-3.5 py-1.5 font-medium">
+        <span className="glass-pill fk-active-surface px-3.5 py-1.5 min-h-[44px] inline-flex items-center font-medium max-w-full truncate">
           {tool.name}
         </span>
       </nav>
 
       {/* Tool Header Card */}
-      <header className="glass p-6 sm:p-8 flex flex-col lg:flex-row lg:items-center justify-between gap-5">
-        <div className="flex items-start gap-4">
+      <header className="glass p-5 sm:p-8 flex flex-col lg:flex-row lg:items-center justify-between gap-5">
+        <div className="flex items-start gap-4 min-w-0">
           <div className="glass-pill w-14 h-14 flex items-center justify-center shrink-0 fk-icon-accent">
             <DynamicIcon name={tool.icon} className="w-7 h-7" />
           </div>
-          <div className="space-y-2">
+          <div className="space-y-2 min-w-0">
             <h1 className="font-display text-2xl sm:text-3xl font-bold fk-text-primary">
               {tool.name}
             </h1>
@@ -146,7 +146,7 @@ export function ToolPage({
           >
             Related Tools
           </h2>
-          <div className="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-4">
+          <div className="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-3 gap-4">
             {relatedTools.map((related) => (
               <ToolCard
                 key={related.id}

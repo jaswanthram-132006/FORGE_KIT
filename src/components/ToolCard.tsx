@@ -14,11 +14,11 @@ export function ToolCard({ tool, isFavorite, onToggleFavorite }: ToolCardProps) 
   const category = getCategoryById(tool.category);
 
   return (
-    <div className="glass-interactive group relative flex flex-col justify-between p-5">
+    <div className="glass-interactive group relative flex flex-col justify-between p-5 min-w-0 overflow-hidden">
       <div className="flex items-start justify-between gap-3">
         <Link
           to={`/tool/${tool.slug}`}
-          className="flex items-center gap-3 min-w-0 flex-1 rounded-2xl"
+          className="flex items-center gap-3 min-w-0 flex-1 min-h-[44px] rounded-2xl"
         >
           <div className="glass-pill w-11 h-11 flex items-center justify-center shrink-0 fk-icon-accent">
             <DynamicIcon name={tool.icon} className="w-5 h-5" />

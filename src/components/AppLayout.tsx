@@ -1,6 +1,6 @@
 import { useEffect, useState, type ReactNode } from 'react';
 import { NavLink, Link, useLocation } from 'react-router-dom';
-import { Home, LayoutGrid, Search, ShieldCheck, Sparkles, X } from 'lucide-react';
+import { Home, LayoutGrid, Menu, Search, ShieldCheck, Sparkles, X } from 'lucide-react';
 import { CATEGORIES, getToolsByCategory, TOOLS } from '@/registry';
 import type { Theme } from '@/hooks/useTheme';
 import { useCommandPalette } from '@/context/CommandPaletteContext';
@@ -22,18 +22,85 @@ export function AppLayout({
   favoriteCount
 }: AppLayoutProps) {
   const { openPalette } = useCommandPalette();
-  const [mobileCategoriesOpen, setMobileCategoriesOpen] = useState(false);
+  const [drawerOpen, setDrawerOpen] = useState(false);
   const location = useLocation();
 
   useEffect(() => {
-    setMobileCategoriesOpen(false);
+    setDrawerOpen(false);
   }, [location.pathname]);
+
+  useEffect(() => {
+    if (!drawerOpen) return;
+    const handleKeyDown = (event: KeyboardEvent) => {
+      if (event.key === 'Escape') {
+        setDrawerOpen(false);
+      }
+    };
+    window.addEventListener('keydown', handleKeyDown);
+    return () => window.removeEventListener('keydown', handleKeyDown);
+  }, [drawerOpen]);
 
   const isMac =
     typeof navigator !== 'undefined' && /Mac|iPhone|iPad|iPod/i.test(navigator.platform);
 
+  const renderNavLinks = () => (
+    <>
+      <NavLink
+        to="/"
+        end
+        className={({ isActive }) =>
+          `flex items-center justify-between px-3.5 py-2.5 min-h-[44px] rounded-full text-sm font-medium transition-all duration-300 border ${
+            isActive
+              ? 'fk-active-surface font-semibold'
+              : 'border-transparent fk-text-secondary hover:bg-black/5 dark:hover:bg-white/5 hover:text-obsidian dark:hover:text-[#F5F5F5]'
+          }`
+        }
+      >
+        <span className="inline-flex items-center gap-2.5 min-w-0">
+          <Home className="w-4 h-4 shrink-0 fk-icon-accent" />
+          <span className="truncate">Workspace Home</span>
+        </span>
+        <span className="glass-pill px-2.5 py-0.5 text-[11px] font-semibold shrink-0">
+          {TOOLS.length}
+        </span>
+      </NavLink>
+
+      <div className="pt-4 pb-1.5 px-3 text-[11px] font-semibold uppercase tracking-wider fk-text-muted">
+        Toolboxes (7)
+      </div>
+
+      {CATEGORIES.map((category) => {
+        const count = getToolsByCategory(category.id).length;
+        return (
+          <NavLink
+            key={category.id}
+            to={`/category/${category.id}`}
+            className={({ isActive }) =>
+              `flex items-center justify-between px-3.5 py-2.5 min-h-[44px] rounded-full text-sm font-medium transition-all duration-300 border ${
+                isActive
+                  ? 'fk-active-surface font-semibold'
+                  : 'border-transparent fk-text-secondary hover:bg-black/5 dark:hover:bg-white/5 hover:text-obsidian dark:hover:text-[#F5F5F5]'
+              }`
+            }
+          >
+            <span className="inline-flex items-center gap-2.5 min-w-0">
+              <DynamicIcon
+                name={category.icon}
+                className="w-4 h-4 shrink-0 fk-icon-accent"
+              />
+              <span className="truncate">{category.shortName}</span>
+            </span>
+            <span className="glass-pill px-2.5 py-0.5 text-[11px] font-semibold shrink-0">
+              {count}
+            </span>
+          </NavLink>
+        );
+      })}
+    </>
+  );
+
   return (
-    <div className="fk-canvas">
+    <div className="fk-canvas overflow-x-hidden">
       {/* Skip to main content link for keyboard & screen reader users */}
       <a
         href="#main-content"
@@ -49,30 +116,43 @@ export function AppLayout({
         <div className="fk-blob fk-blob-three" />
       </div>
 
-      {/* Mobile Top Glass Bar */}
-      <header className="lg:hidden sticky top-0 z-30 px-3 pt-3">
-        <div className="glass px-4 py-2.5 flex items-center justify-between gap-3">
-          <Link to="/" aria-label="ForgeKit Home" className="rounded-xl">
-            <ForgeKitLogo size="sm" />
-          </Link>
-          <div className="flex items-center gap-2">
+      {/* Mobile & Tablet Sticky Compact Top Bar (< 1024px) */}
+      <header className="lg:hidden sticky top-0 z-30 px-3 sm:px-6 pt-3">
+        <div className="glass px-3 sm:px-4 py-2 flex items-center justify-between gap-2">
+          <div className="flex items-center gap-2 min-w-0">
+            <button
+              type="button"
+              onClick={() => setDrawerOpen(true)}
+              aria-label="Open navigation menu"
+              aria-expanded={drawerOpen}
+              className="glass-pill w-11 h-11 flex items-center justify-center shrink-0 fk-text-primary"
+            >
+              <Menu className="w-5 h-5 fk-icon-accent" />
+            </button>
+
+            <Link to="/" aria-label="ForgeKit Home" className="rounded-xl min-w-0">
+              <ForgeKitLogo size="sm" />
+            </Link>
+          </div>
+
+          <div className="flex items-center gap-2 shrink-0">
             <button
               type="button"
               onClick={openPalette}
               aria-label="Search tools"
-              className="glass-pill inline-flex items-center gap-2 px-3.5 min-h-[44px] text-xs font-semibold fk-text-primary"
+              className="glass-pill inline-flex items-center gap-2 px-3 sm:px-3.5 min-h-[44px] text-xs font-semibold fk-text-primary"
             >
-              <Search className="w-4 h-4 fk-icon-accent" />
-              <span>Search</span>
+              <Search className="w-4 h-4 fk-icon-accent shrink-0" />
+              <span className="hidden sm:inline">Search</span>
             </button>
             <ThemeToggle theme={theme} onToggle={onToggleTheme} compact />
           </div>
         </div>
       </header>
 
-      <div className="relative z-10 mx-auto max-w-[1440px] flex min-h-dvh">
-        {/* Desktop Glass Sidebar */}
-        <aside className="hidden lg:flex lg:flex-col lg:w-72 xl:w-80 shrink-0 p-4 pr-0">
+      <div className="relative z-10 mx-auto max-w-[1440px] w-full flex min-h-dvh">
+        {/* Desktop & Laptop Persistent Glass Sidebar (1024px+) */}
+        <aside className="hidden lg:flex lg:flex-col lg:w-[272px] xl:w-[296px] shrink-0 p-4 pr-0">
           <div className="glass sticky top-4 flex flex-col h-[calc(100dvh-2rem)] p-4">
             {/* Brand Header */}
             <Link
@@ -88,68 +168,18 @@ export function AppLayout({
               onClick={openPalette}
               className="glass-input mt-4 w-full px-3.5 py-2.5 min-h-[44px] flex items-center justify-between text-sm fk-text-secondary hover:fk-text-primary"
             >
-              <span className="inline-flex items-center gap-2.5">
-                <Search className="w-4 h-4 fk-icon-accent" />
-                <span>Quick search...</span>
+              <span className="inline-flex items-center gap-2.5 min-w-0">
+                <Search className="w-4 h-4 fk-icon-accent shrink-0" />
+                <span className="truncate">Quick search...</span>
               </span>
-              <kbd className="glass-pill px-2 py-0.5 text-[11px] font-semibold">
+              <kbd className="glass-pill px-2 py-0.5 text-[11px] font-semibold shrink-0">
                 {isMac ? '⌘K' : 'Ctrl+K'}
               </kbd>
             </button>
 
             {/* Primary Navigation */}
             <nav aria-label="Primary navigation" className="mt-5 flex-1 overflow-y-auto space-y-1 pr-1">
-              <NavLink
-                to="/"
-                end
-                className={({ isActive }) =>
-                  `flex items-center justify-between px-3.5 py-2.5 rounded-full text-sm font-medium transition-all duration-300 border ${
-                    isActive
-                      ? 'fk-active-surface font-semibold'
-                      : 'border-transparent fk-text-secondary hover:bg-black/5 dark:hover:bg-white/5 hover:text-obsidian dark:hover:text-[#F5F5F5]'
-                  }`
-                }
-              >
-                <span className="inline-flex items-center gap-2.5">
-                  <Home className="w-4 h-4 fk-icon-accent" />
-                  <span>All Tools Home</span>
-                </span>
-                <span className="glass-pill px-2 py-0.5 text-[11px] font-semibold">
-                  {TOOLS.length}
-                </span>
-              </NavLink>
-
-              <div className="pt-4 pb-1.5 px-3 text-[11px] font-semibold uppercase tracking-wider fk-text-muted">
-                Categories (7)
-              </div>
-
-              {CATEGORIES.map((category) => {
-                const count = getToolsByCategory(category.id).length;
-                return (
-                  <NavLink
-                    key={category.id}
-                    to={`/category/${category.id}`}
-                    className={({ isActive }) =>
-                      `flex items-center justify-between px-3.5 py-2.5 rounded-full text-sm font-medium transition-all duration-300 border ${
-                        isActive
-                          ? 'fk-active-surface font-semibold'
-                          : 'border-transparent fk-text-secondary hover:bg-black/5 dark:hover:bg-white/5 hover:text-obsidian dark:hover:text-[#F5F5F5]'
-                      }`
-                    }
-                  >
-                    <span className="inline-flex items-center gap-2.5 min-w-0">
-                      <DynamicIcon
-                        name={category.icon}
-                        className="w-4 h-4 shrink-0 fk-icon-accent"
-                      />
-                      <span className="truncate">{category.shortName}</span>
-                    </span>
-                    <span className="glass-pill px-2 py-0.5 text-[11px] font-semibold shrink-0">
-                      {count}
-                    </span>
-                  </NavLink>
-                );
-              })}
+              {renderNavLinks()}
             </nav>
 
             {/* Sidebar Footer */}
@@ -164,15 +194,17 @@ export function AppLayout({
         </aside>
 
         {/* Main Content Column */}
-        <div className="flex-1 min-w-0 flex flex-col">
-          {/* Desktop Top Navigation Bar */}
-          <div className="hidden lg:block px-6 lg:px-8 pt-4">
+        <div className="flex-1 min-w-0 w-full flex flex-col">
+          {/* Desktop Top Architectural Navigation Bar */}
+          <div className="hidden lg:block px-6 xl:px-8 pt-4">
             <header className="glass px-5 py-2.5 flex items-center justify-between gap-4">
-              <div className="inline-flex items-center gap-2.5 text-xs font-medium fk-text-secondary">
-                <ShieldCheck className="w-4 h-4 fk-icon-accent" />
-                <span>{TOOLS.length} browser-forged utilities · Zero backend · Offline PWA</span>
+              <div className="inline-flex items-center gap-2.5 text-xs font-medium fk-text-secondary min-w-0">
+                <ShieldCheck className="w-4 h-4 fk-icon-accent shrink-0" />
+                <span className="truncate">
+                  {TOOLS.length} browser-forged utilities · 100% client-side · Offline PWA
+                </span>
               </div>
-              <div className="flex items-center gap-2.5">
+              <div className="flex items-center gap-2.5 shrink-0">
                 <button
                   type="button"
                   onClick={openPalette}
@@ -192,25 +224,27 @@ export function AppLayout({
           <main
             id="main-content"
             tabIndex={-1}
-            className="flex-1 min-w-0 px-3 sm:px-6 lg:px-8 py-4 lg:py-6 pb-28 lg:pb-10 focus:outline-none"
+            className="flex-1 min-w-0 w-full px-3 sm:px-6 xl:px-8 py-4 lg:py-6 pb-24 sm:pb-10 lg:pb-10 focus:outline-none"
           >
-            {children}
+            <div className="mx-auto w-full max-w-[1120px]">
+              {children}
+            </div>
           </main>
         </div>
       </div>
 
-      {/* Mobile Bottom Glass Tab Bar */}
+      {/* Mobile Bottom Glass Tab Bar (320px–639px) */}
       <nav
         aria-label="Mobile navigation"
-        className="lg:hidden fixed bottom-3 inset-x-3 z-30"
+        className="sm:hidden fixed bottom-3 inset-x-3 z-30"
       >
-        <div className="glass px-2 py-1.5 flex items-center justify-around">
+        <div className="glass px-2 py-1.5 flex items-center justify-around gap-1">
           <NavLink
             to="/"
             end
             aria-label="Home"
             className={({ isActive }) =>
-              `flex flex-col items-center justify-center gap-0.5 px-4 min-h-[44px] min-w-[68px] rounded-full text-[11px] font-medium transition-colors duration-300 border ${
+              `flex flex-col items-center justify-center gap-0.5 px-4 min-h-[44px] min-w-[72px] rounded-full text-[11px] font-medium transition-colors duration-300 border ${
                 isActive
                   ? 'fk-active-surface font-semibold'
                   : 'border-transparent fk-text-secondary'
@@ -223,23 +257,23 @@ export function AppLayout({
 
           <button
             type="button"
-            onClick={() => setMobileCategoriesOpen(true)}
-            aria-label="Browse tool categories"
-            className={`flex flex-col items-center justify-center gap-0.5 px-4 min-h-[44px] min-w-[68px] rounded-full text-[11px] font-medium transition-colors duration-300 border ${
+            onClick={() => setDrawerOpen(true)}
+            aria-label="Open toolboxes drawer"
+            className={`flex flex-col items-center justify-center gap-0.5 px-4 min-h-[44px] min-w-[72px] rounded-full text-[11px] font-medium transition-colors duration-300 border ${
               location.pathname.startsWith('/category')
                 ? 'fk-active-surface font-semibold'
                 : 'border-transparent fk-text-secondary'
             }`}
           >
             <LayoutGrid className="w-4 h-4" />
-            <span>Categories</span>
+            <span>Toolboxes</span>
           </button>
 
           <button
             type="button"
             onClick={openPalette}
             aria-label="Search tools"
-            className="flex flex-col items-center justify-center gap-0.5 px-4 min-h-[44px] min-w-[68px] rounded-full text-[11px] font-medium fk-text-secondary"
+            className="flex flex-col items-center justify-center gap-0.5 px-4 min-h-[44px] min-w-[72px] rounded-full text-[11px] font-medium fk-text-secondary"
           >
             <Search className="w-4 h-4" />
             <span>Search</span>
@@ -247,60 +281,69 @@ export function AppLayout({
         </div>
       </nav>
 
-      {/* Mobile Categories Glass Sheet */}
-      {mobileCategoriesOpen && (
+      {/* Collapsible Slide-Over Glass Navigation Drawer (Mobile & Tablet < 1024px) */}
+      {drawerOpen && (
         <div
-          className="lg:hidden fixed inset-0 z-50 flex items-end justify-center p-3"
+          className="lg:hidden fixed inset-0 z-50 flex"
           role="dialog"
           aria-modal="true"
-          aria-label="Browse tool categories"
+          aria-label="Navigation drawer"
         >
           <button
             type="button"
-            aria-label="Close categories"
-            onClick={() => setMobileCategoriesOpen(false)}
-            className="fixed inset-0 bg-black/45 backdrop-blur-sm"
+            aria-label="Close navigation drawer"
+            onClick={() => setDrawerOpen(false)}
+            className="fixed inset-0 bg-black/45 backdrop-blur-md transition-opacity duration-300"
           />
-          <div className="glass-modal relative z-10 w-full max-w-lg p-4 max-h-[75vh] overflow-y-auto">
-            <div className="flex items-center justify-between pb-3 mb-3 border-b fk-divider">
-              <h2 className="font-display font-bold text-base fk-text-primary">
-                Tool Categories
-              </h2>
+
+          <aside className="glass-modal relative z-10 m-3 w-[calc(100vw-1.5rem)] max-w-[320px] h-[calc(100dvh-1.5rem)] flex flex-col p-4">
+            <div className="flex items-center justify-between gap-2 pb-3 border-b fk-divider">
+              <Link
+                to="/"
+                onClick={() => setDrawerOpen(false)}
+                className="rounded-xl min-w-0"
+              >
+                <ForgeKitLogo size="sm" showTagline />
+              </Link>
               <button
                 type="button"
-                onClick={() => setMobileCategoriesOpen(false)}
-                aria-label="Close categories"
-                className="glass-pill w-11 h-11 flex items-center justify-center fk-text-primary"
+                onClick={() => setDrawerOpen(false)}
+                aria-label="Close navigation drawer"
+                className="glass-pill w-11 h-11 flex items-center justify-center shrink-0 fk-text-primary"
               >
-                <X className="w-4 h-4" />
+                <X className="w-5 h-5" />
               </button>
             </div>
-            <div className="grid grid-cols-1 sm:grid-cols-2 gap-2">
-              {CATEGORIES.map((category) => {
-                const count = getToolsByCategory(category.id).length;
-                return (
-                  <Link
-                    key={category.id}
-                    to={`/category/${category.id}`}
-                    className="glass-interactive flex items-center justify-between p-3 rounded-2xl"
-                  >
-                    <span className="inline-flex items-center gap-2.5">
-                      <DynamicIcon
-                        name={category.icon}
-                        className="w-4 h-4 fk-icon-accent"
-                      />
-                      <span className="text-sm font-medium fk-text-primary">
-                        {category.shortName}
-                      </span>
-                    </span>
-                    <span className="glass-pill px-2 py-0.5 text-xs font-semibold fk-text-secondary">
-                      {count}
-                    </span>
-                  </Link>
-                );
-              })}
+
+            <button
+              type="button"
+              onClick={() => {
+                setDrawerOpen(false);
+                openPalette();
+              }}
+              className="glass-input mt-4 w-full px-3.5 py-2.5 min-h-[44px] flex items-center justify-between text-sm fk-text-secondary"
+            >
+              <span className="inline-flex items-center gap-2.5">
+                <Search className="w-4 h-4 fk-icon-accent" />
+                <span>Search {TOOLS.length} tools...</span>
+              </span>
+              <kbd className="glass-pill px-2 py-0.5 text-[11px] font-semibold">
+                {isMac ? '⌘K' : 'Ctrl+K'}
+              </kbd>
+            </button>
+
+            <nav aria-label="Drawer navigation" className="mt-4 flex-1 overflow-y-auto space-y-1 pr-1">
+              {renderNavLinks()}
+            </nav>
+
+            <div className="pt-3 mt-3 border-t fk-divider flex items-center justify-between gap-2">
+              <div className="glass-pill px-3 py-1.5 text-xs font-medium fk-text-secondary inline-flex items-center gap-1.5">
+                <Sparkles className="w-3.5 h-3.5 fk-icon-accent" />
+                <span>{favoriteCount} pinned</span>
+              </div>
+              <ThemeToggle theme={theme} onToggle={onToggleTheme} />
             </div>
-          </div>
+          </aside>
         </div>
       )}
     </div>

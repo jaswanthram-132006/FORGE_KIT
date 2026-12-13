@@ -578,8 +578,8 @@ export function VisualEngine({ tool }: VisualEngineProps) {
               </div>
 
               {contrastResult && (
-                <div className="grid grid-cols-2 sm:grid-cols-5 gap-3">
-                  <div className="glass fk-active-surface p-4 col-span-2 sm:col-span-1">
+                <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 gap-3">
+                  <div className="glass fk-active-surface p-4 col-span-2 sm:col-span-3 lg:col-span-1">
                     <div className="text-xs fk-text-muted">Ratio</div>
                     <div className="font-display text-xl font-bold fk-text-primary">
                       {contrastResult.formatted}
@@ -907,7 +907,7 @@ export function VisualEngine({ tool }: VisualEngineProps) {
             <div className="lg:col-span-7">
               <div className="glass h-64 flex items-center justify-center p-6">
                 <div
-                  className="glass w-48 h-32 flex items-center justify-center font-display font-bold text-sm fk-text-primary"
+                  className="glass w-48 max-w-full h-32 flex items-center justify-center font-display font-bold text-sm fk-text-primary"
                   style={{
                     boxShadow: generateBoxShadowValue({
                       x: shadowX,
@@ -952,7 +952,7 @@ export function VisualEngine({ tool }: VisualEngineProps) {
             </div>
             <div className="lg:col-span-7 glass h-60 flex items-center justify-center p-6">
               <div
-                className="w-48 h-40 border border-[#B89B72] dark:border-[#39FF14]/60 bg-[#B89B72]/35 dark:bg-[#39FF14]/20"
+                className="w-48 max-w-full h-40 border border-[#B89B72] dark:border-[#39FF14]/60 bg-[#B89B72]/35 dark:bg-[#39FF14]/20"
                 style={{
                   borderRadius: `${brTopLeft}px ${brTopRight}px ${brBottomRight}px ${brBottomLeft}px`
                 }}
@@ -1006,12 +1006,12 @@ export function VisualEngine({ tool }: VisualEngineProps) {
                   />
                 </div>
               ))}
-              <div className="flex items-center justify-between">
+              <div className="flex flex-wrap items-center justify-between gap-3">
                 <input
                   type="color"
                   value={tsColor}
                   onChange={(e) => setTsColor(e.target.value)}
-                  className="w-10 h-8 rounded cursor-pointer bg-transparent border-0"
+                  className="w-10 h-8 rounded cursor-pointer bg-transparent border-0 shrink-0"
                 />
                 <input
                   type="range"
@@ -1020,7 +1020,7 @@ export function VisualEngine({ tool }: VisualEngineProps) {
                   step={0.05}
                   value={tsOpacity}
                   onChange={(e) => setTsOpacity(Number(e.target.value))}
-                  className="w-40 cursor-pointer"
+                  className="flex-1 min-w-[120px] max-w-44 cursor-pointer"
                 />
               </div>
             </div>

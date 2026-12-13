@@ -759,7 +759,7 @@ export function DateUtilityEngine({ tool }: DateUtilityEngineProps) {
             </div>
 
             {diffResult.valid && (
-              <div className="grid grid-cols-2 sm:grid-cols-4 gap-3">
+              <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3">
                 <div className="glass fk-active-surface p-4">
                   <div className="text-xs fk-text-muted">Total Days</div>
                   <div className="font-display text-2xl font-bold fk-text-accent">
@@ -792,7 +792,7 @@ export function DateUtilityEngine({ tool }: DateUtilityEngineProps) {
         {/* Date Math (Add / Subtract Days, Weeks, Months, Years) */}
         {mode === 'date-math' && dateMathResult && (
           <div className="space-y-5">
-            <div className="grid grid-cols-1 sm:grid-cols-4 gap-3">
+            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3">
               <div className="glass p-3.5 space-y-1.5">
                 <span className="text-xs font-semibold uppercase tracking-wider fk-text-muted">
                   Start Date
@@ -1055,7 +1055,7 @@ export function DateUtilityEngine({ tool }: DateUtilityEngineProps) {
               />
             </div>
 
-            <div className="glass fk-active-surface px-10 py-8 font-mono text-5xl font-bold fk-text-primary">
+            <div className="glass fk-active-surface px-5 sm:px-10 py-6 sm:py-8 max-w-full text-center font-mono text-4xl sm:text-5xl font-bold fk-text-primary">
               {formatTimerSeconds(countdownSec)}
             </div>
 
@@ -1086,7 +1086,7 @@ export function DateUtilityEngine({ tool }: DateUtilityEngineProps) {
         {/* Stopwatch */}
         {mode === 'stopwatch' && (
           <div className="flex flex-col items-center space-y-5 py-2">
-            <div className="glass fk-active-surface px-10 py-8 font-mono text-4xl sm:text-5xl font-bold fk-text-primary">
+            <div className="glass fk-active-surface px-5 sm:px-10 py-6 sm:py-8 max-w-full text-center font-mono text-3xl sm:text-5xl font-bold fk-text-primary">
               {formatStopwatch(swElapsedMs)}
             </div>
             <div className="flex flex-wrap items-center gap-3">

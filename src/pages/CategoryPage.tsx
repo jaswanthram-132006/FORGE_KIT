@@ -77,23 +77,23 @@ export function CategoryPage({ isFavorite, onToggleFavorite }: CategoryPageProps
       >
         <Link
           to="/"
-          className="glass-pill px-3.5 py-1.5 min-h-[36px] inline-flex items-center hover:fk-text-primary"
+          className="glass-pill px-3.5 py-1.5 min-h-[44px] inline-flex items-center hover:fk-text-primary"
         >
           Home
         </Link>
-        <ChevronRight className="w-4 h-4 opacity-60" aria-hidden="true" />
-        <span className="glass-pill fk-active-surface px-3.5 py-1.5 min-h-[36px] inline-flex items-center font-medium">
+        <ChevronRight className="w-4 h-4 opacity-60 shrink-0" aria-hidden="true" />
+        <span className="glass-pill fk-active-surface px-3.5 py-1.5 min-h-[44px] inline-flex items-center font-medium">
           {category.shortName}
         </span>
       </nav>
 
       {/* Category Hero */}
-      <header className="glass p-6 sm:p-8 flex flex-col md:flex-row md:items-center justify-between gap-5">
-        <div className="flex items-start gap-4">
+      <header className="glass p-5 sm:p-8 flex flex-col lg:flex-row lg:items-center justify-between gap-5">
+        <div className="flex items-start gap-4 min-w-0">
           <div className="glass-pill w-14 h-14 flex items-center justify-center shrink-0 fk-icon-accent">
             <DynamicIcon name={category.icon} className="w-7 h-7" />
           </div>
-          <div className="space-y-1">
+          <div className="space-y-1 min-w-0">
             <div className="flex flex-wrap items-center gap-2">
               <h1 className="font-display text-2xl sm:text-3xl font-bold fk-text-primary">
                 {category.name}
@@ -157,7 +157,7 @@ export function CategoryPage({ isFavorite, onToggleFavorite }: CategoryPageProps
             )}
           </div>
 
-          <div className="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-4">
+          <div className="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-3 gap-4">
             {visibleTools.map((tool) => (
               <ToolCard
                 key={tool.id}

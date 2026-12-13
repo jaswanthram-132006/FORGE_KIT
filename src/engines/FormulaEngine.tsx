@@ -179,7 +179,7 @@ export function FormulaEngine({ tool }: FormulaEngineProps) {
         {/* Inputs + Outputs Grid */}
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
           {/* Dynamic Form Controls */}
-          <div className="lg:col-span-5 glass p-4 sm:p-5 space-y-4">
+          <div className="lg:col-span-5 glass p-4 sm:p-5 space-y-4 min-w-0">
             {fields.map((field) => {
               const value = inputs[field.id] ?? field.defaultValue;
               const error = validationErrors[field.id];
@@ -286,7 +286,7 @@ export function FormulaEngine({ tool }: FormulaEngineProps) {
           </div>
 
           {/* Result Stat Cards + Visual Breakdown */}
-          <div className="lg:col-span-7 space-y-4">
+          <div className="lg:col-span-7 space-y-4 min-w-0">
             {/* Primary Cards */}
             <div className="grid grid-cols-1 gap-4">
               {result.primaryCards.map((card) => (
