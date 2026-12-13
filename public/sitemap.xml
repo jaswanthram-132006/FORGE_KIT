@@ -979,12 +979,6 @@
     <priority>0.7</priority>
   </url>
   <url>
-    <loc>https://forgekit.vercel.app/tool/gst-calculator</loc>
-    <lastmod>2026-12-13</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.7</priority>
-  </url>
-  <url>
     <loc>https://forgekit.vercel.app/tool/bmi-calculator</loc>
     <lastmod>2026-12-13</lastmod>
     <changefreq>monthly</changefreq>
@@ -1099,30 +1093,6 @@
     <priority>0.7</priority>
   </url>
   <url>
-    <loc>https://forgekit.vercel.app/tool/gst-5-percent-calculator</loc>
-    <lastmod>2026-12-13</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.7</priority>
-  </url>
-  <url>
-    <loc>https://forgekit.vercel.app/tool/gst-12-percent-calculator</loc>
-    <lastmod>2026-12-13</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.7</priority>
-  </url>
-  <url>
-    <loc>https://forgekit.vercel.app/tool/gst-18-percent-calculator</loc>
-    <lastmod>2026-12-13</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.7</priority>
-  </url>
-  <url>
-    <loc>https://forgekit.vercel.app/tool/gst-28-percent-calculator</loc>
-    <lastmod>2026-12-13</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.7</priority>
-  </url>
-  <url>
     <loc>https://forgekit.vercel.app/tool/simple-interest-calculator</loc>
     <lastmod>2026-12-13</lastmod>
     <changefreq>monthly</changefreq>
@@ -1153,24 +1123,6 @@
     <priority>0.7</priority>
   </url>
   <url>
-    <loc>https://forgekit.vercel.app/tool/ppf-calculator</loc>
-    <lastmod>2026-12-13</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.7</priority>
-  </url>
-  <url>
-    <loc>https://forgekit.vercel.app/tool/epf-calculator</loc>
-    <lastmod>2026-12-13</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.7</priority>
-  </url>
-  <url>
-    <loc>https://forgekit.vercel.app/tool/nps-calculator</loc>
-    <lastmod>2026-12-13</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.7</priority>
-  </url>
-  <url>
     <loc>https://forgekit.vercel.app/tool/step-up-sip-calculator</loc>
     <lastmod>2026-12-13</lastmod>
     <changefreq>monthly</changefreq>
@@ -1190,42 +1142,6 @@
   </url>
   <url>
     <loc>https://forgekit.vercel.app/tool/retirement-corpus-calculator</loc>
-    <lastmod>2026-12-13</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.7</priority>
-  </url>
-  <url>
-    <loc>https://forgekit.vercel.app/tool/income-tax-india-new-regime</loc>
-    <lastmod>2026-12-13</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.7</priority>
-  </url>
-  <url>
-    <loc>https://forgekit.vercel.app/tool/hra-exemption-calculator</loc>
-    <lastmod>2026-12-13</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.7</priority>
-  </url>
-  <url>
-    <loc>https://forgekit.vercel.app/tool/ctc-to-in-hand-salary</loc>
-    <lastmod>2026-12-13</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.7</priority>
-  </url>
-  <url>
-    <loc>https://forgekit.vercel.app/tool/gratuity-calculator</loc>
-    <lastmod>2026-12-13</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.7</priority>
-  </url>
-  <url>
-    <loc>https://forgekit.vercel.app/tool/vat-calculator</loc>
-    <lastmod>2026-12-13</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.7</priority>
-  </url>
-  <url>
-    <loc>https://forgekit.vercel.app/tool/reverse-vat-calculator</loc>
     <lastmod>2026-12-13</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
@@ -1465,12 +1381,6 @@
     <priority>0.7</priority>
   </url>
   <url>
-    <loc>https://forgekit.vercel.app/tool/ohms-law-current-calculator</loc>
-    <lastmod>2026-12-13</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.7</priority>
-  </url>
-  <url>
     <loc>https://forgekit.vercel.app/tool/voltage-divider-calculator</loc>
     <lastmod>2026-12-13</lastmod>
     <changefreq>monthly</changefreq>
@@ -1513,7 +1423,7 @@
     <priority>0.7</priority>
   </url>
   <url>
-    <loc>https://forgekit.vercel.app/tool/mean-average-calculator</loc>
+    <loc>https://forgekit.vercel.app/tool/statistics-calculator</loc>
     <lastmod>2026-12-13</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
@@ -1550,12 +1460,6 @@
   </url>
   <url>
     <loc>https://forgekit.vercel.app/tool/trapezoid-area-calculator</loc>
-    <lastmod>2026-12-13</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.7</priority>
-  </url>
-  <url>
-    <loc>https://forgekit.vercel.app/tool/ohms-law-resistance-calculator</loc>
     <lastmod>2026-12-13</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
@@ -1915,54 +1819,6 @@
     <priority>0.7</priority>
   </url>
   <url>
-    <loc>https://forgekit.vercel.app/tool/uppercase-converter</loc>
-    <lastmod>2026-12-13</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.7</priority>
-  </url>
-  <url>
-    <loc>https://forgekit.vercel.app/tool/lowercase-converter</loc>
-    <lastmod>2026-12-13</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.7</priority>
-  </url>
-  <url>
-    <loc>https://forgekit.vercel.app/tool/title-case-converter</loc>
-    <lastmod>2026-12-13</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.7</priority>
-  </url>
-  <url>
-    <loc>https://forgekit.vercel.app/tool/sentence-case-converter</loc>
-    <lastmod>2026-12-13</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.7</priority>
-  </url>
-  <url>
-    <loc>https://forgekit.vercel.app/tool/camel-case-converter</loc>
-    <lastmod>2026-12-13</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.7</priority>
-  </url>
-  <url>
-    <loc>https://forgekit.vercel.app/tool/pascal-case-converter</loc>
-    <lastmod>2026-12-13</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.7</priority>
-  </url>
-  <url>
-    <loc>https://forgekit.vercel.app/tool/snake-case-converter</loc>
-    <lastmod>2026-12-13</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.7</priority>
-  </url>
-  <url>
-    <loc>https://forgekit.vercel.app/tool/kebab-case-converter</loc>
-    <lastmod>2026-12-13</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.7</priority>
-  </url>
-  <url>
     <loc>https://forgekit.vercel.app/tool/reading-time-calculator</loc>
     <lastmod>2026-12-13</lastmod>
     <changefreq>monthly</changefreq>
@@ -2036,102 +1892,6 @@
   </url>
   <url>
     <loc>https://forgekit.vercel.app/tool/sms-character-counter</loc>
-    <lastmod>2026-12-13</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.7</priority>
-  </url>
-  <url>
-    <loc>https://forgekit.vercel.app/tool/sort-lines-az</loc>
-    <lastmod>2026-12-13</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.7</priority>
-  </url>
-  <url>
-    <loc>https://forgekit.vercel.app/tool/sort-lines-za</loc>
-    <lastmod>2026-12-13</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.7</priority>
-  </url>
-  <url>
-    <loc>https://forgekit.vercel.app/tool/remove-empty-lines</loc>
-    <lastmod>2026-12-13</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.7</priority>
-  </url>
-  <url>
-    <loc>https://forgekit.vercel.app/tool/trim-lines-tool</loc>
-    <lastmod>2026-12-13</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.7</priority>
-  </url>
-  <url>
-    <loc>https://forgekit.vercel.app/tool/dedupe-preserve-order</loc>
-    <lastmod>2026-12-13</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.7</priority>
-  </url>
-  <url>
-    <loc>https://forgekit.vercel.app/tool/unique-email-list-cleaner</loc>
-    <lastmod>2026-12-13</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.7</priority>
-  </url>
-  <url>
-    <loc>https://forgekit.vercel.app/tool/unique-keyword-sorter</loc>
-    <lastmod>2026-12-13</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.7</priority>
-  </url>
-  <url>
-    <loc>https://forgekit.vercel.app/tool/sort-imports-az</loc>
-    <lastmod>2026-12-13</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.7</priority>
-  </url>
-  <url>
-    <loc>https://forgekit.vercel.app/tool/unique-url-deduplicator</loc>
-    <lastmod>2026-12-13</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.7</priority>
-  </url>
-  <url>
-    <loc>https://forgekit.vercel.app/tool/dedupe-csv-lines</loc>
-    <lastmod>2026-12-13</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.7</priority>
-  </url>
-  <url>
-    <loc>https://forgekit.vercel.app/tool/compare-code-snippets</loc>
-    <lastmod>2026-12-13</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.7</priority>
-  </url>
-  <url>
-    <loc>https://forgekit.vercel.app/tool/compare-json-configs</loc>
-    <lastmod>2026-12-13</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.7</priority>
-  </url>
-  <url>
-    <loc>https://forgekit.vercel.app/tool/compare-env-files</loc>
-    <lastmod>2026-12-13</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.7</priority>
-  </url>
-  <url>
-    <loc>https://forgekit.vercel.app/tool/compare-article-drafts</loc>
-    <lastmod>2026-12-13</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.7</priority>
-  </url>
-  <url>
-    <loc>https://forgekit.vercel.app/tool/compare-prompt-versions</loc>
-    <lastmod>2026-12-13</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.7</priority>
-  </url>
-  <url>
-    <loc>https://forgekit.vercel.app/tool/compare-csv-lists</loc>
     <lastmod>2026-12-13</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
@@ -2215,19 +1975,7 @@
     <priority>0.7</priority>
   </url>
   <url>
-    <loc>https://forgekit.vercel.app/tool/zero-width-space-cleaner</loc>
-    <lastmod>2026-12-13</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.7</priority>
-  </url>
-  <url>
     <loc>https://forgekit.vercel.app/tool/text-repeater</loc>
-    <lastmod>2026-12-13</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.7</priority>
-  </url>
-  <url>
-    <loc>https://forgekit.vercel.app/tool/repeat-string-10x</loc>
     <lastmod>2026-12-13</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
@@ -2299,127 +2047,7 @@
     <priority>0.7</priority>
   </url>
   <url>
-    <loc>https://forgekit.vercel.app/tool/lorem-ipsum-words</loc>
-    <lastmod>2026-12-13</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.7</priority>
-  </url>
-  <url>
-    <loc>https://forgekit.vercel.app/tool/lorem-ipsum-sentences</loc>
-    <lastmod>2026-12-13</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.7</priority>
-  </url>
-  <url>
-    <loc>https://forgekit.vercel.app/tool/underscore-slug-generator</loc>
-    <lastmod>2026-12-13</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.7</priority>
-  </url>
-  <url>
-    <loc>https://forgekit.vercel.app/tool/url-permalink-slugifier</loc>
-    <lastmod>2026-12-13</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.7</priority>
-  </url>
-  <url>
-    <loc>https://forgekit.vercel.app/tool/clean-pasted-pdf-text</loc>
-    <lastmod>2026-12-13</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.7</priority>
-  </url>
-  <url>
-    <loc>https://forgekit.vercel.app/tool/number-prompt-steps</loc>
-    <lastmod>2026-12-13</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.7</priority>
-  </url>
-  <url>
-    <loc>https://forgekit.vercel.app/tool/markdown-list-to-html</loc>
-    <lastmod>2026-12-13</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.7</priority>
-  </url>
-  <url>
-    <loc>https://forgekit.vercel.app/tool/clean-ai-invisible-chars</loc>
-    <lastmod>2026-12-13</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.7</priority>
-  </url>
-  <url>
-    <loc>https://forgekit.vercel.app/tool/github-markdown-table-generator</loc>
-    <lastmod>2026-12-13</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.7</priority>
-  </url>
-  <url>
     <loc>https://forgekit.vercel.app/tool/extract-numeric-ids</loc>
-    <lastmod>2026-12-13</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.7</priority>
-  </url>
-  <url>
-    <loc>https://forgekit.vercel.app/tool/blog-post-slug-converter</loc>
-    <lastmod>2026-12-13</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.7</priority>
-  </url>
-  <url>
-    <loc>https://forgekit.vercel.app/tool/sql-result-to-markdown</loc>
-    <lastmod>2026-12-13</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.7</priority>
-  </url>
-  <url>
-    <loc>https://forgekit.vercel.app/tool/html-to-plain-text</loc>
-    <lastmod>2026-12-13</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.7</priority>
-  </url>
-  <url>
-    <loc>https://forgekit.vercel.app/tool/lorem-ipsum-100-words</loc>
-    <lastmod>2026-12-13</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.7</priority>
-  </url>
-  <url>
-    <loc>https://forgekit.vercel.app/tool/lorem-ipsum-5-paragraphs</loc>
-    <lastmod>2026-12-13</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.7</priority>
-  </url>
-  <url>
-    <loc>https://forgekit.vercel.app/tool/mirror-string-backwards</loc>
-    <lastmod>2026-12-13</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.7</priority>
-  </url>
-  <url>
-    <loc>https://forgekit.vercel.app/tool/sort-shopping-list</loc>
-    <lastmod>2026-12-13</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.7</priority>
-  </url>
-  <url>
-    <loc>https://forgekit.vercel.app/tool/normalize-log-whitespace</loc>
-    <lastmod>2026-12-13</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.7</priority>
-  </url>
-  <url>
-    <loc>https://forgekit.vercel.app/tool/repeat-test-payload-20x</loc>
-    <lastmod>2026-12-13</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.7</priority>
-  </url>
-  <url>
-    <loc>https://forgekit.vercel.app/tool/extract-web-links</loc>
-    <lastmod>2026-12-13</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.7</priority>
-  </url>
-  <url>
-    <loc>https://forgekit.vercel.app/tool/number-code-lines</loc>
     <lastmod>2026-12-13</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
@@ -2450,78 +2078,6 @@
   </url>
   <url>
     <loc>https://forgekit.vercel.app/tool/uuid-v4-generator</loc>
-    <lastmod>2026-12-13</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.7</priority>
-  </url>
-  <url>
-    <loc>https://forgekit.vercel.app/tool/json-minifier</loc>
-    <lastmod>2026-12-13</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.7</priority>
-  </url>
-  <url>
-    <loc>https://forgekit.vercel.app/tool/json-validator</loc>
-    <lastmod>2026-12-13</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.7</priority>
-  </url>
-  <url>
-    <loc>https://forgekit.vercel.app/tool/json-pretty-printer</loc>
-    <lastmod>2026-12-13</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.7</priority>
-  </url>
-  <url>
-    <loc>https://forgekit.vercel.app/tool/package-json-formatter</loc>
-    <lastmod>2026-12-13</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.7</priority>
-  </url>
-  <url>
-    <loc>https://forgekit.vercel.app/tool/tsconfig-json-validator</loc>
-    <lastmod>2026-12-13</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.7</priority>
-  </url>
-  <url>
-    <loc>https://forgekit.vercel.app/tool/api-payload-formatter</loc>
-    <lastmod>2026-12-13</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.7</priority>
-  </url>
-  <url>
-    <loc>https://forgekit.vercel.app/tool/geojson-formatter</loc>
-    <lastmod>2026-12-13</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.7</priority>
-  </url>
-  <url>
-    <loc>https://forgekit.vercel.app/tool/webhook-json-minifier</loc>
-    <lastmod>2026-12-13</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.7</priority>
-  </url>
-  <url>
-    <loc>https://forgekit.vercel.app/tool/base64-encoder</loc>
-    <lastmod>2026-12-13</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.7</priority>
-  </url>
-  <url>
-    <loc>https://forgekit.vercel.app/tool/base64-decoder</loc>
-    <lastmod>2026-12-13</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.7</priority>
-  </url>
-  <url>
-    <loc>https://forgekit.vercel.app/tool/basic-auth-base64</loc>
-    <lastmod>2026-12-13</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.7</priority>
-  </url>
-  <url>
-    <loc>https://forgekit.vercel.app/tool/k8s-secret-base64</loc>
     <lastmod>2026-12-13</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
@@ -2659,24 +2215,6 @@
     <priority>0.7</priority>
   </url>
   <url>
-    <loc>https://forgekit.vercel.app/tool/batch-uuid-generator</loc>
-    <lastmod>2026-12-13</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.7</priority>
-  </url>
-  <url>
-    <loc>https://forgekit.vercel.app/tool/single-uuid-generator</loc>
-    <lastmod>2026-12-13</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.7</priority>
-  </url>
-  <url>
-    <loc>https://forgekit.vercel.app/tool/guid-generator</loc>
-    <lastmod>2026-12-13</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.7</priority>
-  </url>
-  <url>
     <loc>https://forgekit.vercel.app/tool/sha256-hash-generator</loc>
     <lastmod>2026-12-13</lastmod>
     <changefreq>monthly</changefreq>
@@ -2690,18 +2228,6 @@
   </url>
   <url>
     <loc>https://forgekit.vercel.app/tool/sha1-hash-generator</loc>
-    <lastmod>2026-12-13</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.7</priority>
-  </url>
-  <url>
-    <loc>https://forgekit.vercel.app/tool/sri-payload-sha256</loc>
-    <lastmod>2026-12-13</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.7</priority>
-  </url>
-  <url>
-    <loc>https://forgekit.vercel.app/tool/webhook-sha256-hasher</loc>
     <lastmod>2026-12-13</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
@@ -2743,31 +2269,7 @@
     <priority>0.7</priority>
   </url>
   <url>
-    <loc>https://forgekit.vercel.app/tool/chmod-755-helper</loc>
-    <lastmod>2026-12-13</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.7</priority>
-  </url>
-  <url>
-    <loc>https://forgekit.vercel.app/tool/chmod-644-helper</loc>
-    <lastmod>2026-12-13</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.7</priority>
-  </url>
-  <url>
-    <loc>https://forgekit.vercel.app/tool/chmod-600-helper</loc>
-    <lastmod>2026-12-13</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.7</priority>
-  </url>
-  <url>
     <loc>https://forgekit.vercel.app/tool/query-string-parser</loc>
-    <lastmod>2026-12-13</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.7</priority>
-  </url>
-  <url>
-    <loc>https://forgekit.vercel.app/tool/utm-parameter-inspector</loc>
     <lastmod>2026-12-13</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
@@ -2779,25 +2281,7 @@
     <priority>0.7</priority>
   </url>
   <url>
-    <loc>https://forgekit.vercel.app/tool/docker-env-parser</loc>
-    <lastmod>2026-12-13</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.7</priority>
-  </url>
-  <url>
     <loc>https://forgekit.vercel.app/tool/cron-expression-explainer</loc>
-    <lastmod>2026-12-13</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.7</priority>
-  </url>
-  <url>
-    <loc>https://forgekit.vercel.app/tool/cron-every-5-minutes</loc>
-    <lastmod>2026-12-13</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.7</priority>
-  </url>
-  <url>
-    <loc>https://forgekit.vercel.app/tool/cron-midnight-daily</loc>
     <lastmod>2026-12-13</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
@@ -2809,109 +2293,13 @@
     <priority>0.7</priority>
   </url>
   <url>
-    <loc>https://forgekit.vercel.app/tool/http-4xx-lookup</loc>
-    <lastmod>2026-12-13</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.7</priority>
-  </url>
-  <url>
-    <loc>https://forgekit.vercel.app/tool/http-5xx-lookup</loc>
-    <lastmod>2026-12-13</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.7</priority>
-  </url>
-  <url>
     <loc>https://forgekit.vercel.app/tool/mime-type-lookup</loc>
     <lastmod>2026-12-13</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
   </url>
   <url>
-    <loc>https://forgekit.vercel.app/tool/image-mime-types</loc>
-    <lastmod>2026-12-13</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.7</priority>
-  </url>
-  <url>
     <loc>https://forgekit.vercel.app/tool/semver-comparator</loc>
-    <lastmod>2026-12-13</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.7</priority>
-  </url>
-  <url>
-    <loc>https://forgekit.vercel.app/tool/npm-semver-checker</loc>
-    <lastmod>2026-12-13</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.7</priority>
-  </url>
-  <url>
-    <loc>https://forgekit.vercel.app/tool/jwt-expiry-checker</loc>
-    <lastmod>2026-12-13</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.7</priority>
-  </url>
-  <url>
-    <loc>https://forgekit.vercel.app/tool/jwt-claims-inspector</loc>
-    <lastmod>2026-12-13</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.7</priority>
-  </url>
-  <url>
-    <loc>https://forgekit.vercel.app/tool/graphql-variables-formatter</loc>
-    <lastmod>2026-12-13</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.7</priority>
-  </url>
-  <url>
-    <loc>https://forgekit.vercel.app/tool/curl-json-minifier</loc>
-    <lastmod>2026-12-13</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.7</priority>
-  </url>
-  <url>
-    <loc>https://forgekit.vercel.app/tool/prettier-json-formatter</loc>
-    <lastmod>2026-12-13</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.7</priority>
-  </url>
-  <url>
-    <loc>https://forgekit.vercel.app/tool/bearer-base64-decoder</loc>
-    <lastmod>2026-12-13</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.7</priority>
-  </url>
-  <url>
-    <loc>https://forgekit.vercel.app/tool/text-to-base64-encoder</loc>
-    <lastmod>2026-12-13</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.7</priority>
-  </url>
-  <url>
-    <loc>https://forgekit.vercel.app/tool/form-urlencoded-parser</loc>
-    <lastmod>2026-12-13</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.7</priority>
-  </url>
-  <url>
-    <loc>https://forgekit.vercel.app/tool/http-2xx-lookup</loc>
-    <lastmod>2026-12-13</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.7</priority>
-  </url>
-  <url>
-    <loc>https://forgekit.vercel.app/tool/font-mime-types</loc>
-    <lastmod>2026-12-13</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.7</priority>
-  </url>
-  <url>
-    <loc>https://forgekit.vercel.app/tool/git-tag-semver-comparator</loc>
-    <lastmod>2026-12-13</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.7</priority>
-  </url>
-  <url>
-    <loc>https://forgekit.vercel.app/tool/json-array-validator</loc>
     <lastmod>2026-12-13</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
@@ -3031,144 +2419,6 @@
     <priority>0.7</priority>
   </url>
   <url>
-    <loc>https://forgekit.vercel.app/tool/instagram-square-resizer</loc>
-    <lastmod>2026-12-13</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.7</priority>
-  </url>
-  <url>
-    <loc>https://forgekit.vercel.app/tool/instagram-portrait-resizer</loc>
-    <lastmod>2026-12-13</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.7</priority>
-  </url>
-  <url>
-    <loc>https://forgekit.vercel.app/tool/instagram-story-resizer</loc>
-    <lastmod>2026-12-13</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.7</priority>
-  </url>
-  <url>
-    <loc>https://forgekit.vercel.app/tool/youtube-thumbnail-resizer</loc>
-    <lastmod>2026-12-13</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.7</priority>
-  </url>
-  <url>
-    <loc>https://forgekit.vercel.app/tool/linkedin-banner-resizer</loc>
-    <lastmod>2026-12-13</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.7</priority>
-  </url>
-  <url>
-    <loc>https://forgekit.vercel.app/tool/linkedin-post-resizer</loc>
-    <lastmod>2026-12-13</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.7</priority>
-  </url>
-  <url>
-    <loc>https://forgekit.vercel.app/tool/twitter-header-resizer</loc>
-    <lastmod>2026-12-13</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.7</priority>
-  </url>
-  <url>
-    <loc>https://forgekit.vercel.app/tool/twitter-post-resizer</loc>
-    <lastmod>2026-12-13</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.7</priority>
-  </url>
-  <url>
-    <loc>https://forgekit.vercel.app/tool/facebook-cover-resizer</loc>
-    <lastmod>2026-12-13</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.7</priority>
-  </url>
-  <url>
-    <loc>https://forgekit.vercel.app/tool/passport-photo-resizer</loc>
-    <lastmod>2026-12-13</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.7</priority>
-  </url>
-  <url>
-    <loc>https://forgekit.vercel.app/tool/favicon-32-resizer</loc>
-    <lastmod>2026-12-13</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.7</priority>
-  </url>
-  <url>
-    <loc>https://forgekit.vercel.app/tool/favicon-64-resizer</loc>
-    <lastmod>2026-12-13</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.7</priority>
-  </url>
-  <url>
-    <loc>https://forgekit.vercel.app/tool/pwa-icon-192-resizer</loc>
-    <lastmod>2026-12-13</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.7</priority>
-  </url>
-  <url>
-    <loc>https://forgekit.vercel.app/tool/pwa-icon-512-resizer</loc>
-    <lastmod>2026-12-13</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.7</priority>
-  </url>
-  <url>
-    <loc>https://forgekit.vercel.app/tool/og-image-resizer</loc>
-    <lastmod>2026-12-13</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.7</priority>
-  </url>
-  <url>
-    <loc>https://forgekit.vercel.app/tool/hd-720p-resizer</loc>
-    <lastmod>2026-12-13</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.7</priority>
-  </url>
-  <url>
-    <loc>https://forgekit.vercel.app/tool/full-hd-1080p-resizer</loc>
-    <lastmod>2026-12-13</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.7</priority>
-  </url>
-  <url>
-    <loc>https://forgekit.vercel.app/tool/4k-uhd-resizer</loc>
-    <lastmod>2026-12-13</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.7</priority>
-  </url>
-  <url>
-    <loc>https://forgekit.vercel.app/tool/square-1000-product-resizer</loc>
-    <lastmod>2026-12-13</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.7</priority>
-  </url>
-  <url>
-    <loc>https://forgekit.vercel.app/tool/png-to-base64</loc>
-    <lastmod>2026-12-13</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.7</priority>
-  </url>
-  <url>
-    <loc>https://forgekit.vercel.app/tool/svg-to-data-url</loc>
-    <lastmod>2026-12-13</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.7</priority>
-  </url>
-  <url>
-    <loc>https://forgekit.vercel.app/tool/webp-to-base64</loc>
-    <lastmod>2026-12-13</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.7</priority>
-  </url>
-  <url>
-    <loc>https://forgekit.vercel.app/tool/css-background-data-uri</loc>
-    <lastmod>2026-12-13</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.7</priority>
-  </url>
-  <url>
     <loc>https://forgekit.vercel.app/tool/url-qr-generator</loc>
     <lastmod>2026-12-13</lastmod>
     <changefreq>monthly</changefreq>
@@ -3235,30 +2485,6 @@
     <priority>0.7</priority>
   </url>
   <url>
-    <loc>https://forgekit.vercel.app/tool/extract-pdf-pages</loc>
-    <lastmod>2026-12-13</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.7</priority>
-  </url>
-  <url>
-    <loc>https://forgekit.vercel.app/tool/pdf-first-pages-extractor</loc>
-    <lastmod>2026-12-13</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.7</priority>
-  </url>
-  <url>
-    <loc>https://forgekit.vercel.app/tool/combine-reorder-pdfs</loc>
-    <lastmod>2026-12-13</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.7</priority>
-  </url>
-  <url>
-    <loc>https://forgekit.vercel.app/tool/join-pdf-invoices</loc>
-    <lastmod>2026-12-13</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.7</priority>
-  </url>
-  <url>
     <loc>https://forgekit.vercel.app/tool/color-converter</loc>
     <lastmod>2026-12-13</lastmod>
     <changefreq>monthly</changefreq>
@@ -3313,139 +2539,7 @@
     <priority>0.7</priority>
   </url>
   <url>
-    <loc>https://forgekit.vercel.app/tool/oklch-color-picker</loc>
-    <lastmod>2026-12-13</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.7</priority>
-  </url>
-  <url>
-    <loc>https://forgekit.vercel.app/tool/emerald-color-converter</loc>
-    <lastmod>2026-12-13</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.7</priority>
-  </url>
-  <url>
-    <loc>https://forgekit.vercel.app/tool/dark-surface-hex-converter</loc>
-    <lastmod>2026-12-13</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.7</priority>
-  </url>
-  <url>
-    <loc>https://forgekit.vercel.app/tool/amber-color-converter</loc>
-    <lastmod>2026-12-13</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.7</priority>
-  </url>
-  <url>
-    <loc>https://forgekit.vercel.app/tool/rose-color-converter</loc>
-    <lastmod>2026-12-13</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.7</priority>
-  </url>
-  <url>
-    <loc>https://forgekit.vercel.app/tool/wcag-aa-contrast-checker</loc>
-    <lastmod>2026-12-13</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.7</priority>
-  </url>
-  <url>
-    <loc>https://forgekit.vercel.app/tool/wcag-aaa-contrast-checker</loc>
-    <lastmod>2026-12-13</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.7</priority>
-  </url>
-  <url>
-    <loc>https://forgekit.vercel.app/tool/light-mode-contrast-checker</loc>
-    <lastmod>2026-12-13</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.7</priority>
-  </url>
-  <url>
-    <loc>https://forgekit.vercel.app/tool/button-contrast-auditor</loc>
-    <lastmod>2026-12-13</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.7</priority>
-  </url>
-  <url>
-    <loc>https://forgekit.vercel.app/tool/css-linear-gradient-generator</loc>
-    <lastmod>2026-12-13</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.7</priority>
-  </url>
-  <url>
-    <loc>https://forgekit.vercel.app/tool/css-radial-gradient-generator</loc>
-    <lastmod>2026-12-13</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.7</priority>
-  </url>
-  <url>
-    <loc>https://forgekit.vercel.app/tool/css-conic-gradient-generator</loc>
-    <lastmod>2026-12-13</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.7</priority>
-  </url>
-  <url>
-    <loc>https://forgekit.vercel.app/tool/aurora-gradient-builder</loc>
-    <lastmod>2026-12-13</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.7</priority>
-  </url>
-  <url>
-    <loc>https://forgekit.vercel.app/tool/button-gradient-designer</loc>
-    <lastmod>2026-12-13</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.7</priority>
-  </url>
-  <url>
-    <loc>https://forgekit.vercel.app/tool/frosted-navbar-glass-maker</loc>
-    <lastmod>2026-12-13</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.7</priority>
-  </url>
-  <url>
-    <loc>https://forgekit.vercel.app/tool/dark-glass-card-generator</loc>
-    <lastmod>2026-12-13</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.7</priority>
-  </url>
-  <url>
-    <loc>https://forgekit.vercel.app/tool/light-glass-card-generator</loc>
-    <lastmod>2026-12-13</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.7</priority>
-  </url>
-  <url>
-    <loc>https://forgekit.vercel.app/tool/subtle-card-shadow-generator</loc>
-    <lastmod>2026-12-13</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.7</priority>
-  </url>
-  <url>
-    <loc>https://forgekit.vercel.app/tool/neon-glow-shadow-generator</loc>
-    <lastmod>2026-12-13</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.7</priority>
-  </url>
-  <url>
-    <loc>https://forgekit.vercel.app/tool/inset-shadow-generator</loc>
-    <lastmod>2026-12-13</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.7</priority>
-  </url>
-  <url>
     <loc>https://forgekit.vercel.app/tool/css-border-radius-generator</loc>
-    <lastmod>2026-12-13</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.7</priority>
-  </url>
-  <url>
-    <loc>https://forgekit.vercel.app/tool/asymmetric-border-radius</loc>
-    <lastmod>2026-12-13</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.7</priority>
-  </url>
-  <url>
-    <loc>https://forgekit.vercel.app/tool/squircle-border-radius</loc>
     <lastmod>2026-12-13</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
@@ -3457,25 +2551,7 @@
     <priority>0.7</priority>
   </url>
   <url>
-    <loc>https://forgekit.vercel.app/tool/h1-clamp-calculator</loc>
-    <lastmod>2026-12-13</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.7</priority>
-  </url>
-  <url>
-    <loc>https://forgekit.vercel.app/tool/body-clamp-calculator</loc>
-    <lastmod>2026-12-13</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.7</priority>
-  </url>
-  <url>
     <loc>https://forgekit.vercel.app/tool/css-text-shadow-generator</loc>
-    <lastmod>2026-12-13</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.7</priority>
-  </url>
-  <url>
-    <loc>https://forgekit.vercel.app/tool/neon-text-shadow-generator</loc>
     <lastmod>2026-12-13</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
@@ -3487,31 +2563,7 @@
     <priority>0.7</priority>
   </url>
   <url>
-    <loc>https://forgekit.vercel.app/tool/grayscale-css-filter</loc>
-    <lastmod>2026-12-13</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.7</priority>
-  </url>
-  <url>
-    <loc>https://forgekit.vercel.app/tool/hue-saturate-css-filter</loc>
-    <lastmod>2026-12-13</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.7</priority>
-  </url>
-  <url>
     <loc>https://forgekit.vercel.app/tool/aspect-ratio-calculator</loc>
-    <lastmod>2026-12-13</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.7</priority>
-  </url>
-  <url>
-    <loc>https://forgekit.vercel.app/tool/16-9-aspect-ratio-checker</loc>
-    <lastmod>2026-12-13</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.7</priority>
-  </url>
-  <url>
-    <loc>https://forgekit.vercel.app/tool/css-aspect-ratio-helper</loc>
     <lastmod>2026-12-13</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
@@ -3542,42 +2594,6 @@
   </url>
   <url>
     <loc>https://forgekit.vercel.app/tool/pomodoro-focus-timer</loc>
-    <lastmod>2026-12-13</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.7</priority>
-  </url>
-  <url>
-    <loc>https://forgekit.vercel.app/tool/ist-india-world-clock</loc>
-    <lastmod>2026-12-13</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.7</priority>
-  </url>
-  <url>
-    <loc>https://forgekit.vercel.app/tool/us-eastern-world-clock</loc>
-    <lastmod>2026-12-13</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.7</priority>
-  </url>
-  <url>
-    <loc>https://forgekit.vercel.app/tool/us-pacific-world-clock</loc>
-    <lastmod>2026-12-13</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.7</priority>
-  </url>
-  <url>
-    <loc>https://forgekit.vercel.app/tool/london-gmt-world-clock</loc>
-    <lastmod>2026-12-13</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.7</priority>
-  </url>
-  <url>
-    <loc>https://forgekit.vercel.app/tool/utc-world-clock</loc>
-    <lastmod>2026-12-13</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.7</priority>
-  </url>
-  <url>
-    <loc>https://forgekit.vercel.app/tool/tokyo-jst-world-clock</loc>
     <lastmod>2026-12-13</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
@@ -3625,37 +2641,7 @@
     <priority>0.7</priority>
   </url>
   <url>
-    <loc>https://forgekit.vercel.app/tool/deep-work-50-10-pomodoro</loc>
-    <lastmod>2026-12-13</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.7</priority>
-  </url>
-  <url>
-    <loc>https://forgekit.vercel.app/tool/countdown-timer</loc>
-    <lastmod>2026-12-13</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.7</priority>
-  </url>
-  <url>
-    <loc>https://forgekit.vercel.app/tool/5-minute-countdown-timer</loc>
-    <lastmod>2026-12-13</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.7</priority>
-  </url>
-  <url>
-    <loc>https://forgekit.vercel.app/tool/15-minute-countdown-timer</loc>
-    <lastmod>2026-12-13</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.7</priority>
-  </url>
-  <url>
     <loc>https://forgekit.vercel.app/tool/online-stopwatch</loc>
-    <lastmod>2026-12-13</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.7</priority>
-  </url>
-  <url>
-    <loc>https://forgekit.vercel.app/tool/strong-24-char-password</loc>
     <lastmod>2026-12-13</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
@@ -3673,19 +2659,7 @@
     <priority>0.7</priority>
   </url>
   <url>
-    <loc>https://forgekit.vercel.app/tool/dice-roller</loc>
-    <lastmod>2026-12-13</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.7</priority>
-  </url>
-  <url>
-    <loc>https://forgekit.vercel.app/tool/coin-flip</loc>
-    <lastmod>2026-12-13</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.7</priority>
-  </url>
-  <url>
-    <loc>https://forgekit.vercel.app/tool/random-number-generator</loc>
+    <loc>https://forgekit.vercel.app/tool/randomizer</loc>
     <lastmod>2026-12-13</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
@@ -3698,12 +2672,6 @@
   </url>
   <url>
     <loc>https://forgekit.vercel.app/tool/random-team-splitter</loc>
-    <lastmod>2026-12-13</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.7</priority>
-  </url>
-  <url>
-    <loc>https://forgekit.vercel.app/tool/yes-no-decision-flipper</loc>
     <lastmod>2026-12-13</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>

@@ -117,7 +117,7 @@ export function CommandPalette({ open, onClose }: CommandPaletteProps) {
             type="text"
             value={query}
             onChange={(e) => setQuery(e.target.value)}
-            placeholder="Search 610+ browser tools by name, alias, or tag..."
+            placeholder={`Search ${TOOLS.length} browser tools by name, alias, or tag...`}
             aria-label="Search tools"
             className="w-full bg-transparent text-base fk-text-primary placeholder:text-[#718078] dark:placeholder:text-[#B0B0B0] focus:outline-none"
           />

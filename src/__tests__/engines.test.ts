@@ -149,20 +149,15 @@ describe('FormulaEngine Math Accuracy', () => {
     expect(Number(res.raw.compoundInterest)).toBeCloseTo(2100, 6);
   });
 
-  it('calculates GST accurately (Add 18% to 1000 -> 1180; Remove 18% from 1180 -> 1000)', () => {
-    const cfg = getFormulaConfig('gst-calculator');
+  it('computes Statistics (mean, median, mode, std dev, variance) accurately', () => {
+    const cfg = getFormulaConfig('statistics-calculator');
+    const res = evaluateFormula(cfg, { values: '12, 18, 22, 18, 30, 42' });
 
-    const added = evaluateFormula(cfg, { amount: 1000, gstRate: '18', mode: 'add' });
-    expect(Number(added.raw.netAmount)).toBeCloseTo(1000, 6);
-    expect(Number(added.raw.gstAmount)).toBeCloseTo(180, 6);
-    expect(Number(added.raw.cgst)).toBeCloseTo(90, 6);
-    expect(Number(added.raw.sgst)).toBeCloseTo(90, 6);
-    expect(Number(added.raw.grossAmount)).toBeCloseTo(1180, 6);
-
-    const removed = evaluateFormula(cfg, { amount: 1180, gstRate: '18', mode: 'remove' });
-    expect(Number(removed.raw.netAmount)).toBeCloseTo(1000, 6);
-    expect(Number(removed.raw.gstAmount)).toBeCloseTo(180, 6);
-    expect(Number(removed.raw.grossAmount)).toBeCloseTo(1180, 6);
+    expect(Number(res.raw.mean)).toBeCloseTo(23.6667, 3);
+    expect(Number(res.raw.median)).toBeCloseTo(20, 6);
+    expect(res.raw.mode).toBe('18');
+    expect(Number(res.raw.count)).toBe(6);
+    expect(Number(res.raw.stdDev)).toBeCloseTo(9.8263, 3);
   });
 
   it('calculates BMI accurately (70 kg, 175 cm -> 22.86, Normal weight)', () => {

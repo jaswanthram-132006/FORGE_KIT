@@ -242,6 +242,27 @@ export function FormulaEngine({ tool }: FormulaEngineProps) {
                 );
               }
 
+              if (field.type === 'text') {
+                return (
+                  <div key={field.id} className="space-y-1.5">
+                    <label
+                      htmlFor={`fk-field-${field.id}`}
+                      className="block text-xs font-semibold uppercase tracking-wider fk-text-muted"
+                    >
+                      {field.label}
+                    </label>
+                    <textarea
+                      id={`fk-field-${field.id}`}
+                      rows={3}
+                      value={String(value)}
+                      onChange={(e) => updateField(field.id, e.target.value)}
+                      placeholder="Enter numbers separated by commas, spaces, or new lines..."
+                      className="glass-input w-full px-3.5 py-2.5 text-sm font-mono resize-y"
+                    />
+                  </div>
+                );
+              }
+
               return (
                 <div key={field.id} className="space-y-1.5">
                   <div className="flex items-center justify-between gap-2">

@@ -15,11 +15,11 @@ import {
   Zap
 } from 'lucide-react';
 import {
+  ALL_TOOLS,
   CATEGORIES,
   getCategoryById,
   getPopularTools,
-  getToolsByCategory,
-  TOOLS
+  getToolsByCategory
 } from '@/registry';
 import type { ToolDefinition } from '@/types/tool';
 import { useSeoMeta } from '@/hooks/useSeoMeta';
@@ -46,8 +46,8 @@ export function HomePage({
   const popularTools = getPopularTools(6);
 
   useSeoMeta({
-    title: 'ForgeKit — 500+ tools, forged in your browser.',
-    description: `${TOOLS.length}+ free utility tools that run 100% in your browser. Fast, private, offline-ready, with no backend.`,
+    title: `ForgeKit — ${ALL_TOOLS.length} tools, forged in your browser.`,
+    description: `${ALL_TOOLS.length} free utility tools that run 100% in your browser. Fast, private, offline-ready, with no backend.`,
     path: '/'
   });
 
@@ -105,7 +105,7 @@ export function HomePage({
             <span aria-hidden="true">•</span>
             <span>100% Client-Side</span>
             <span aria-hidden="true">•</span>
-            <span>{TOOLS.length}+ Offline Browser Tools</span>
+            <span>{ALL_TOOLS.length} Offline Browser Tools</span>
           </div>
 
           {/* Two-Line Editorial Serif Headline */}
@@ -118,8 +118,8 @@ export function HomePage({
 
           {/* Centered Subtitle */}
           <p className="max-w-xl mx-auto text-sm sm:text-base lg:text-lg fk-text-secondary leading-relaxed">
-            ForgeKit packs {TOOLS.length}+ developer, math, image, PDF, and text utilities into one
-            lightning-fast workspace—100% locally in your browser.
+            ForgeKit packs {ALL_TOOLS.length} developer, math, image, PDF, and text utilities into
+            one lightning-fast workspace—100% locally in your browser.
           </p>
 
           {/* Dual Pill CTA Buttons */}
@@ -145,7 +145,7 @@ export function HomePage({
           <div className="flex flex-wrap items-center justify-center gap-x-4 gap-y-2 text-xs font-medium fk-text-muted pt-1">
             <span className="inline-flex items-center gap-1.5">
               <Sparkles className="w-3.5 h-3.5 fk-icon-accent" />
-              <span>{TOOLS.length}+ Live Tools</span>
+              <span>{ALL_TOOLS.length} Live Tools</span>
             </span>
             <span aria-hidden="true">•</span>
             <span className="inline-flex items-center gap-1.5">
@@ -364,7 +364,7 @@ export function HomePage({
             </p>
           </div>
           <span className="fk-badge-secondary px-3 py-1 text-xs font-semibold shrink-0">
-            {TOOLS.length} total tools
+            {ALL_TOOLS.length} total tools
           </span>
         </div>
 
@@ -423,7 +423,7 @@ export function HomePage({
                 Find Any Tool Instantly
               </h3>
               <p className="mt-1.5 text-xs sm:text-sm fk-text-secondary leading-relaxed">
-                Fuzzy-search all {TOOLS.length} utilities by name, unit pair, tag, or alias.
+                Fuzzy-search all {ALL_TOOLS.length} utilities by name, unit pair, tag, or alias.
               </p>
             </div>
 
@@ -456,7 +456,7 @@ export function HomePage({
             className="glass-pill px-4 min-h-[44px] inline-flex items-center gap-2 text-xs font-semibold fk-text-primary shrink-0"
           >
             <Search className="w-3.5 h-3.5 fk-icon-accent" />
-            <span>Browse all {TOOLS.length}</span>
+            <span>Browse all {ALL_TOOLS.length}</span>
           </button>
         </div>
 

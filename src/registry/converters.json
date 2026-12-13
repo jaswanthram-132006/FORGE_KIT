@@ -8808,7 +8808,8 @@
     "seo": {
       "title": "Radiation Dose Converter – ForgeKit",
       "description": "Convert absorbed and equivalent radiation doses across Sievert (Sv), mSv, µSv, rem, mrem, Gray (Gy), and rad."
-    }
+    },
+    "disclaimer": "hardware"
   },
   {
     "id": "msv-to-mrem",
@@ -8884,7 +8885,8 @@
     "seo": {
       "title": "Millisievert to Millirem – ForgeKit",
       "description": "Convert Millisievert (mSv) to Millirem (mrem) directly in your browser with full radiation comparison table."
-    }
+    },
+    "disclaimer": "hardware"
   },
   {
     "id": "viscosity-converter",

@@ -1,14 +1,28 @@
 import { useEffect } from 'react';
-import { Link, useParams } from 'react-router-dom';
-import { ChevronRight, Share2, Star } from 'lucide-react';
-import { getCategoryById, getRelatedTools, getToolBySlug } from '@/registry';
-import type { ToolDefinition } from '@/types/tool';
+import { Link, Navigate, useParams } from 'react-router-dom';
+import { ChevronRight, Info, Share2, ShieldCheck, Star } from 'lucide-react';
+import { getCategoryById, getRedirectTargetSlug, getRelatedTools, getToolBySlug } from '@/registry';
+import type { ToolDefinition, ToolDisclaimerType } from '@/types/tool';
 import { useSeoMeta } from '@/hooks/useSeoMeta';
 import { useToast } from '@/components/Toast';
 import { DynamicIcon } from '@/components/DynamicIcon';
 import { EngineMount } from '@/components/EngineMount';
 import { ToolCard } from '@/components/ToolCard';
 import { NotFoundPage } from './NotFoundPage';
+
+const DISCLAIMER_COPY: Record<ToolDisclaimerType, string> = {
+  investment:
+    'Illustrative estimate based on your entered assumptions—not financial advice or guaranteed returns.',
+  loan:
+    'Mathematical estimate only—actual bank interest rates, fees, and loan approval terms may vary.',
+  health:
+    'For general informational purposes only—not medical advice. Consult a qualified healthcare professional.',
+  stock: 'For reference calculations only—not investment or trading advice.',
+  hardware:
+    'Approximate estimate only—verify specifications with a certified technician or manufacturer before purchasing.',
+  security:
+    '100% client-side—your inputs and generated secrets run locally and never leave your browser.'
+};
 
 interface ToolPageProps {
   isFavorite: (toolId: string) => boolean;
@@ -22,7 +36,8 @@ export function ToolPage({
   onRecordRecent
 }: ToolPageProps) {
   const { slug = '' } = useParams<{ slug: string }>();
-  const tool = getToolBySlug(slug);
+  const redirectTarget = getRedirectTargetSlug(slug);
+  const tool = redirectTarget ? undefined : getToolBySlug(slug);
   const { showToast } = useToast();
 
   useSeoMeta({
@@ -38,6 +53,10 @@ export function ToolPage({
     if (!tool) return;
     onRecordRecent(tool.id);
   }, [tool, onRecordRecent]);
+
+  if (redirectTarget) {
+    return <Navigate to={`/tool/${redirectTarget}`} replace />;
+  }
 
   if (!tool) {
     return <NotFoundPage />;
@@ -133,6 +152,22 @@ export function ToolPage({
           </button>
         </div>
       </header>
+
+      {/* Contextual Disclaimer Banner */}
+      {tool.disclaimer && DISCLAIMER_COPY[tool.disclaimer] && (
+        <aside
+          role="note"
+          aria-label="Tool notice"
+          className="glass px-4 sm:px-5 py-3 flex items-start gap-3 text-xs sm:text-sm fk-text-secondary"
+        >
+          {tool.disclaimer === 'security' ? (
+            <ShieldCheck className="w-4 h-4 fk-icon-accent shrink-0 mt-0.5" aria-hidden="true" />
+          ) : (
+            <Info className="w-4 h-4 fk-icon-accent shrink-0 mt-0.5" aria-hidden="true" />
+          )}
+          <p className="leading-relaxed">{DISCLAIMER_COPY[tool.disclaimer]}</p>
+        </aside>
+      )}
 
       {/* Engine Mount */}
       <EngineMount tool={tool} />

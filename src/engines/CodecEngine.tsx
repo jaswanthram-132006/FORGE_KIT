@@ -818,6 +818,56 @@ export function CodecEngine({ tool }: CodecEngineProps) {
               </div>
             )}
 
+            {mode === 'chmod-calculator' && (
+              <div className="lg:col-span-2 flex flex-wrap items-center gap-2">
+                <span className="text-xs font-semibold uppercase tracking-wider fk-text-muted mr-1">
+                  Presets:
+                </span>
+                {[
+                  { code: '755', label: '755 (Executable)' },
+                  { code: '644', label: '644 (Standard File)' },
+                  { code: '600', label: '600 (Private Key)' },
+                  { code: '777', label: '777 (Full Access)' }
+                ].map((preset) => (
+                  <button
+                    key={preset.code}
+                    type="button"
+                    onClick={() => setInput(preset.code)}
+                    className={`glass-pill px-3.5 py-1.5 text-xs font-semibold ${
+                      input.trim() === preset.code ? 'fk-active-surface' : 'fk-text-secondary'
+                    }`}
+                  >
+                    {preset.label}
+                  </button>
+                ))}
+              </div>
+            )}
+
+            {mode === 'cron-explainer' && (
+              <div className="lg:col-span-2 flex flex-wrap items-center gap-2">
+                <span className="text-xs font-semibold uppercase tracking-wider fk-text-muted mr-1">
+                  Presets:
+                </span>
+                {[
+                  { expr: '*/5 * * * *', label: 'Every 5 min (*/5 * * * *)' },
+                  { expr: '0 0 * * *', label: 'Midnight Daily (0 0 * * *)' },
+                  { expr: '0 * * * *', label: 'Hourly (0 * * * *)' },
+                  { expr: '0 9 * * 1', label: 'Mon 9 AM (0 9 * * 1)' }
+                ].map((preset) => (
+                  <button
+                    key={preset.expr}
+                    type="button"
+                    onClick={() => setInput(preset.expr)}
+                    className={`glass-pill px-3.5 py-1.5 text-xs font-semibold ${
+                      input.trim() === preset.expr ? 'fk-active-surface' : 'fk-text-secondary'
+                    }`}
+                  >
+                    {preset.label}
+                  </button>
+                ))}
+              </div>
+            )}
+
             <div className="space-y-2">
               <label
                 htmlFor="fk-codec-input"

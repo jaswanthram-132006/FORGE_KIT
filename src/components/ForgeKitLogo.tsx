@@ -1,4 +1,5 @@
 import { useId } from 'react';
+import { ALL_TOOLS } from '@/registry';
 
 interface ForgeKitLogoProps {
   size?: 'sm' | 'md' | 'lg';
@@ -124,7 +125,7 @@ export function ForgeKitLogo({
           </span>
           {showTagline && (
             <span className="text-xs sm:text-sm font-medium fk-text-secondary">
-              500+ tools, forged in your browser.
+              {ALL_TOOLS.length} tools, forged in your browser.
             </span>
           )}
         </div>

@@ -2,12 +2,15 @@ import { describe, expect, it, vi } from 'vitest';
 import { renderToStaticMarkup } from 'react-dom/server';
 import { MemoryRouter, Route, Routes } from 'react-router-dom';
 import {
+  ALL_TOOLS,
   CATEGORIES,
   getCategoryById,
+  getRedirectTargetSlug,
   getRelatedTools,
   getToolById,
   getToolBySlug,
   getToolsByCategory,
+  TOOL_REDIRECTS,
   TOOLS
 } from '@/registry';
 import { CATEGORY_IDS, VALID_ENGINES, type ToolDefinition } from '@/types/tool';
@@ -157,9 +160,10 @@ function renderEngineDirect(tool: ToolDefinition): string {
   }
 }
 
-describe('ForgeKit 610-Tool End-to-End Automated Verification', () => {
-  it('verifies registry integrity, exact 610 tool count, unique IDs/slugs, and route lookups', () => {
-    expect(TOOLS).toHaveLength(610);
+describe('ForgeKit All-Tool End-to-End Automated Verification', () => {
+  it('verifies registry integrity, exact 438 tool count, unique IDs/slugs, redirects, and route lookups', () => {
+    expect(ALL_TOOLS).toHaveLength(438);
+    expect(TOOLS).toHaveLength(438);
     expect(CATEGORIES).toHaveLength(7);
 
     const seenIds = new Set<string>();
@@ -167,7 +171,7 @@ describe('ForgeKit 610-Tool End-to-End Automated Verification', () => {
     const validCategories = new Set<string>(CATEGORY_IDS);
     const validEngines = new Set<string>(VALID_ENGINES.filter((e) => e !== 'placeholder'));
 
-    for (const tool of TOOLS) {
+    for (const tool of ALL_TOOLS) {
       expect(seenIds.has(tool.id)).toBe(false);
       expect(seenSlugs.has(tool.slug)).toBe(false);
       seenIds.add(tool.id);
@@ -183,6 +187,11 @@ describe('ForgeKit 610-Tool End-to-End Automated Verification', () => {
 
       const related = getRelatedTools(tool, 3);
       expect(related.every((r) => r.id !== tool.id)).toBe(true);
+    }
+
+    for (const [oldSlug, targetSlug] of Object.entries(TOOL_REDIRECTS)) {
+      expect(getRedirectTargetSlug(oldSlug)).toBe(targetSlug);
+      expect(getToolBySlug(targetSlug)).toBeDefined();
     }
 
     for (const cat of CATEGORIES) {
@@ -213,9 +222,9 @@ describe('ForgeKit 610-Tool End-to-End Automated Verification', () => {
     }
   });
 
-  it('executes every Calculator tool (154 tools) cleanly at default, min, and max bounds', () => {
+  it('executes every Calculator tool (138 tools) cleanly at default, min, and max bounds', () => {
     const calculators = getToolsByCategory('calculators');
-    expect(calculators).toHaveLength(154);
+    expect(calculators).toHaveLength(138);
 
     for (const tool of calculators) {
       const cfg = tool.config as unknown as FormulaToolConfig;
@@ -253,9 +262,9 @@ describe('ForgeKit 610-Tool End-to-End Automated Verification', () => {
     }
   });
 
-  it('executes every Text tool config (90 tools) cleanly through text logic handlers', () => {
+  it('executes every Text tool config (44 tools) cleanly through text logic handlers', () => {
     const textTools = getToolsByCategory('text');
-    expect(textTools).toHaveLength(90);
+    expect(textTools).toHaveLength(44);
 
     for (const tool of textTools) {
       const cfg = tool.config as {
@@ -376,9 +385,9 @@ describe('ForgeKit 610-Tool End-to-End Automated Verification', () => {
     }
   });
 
-  it('executes every Developer / Codec tool config (82 tools) cleanly', async () => {
+  it('executes every Developer / Codec tool config (42 tools) cleanly', async () => {
     const devTools = getToolsByCategory('developer');
-    expect(devTools).toHaveLength(82);
+    expect(devTools).toHaveLength(42);
 
     const sampleJwt =
       'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.' +
@@ -493,9 +502,9 @@ describe('ForgeKit 610-Tool End-to-End Automated Verification', () => {
     }
   });
 
-  it('executes every Date & Everyday tool config (32 tools) cleanly', () => {
+  it('executes every Date & Everyday tool config (18 tools) cleanly', () => {
     const everydayTools = getToolsByCategory('date-everyday');
-    expect(everydayTools).toHaveLength(32);
+    expect(everydayTools).toHaveLength(18);
 
     for (const tool of everydayTools) {
       const cfg = tool.config as {
@@ -592,9 +601,9 @@ describe('ForgeKit 610-Tool End-to-End Automated Verification', () => {
     }
   });
 
-  it('executes every Image & PDF tool config (57 tools) and Visual tool config (43 tools) cleanly', () => {
+  it('executes every Image & PDF tool config (30 tools) and Visual tool config (14 tools) cleanly', () => {
     const imagePdfTools = getToolsByCategory('image-pdf');
-    expect(imagePdfTools).toHaveLength(57);
+    expect(imagePdfTools).toHaveLength(30);
 
     for (const tool of imagePdfTools) {
       const cfg = tool.config as {
@@ -632,7 +641,7 @@ describe('ForgeKit 610-Tool End-to-End Automated Verification', () => {
     }
 
     const visualTools = getToolsByCategory('visual');
-    expect(visualTools).toHaveLength(43);
+    expect(visualTools).toHaveLength(14);
 
     for (const tool of visualTools) {
       const cfg = tool.config as {
@@ -745,10 +754,10 @@ describe('ForgeKit 610-Tool End-to-End Automated Verification', () => {
     }
   });
 
-  it('mounts and renders ALL 610 tool UI components cleanly with zero runtime errors, NaN, or undefined', () => {
-    expect(TOOLS).toHaveLength(610);
+  it('mounts and renders ALL 438 tool UI components cleanly with zero runtime errors, NaN, or undefined', () => {
+    expect(ALL_TOOLS).toHaveLength(438);
 
-    for (const tool of TOOLS) {
+    for (const tool of ALL_TOOLS) {
       const html = renderEngineDirect(tool);
       expect(html.length).toBeGreaterThan(100);
       expect(html).toContain('<section');
@@ -757,7 +766,7 @@ describe('ForgeKit 610-Tool End-to-End Automated Verification', () => {
     }
   });
 
-  it('mounts and renders AppLayout, HomePage, all 7 CategoryPages, sample ToolPages, and NotFoundPage cleanly', () => {
+  it('mounts and renders AppLayout, HomePage, CategoryPages, ToolPage disclaimers, and NotFoundPage cleanly', () => {
     const homeHtml = renderWithProviders(
       <AppLayout theme="light" onToggleTheme={() => {}} favoriteCount={2}>
         <HomePage
@@ -774,11 +783,37 @@ describe('ForgeKit 610-Tool End-to-End Automated Verification', () => {
     expect(homeHtml).toContain('Quick Search');
     expect(homeHtml).toContain('Forge your workflow.');
     expect(homeHtml).toContain('Build without limits.');
-    expect(homeHtml).toContain('610+ Live Tools');
+    expect(homeHtml).toContain(`${ALL_TOOLS.length} Live Tools`);
     expect(homeHtml).toContain('Pinned Favorites');
     expect(homeHtml).toContain('Recently Opened');
     expect(homeHtml).toContain('All 7 Categories');
     expect(homeHtml).toContain('152 unit, data &amp; currency tools');
+
+    for (const slug of [
+      'sip-calculator',
+      'emi-calculator',
+      'bmi-calculator',
+      'pe-ratio-calculator',
+      'ups-backup-time-calculator',
+      'chmod-calculator'
+    ]) {
+      const html = renderWithProviders(
+        <Routes>
+          <Route
+            path="/tool/:slug"
+            element={
+              <ToolPage
+                isFavorite={() => false}
+                onToggleFavorite={() => {}}
+                onRecordRecent={() => {}}
+              />
+            }
+          />
+        </Routes>,
+        `/tool/${slug}`
+      );
+      expect(html).toContain('role="note"');
+    }
 
     const innerShellHtml = renderWithProviders(
       <AppLayout theme="light" onToggleTheme={() => {}} favoriteCount={1}>

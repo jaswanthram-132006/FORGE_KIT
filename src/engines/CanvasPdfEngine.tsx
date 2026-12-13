@@ -747,6 +747,58 @@ export function CanvasPdfEngine({ tool }: CanvasPdfEngineProps) {
             {mode === 'image-resize' && sourceImage && (
               <div className="grid grid-cols-1 lg:grid-cols-12 gap-5 items-start">
                 <div className="lg:col-span-5 glass p-4 sm:p-5 space-y-4">
+                  <div className="space-y-1.5">
+                    <label
+                      htmlFor="fk-resize-preset"
+                      className="block text-xs font-semibold uppercase tracking-wider fk-text-muted"
+                    >
+                      Social &amp; Standard Presets
+                    </label>
+                    <select
+                      id="fk-resize-preset"
+                      value={`${targetWidth}x${targetHeight}`}
+                      onChange={(e) => {
+                        const [wStr, hStr] = e.target.value.split('x');
+                        const w = Number(wStr);
+                        const h = Number(hStr);
+                        if (w > 0 && h > 0) {
+                          setLockAspect(false);
+                          setTargetWidth(w);
+                          setTargetHeight(h);
+                        }
+                      }}
+                      className="glass-input w-full px-3.5 py-2 text-sm font-medium cursor-pointer"
+                    >
+                      <option value="" className="fk-select-option">
+                        Custom Dimensions
+                      </option>
+                      {[
+                        ['1080x1080', 'Instagram Square (1080×1080)'],
+                        ['1080x1350', 'Instagram Portrait (1080×1350)'],
+                        ['1080x1920', 'Instagram Story / Reels (1080×1920)'],
+                        ['1280x720', 'YouTube Thumbnail / HD 720p (1280×720)'],
+                        ['1584x396', 'LinkedIn Banner (1584×396)'],
+                        ['1200x627', 'LinkedIn Post (1200×627)'],
+                        ['1500x500', 'X / Twitter Header (1500×500)'],
+                        ['1200x675', 'X / Twitter Post (1200×675)'],
+                        ['820x312', 'Facebook Cover (820×312)'],
+                        ['1200x630', 'Open Graph OG Image (1200×630)'],
+                        ['1920x1080', 'Full HD 1080p (1920×1080)'],
+                        ['3840x2160', '4K UHD (3840×2160)'],
+                        ['413x531', 'Passport Photo 35×45mm (413×531)'],
+                        ['1000x1000', 'Square Product (1000×1000)'],
+                        ['512x512', 'PWA App Icon (512×512)'],
+                        ['192x192', 'PWA App Icon (192×192)'],
+                        ['64x64', 'Favicon (64×64)'],
+                        ['32x32', 'Favicon (32×32)']
+                      ].map(([val, label]) => (
+                        <option key={val} value={val} className="fk-select-option">
+                          {label}
+                        </option>
+                      ))}
+                    </select>
+                  </div>
+
                   <div className="grid grid-cols-2 gap-3">
                     <div className="space-y-1">
                       <label

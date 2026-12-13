@@ -28,6 +28,14 @@ export interface ToolSeo {
   description: string;
 }
 
+export type ToolDisclaimerType =
+  | 'investment'
+  | 'loan'
+  | 'health'
+  | 'stock'
+  | 'hardware'
+  | 'security';
+
 export interface ToolDefinition {
   id: string;
   name: string;
@@ -39,6 +47,7 @@ export interface ToolDefinition {
   aliases: string[];
   icon: string;
   popular?: boolean;
+  disclaimer?: ToolDisclaimerType;
   config: Record<string, unknown>;
   seo: ToolSeo;
 }

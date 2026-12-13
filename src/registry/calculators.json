@@ -77,7 +77,8 @@
     "seo": {
       "title": "EMI Calculator – ForgeKit",
       "description": "Calculate monthly loan EMI, total interest payable, principal vs. interest visual split, and yearly amortization schedule."
-    }
+    },
+    "disclaimer": "loan"
   },
   {
     "id": "sip-calculator",
@@ -141,7 +142,8 @@
     "seo": {
       "title": "SIP Calculator – ForgeKit",
       "description": "Project Systematic Investment Plan (SIP) mutual fund wealth, total invested amount, estimated returns, and yearly growth."
-    }
+    },
+    "disclaimer": "investment"
   },
   {
     "id": "compound-interest-calculator",
@@ -232,92 +234,6 @@
     }
   },
   {
-    "id": "gst-calculator",
-    "name": "GST Calculator",
-    "slug": "gst-calculator",
-    "category": "calculators",
-    "engine": "formula",
-    "description": "Add or remove GST (5%, 12%, 18%, 28%) with instant Net Amount, GST Amount, CGST/SGST split, and Gross Total.",
-    "tags": [
-      "gst",
-      "tax",
-      "cgst",
-      "sgst",
-      "invoice",
-      "india",
-      "finance"
-    ],
-    "aliases": [
-      "tax calculator",
-      "reverse gst",
-      "cgst sgst",
-      "gst inclusive",
-      "gst exclusive"
-    ],
-    "icon": "Receipt",
-    "popular": true,
-    "config": {
-      "formula": "gst",
-      "currencySymbol": "₹",
-      "fields": [
-        {
-          "id": "amount",
-          "label": "Amount",
-          "type": "number",
-          "defaultValue": 1000,
-          "min": 0,
-          "max": 1000000000,
-          "step": 100,
-          "prefix": "₹"
-        },
-        {
-          "id": "gstRate",
-          "label": "GST Slab Rate",
-          "type": "select",
-          "defaultValue": "18",
-          "options": [
-            {
-              "label": "5% GST (2.5% + 2.5%)",
-              "value": "5"
-            },
-            {
-              "label": "12% GST (6% + 6%)",
-              "value": "12"
-            },
-            {
-              "label": "18% GST (9% + 9%)",
-              "value": "18"
-            },
-            {
-              "label": "28% GST (14% + 14%)",
-              "value": "28"
-            }
-          ]
-        },
-        {
-          "id": "mode",
-          "label": "Calculation Mode",
-          "type": "toggle",
-          "defaultValue": "add",
-          "options": [
-            {
-              "label": "Add GST (+)",
-              "value": "add"
-            },
-            {
-              "label": "Remove GST (-)",
-              "value": "remove"
-            }
-          ]
-        }
-      ]
-    },
-    "seo": {
-      "title": "GST Calculator – ForgeKit",
-      "description": "Add or remove GST (5%, 12%, 18%, 28%) with instant Net Amount, GST Amount, CGST/SGST split, and Gross Total."
-    }
-  },
-  {
     "id": "bmi-calculator",
     "name": "BMI & Body Composition Calculator",
     "slug": "bmi-calculator",
@@ -368,7 +284,8 @@
     "seo": {
       "title": "BMI & Body Composition Calculator – ForgeKit",
       "description": "Compute Body Mass Index (BMI), WHO classification, healthy weight range, BMI Prime, and Ponderal Index."
-    }
+    },
+    "disclaimer": "health"
   },
   {
     "id": "home-loan-emi-calculator",
@@ -443,7 +360,8 @@
     "seo": {
       "title": "Home Loan EMI Calculator – ForgeKit",
       "description": "Calculate monthly Home Loan EMI, total interest payable, and full yearly amortization schedule."
-    }
+    },
+    "disclaimer": "loan"
   },
   {
     "id": "car-loan-emi-calculator",
@@ -518,7 +436,8 @@
     "seo": {
       "title": "Car Loan EMI Calculator – ForgeKit",
       "description": "Calculate monthly Car Loan EMI, total interest payable, and full yearly amortization schedule."
-    }
+    },
+    "disclaimer": "loan"
   },
   {
     "id": "personal-loan-emi-calculator",
@@ -593,7 +512,8 @@
     "seo": {
       "title": "Personal Loan EMI Calculator – ForgeKit",
       "description": "Calculate monthly Personal Loan EMI, total interest payable, and full yearly amortization schedule."
-    }
+    },
+    "disclaimer": "loan"
   },
   {
     "id": "education-loan-emi-calculator",
@@ -668,7 +588,8 @@
     "seo": {
       "title": "Education Loan EMI Calculator – ForgeKit",
       "description": "Calculate monthly Education Loan EMI, total interest payable, and full yearly amortization schedule."
-    }
+    },
+    "disclaimer": "loan"
   },
   {
     "id": "bike-loan-emi-calculator",
@@ -743,7 +664,8 @@
     "seo": {
       "title": "Two-Wheeler / Bike Loan EMI Calculator – ForgeKit",
       "description": "Calculate monthly Two-Wheeler / Bike Loan EMI, total interest payable, and full yearly amortization schedule."
-    }
+    },
+    "disclaimer": "loan"
   },
   {
     "id": "gold-loan-emi-calculator",
@@ -818,7 +740,8 @@
     "seo": {
       "title": "Gold Loan EMI Calculator – ForgeKit",
       "description": "Calculate monthly Gold Loan EMI, total interest payable, and full yearly amortization schedule."
-    }
+    },
+    "disclaimer": "loan"
   },
   {
     "id": "business-loan-emi-calculator",
@@ -893,7 +816,8 @@
     "seo": {
       "title": "Business Loan EMI Calculator – ForgeKit",
       "description": "Calculate monthly Business Loan EMI, total interest payable, and full yearly amortization schedule."
-    }
+    },
+    "disclaimer": "loan"
   },
   {
     "id": "mortgage-emi-calculator",
@@ -968,7 +892,8 @@
     "seo": {
       "title": "USD Mortgage Payment Calculator – ForgeKit",
       "description": "Calculate monthly USD Mortgage Payment, total interest payable, and full yearly amortization schedule."
-    }
+    },
+    "disclaimer": "loan"
   },
   {
     "id": "15-year-mortgage-emi",
@@ -1043,7 +968,8 @@
     "seo": {
       "title": "15-Year Mortgage EMI Calculator – ForgeKit",
       "description": "Calculate monthly 15-Year Mortgage EMI, total interest payable, and full yearly amortization schedule."
-    }
+    },
+    "disclaimer": "loan"
   },
   {
     "id": "30-year-mortgage-emi",
@@ -1118,7 +1044,8 @@
     "seo": {
       "title": "30-Year Mortgage EMI Calculator – ForgeKit",
       "description": "Calculate monthly 30-Year Mortgage EMI, total interest payable, and full yearly amortization schedule."
-    }
+    },
+    "disclaimer": "loan"
   },
   {
     "id": "mutual-fund-sip-calculator",
@@ -1178,7 +1105,8 @@
     "seo": {
       "title": "Mutual Fund Wealth SIP Calculator – ForgeKit",
       "description": "Estimate future corpus, invested capital, and yearly returns for Mutual Fund Wealth SIP."
-    }
+    },
+    "disclaimer": "investment"
   },
   {
     "id": "elss-sip-calculator",
@@ -1238,7 +1166,8 @@
     "seo": {
       "title": "ELSS Tax Saver SIP Calculator – ForgeKit",
       "description": "Estimate future corpus, invested capital, and yearly returns for ELSS Tax Saver SIP."
-    }
+    },
+    "disclaimer": "investment"
   },
   {
     "id": "crorepati-sip-calculator",
@@ -1298,7 +1227,8 @@
     "seo": {
       "title": "Crorepati Target SIP Planner – ForgeKit",
       "description": "Estimate future corpus, invested capital, and yearly returns for Crorepati Target SIP Planner."
-    }
+    },
+    "disclaimer": "investment"
   },
   {
     "id": "usd-sip-calculator",
@@ -1358,7 +1288,8 @@
     "seo": {
       "title": "USD Monthly Investment Calculator – ForgeKit",
       "description": "Estimate future corpus, invested capital, and yearly returns for USD Monthly Investment."
-    }
+    },
+    "disclaimer": "investment"
   },
   {
     "id": "fd-calculator",
@@ -1442,7 +1373,8 @@
     "seo": {
       "title": "Fixed Deposit (FD) Quarterly Compounding Calculator – ForgeKit",
       "description": "Project maturity value and accrued compound interest for Fixed Deposit (FD) Quarterly Compounding."
-    }
+    },
+    "disclaimer": "investment"
   },
   {
     "id": "lumpsum-calculator",
@@ -1526,7 +1458,8 @@
     "seo": {
       "title": "Lumpsum Mutual Fund Calculator – ForgeKit",
       "description": "Project maturity value and accrued compound interest for Lumpsum Mutual Fund."
-    }
+    },
+    "disclaimer": "investment"
   },
   {
     "id": "monthly-compounding-calculator",
@@ -1694,326 +1627,6 @@
     "seo": {
       "title": "Half-Yearly Compound Interest Calculator – ForgeKit",
       "description": "Project maturity value and accrued compound interest for Half-Yearly Compound Interest."
-    }
-  },
-  {
-    "id": "gst-5-percent-calculator",
-    "name": "GST 5% Calculator (Add / Remove)",
-    "slug": "gst-5-percent-calculator",
-    "category": "calculators",
-    "engine": "formula",
-    "description": "Instantly add or extract 5% GST with CGST (2.5%) and SGST (2.5%) split.",
-    "tags": [
-      "gst",
-      "5%",
-      "tax",
-      "cgst",
-      "sgst"
-    ],
-    "aliases": [
-      "5% gst calculator"
-    ],
-    "icon": "Receipt",
-    "popular": false,
-    "config": {
-      "formula": "gst",
-      "currencySymbol": "₹",
-      "fields": [
-        {
-          "id": "amount",
-          "label": "Amount",
-          "type": "number",
-          "defaultValue": 1000,
-          "min": 0,
-          "max": 1000000000,
-          "step": 100,
-          "prefix": "₹"
-        },
-        {
-          "id": "gstRate",
-          "label": "GST Slab",
-          "type": "select",
-          "defaultValue": "5",
-          "options": [
-            {
-              "label": "5% GST",
-              "value": "5"
-            },
-            {
-              "label": "12% GST",
-              "value": "12"
-            },
-            {
-              "label": "18% GST",
-              "value": "18"
-            },
-            {
-              "label": "28% GST",
-              "value": "28"
-            }
-          ]
-        },
-        {
-          "id": "mode",
-          "label": "Mode",
-          "type": "toggle",
-          "defaultValue": "add",
-          "options": [
-            {
-              "label": "Add GST (+)",
-              "value": "add"
-            },
-            {
-              "label": "Remove GST (-)",
-              "value": "remove"
-            }
-          ]
-        }
-      ]
-    },
-    "seo": {
-      "title": "GST 5% Calculator (Add / Remove) – ForgeKit",
-      "description": "Instantly add or extract 5% GST with CGST (2.5%) and SGST (2.5%) split."
-    }
-  },
-  {
-    "id": "gst-12-percent-calculator",
-    "name": "GST 12% Calculator (Add / Remove)",
-    "slug": "gst-12-percent-calculator",
-    "category": "calculators",
-    "engine": "formula",
-    "description": "Instantly add or extract 12% GST with CGST (6%) and SGST (6%) split.",
-    "tags": [
-      "gst",
-      "12%",
-      "tax",
-      "cgst",
-      "sgst"
-    ],
-    "aliases": [
-      "12% gst calculator"
-    ],
-    "icon": "Receipt",
-    "popular": false,
-    "config": {
-      "formula": "gst",
-      "currencySymbol": "₹",
-      "fields": [
-        {
-          "id": "amount",
-          "label": "Amount",
-          "type": "number",
-          "defaultValue": 1000,
-          "min": 0,
-          "max": 1000000000,
-          "step": 100,
-          "prefix": "₹"
-        },
-        {
-          "id": "gstRate",
-          "label": "GST Slab",
-          "type": "select",
-          "defaultValue": "12",
-          "options": [
-            {
-              "label": "5% GST",
-              "value": "5"
-            },
-            {
-              "label": "12% GST",
-              "value": "12"
-            },
-            {
-              "label": "18% GST",
-              "value": "18"
-            },
-            {
-              "label": "28% GST",
-              "value": "28"
-            }
-          ]
-        },
-        {
-          "id": "mode",
-          "label": "Mode",
-          "type": "toggle",
-          "defaultValue": "add",
-          "options": [
-            {
-              "label": "Add GST (+)",
-              "value": "add"
-            },
-            {
-              "label": "Remove GST (-)",
-              "value": "remove"
-            }
-          ]
-        }
-      ]
-    },
-    "seo": {
-      "title": "GST 12% Calculator (Add / Remove) – ForgeKit",
-      "description": "Instantly add or extract 12% GST with CGST (6%) and SGST (6%) split."
-    }
-  },
-  {
-    "id": "gst-18-percent-calculator",
-    "name": "GST 18% Calculator (Add / Remove)",
-    "slug": "gst-18-percent-calculator",
-    "category": "calculators",
-    "engine": "formula",
-    "description": "Instantly add or extract 18% GST with CGST (9%) and SGST (9%) split.",
-    "tags": [
-      "gst",
-      "18%",
-      "tax",
-      "cgst",
-      "sgst"
-    ],
-    "aliases": [
-      "18% gst calculator"
-    ],
-    "icon": "Receipt",
-    "popular": false,
-    "config": {
-      "formula": "gst",
-      "currencySymbol": "₹",
-      "fields": [
-        {
-          "id": "amount",
-          "label": "Amount",
-          "type": "number",
-          "defaultValue": 1000,
-          "min": 0,
-          "max": 1000000000,
-          "step": 100,
-          "prefix": "₹"
-        },
-        {
-          "id": "gstRate",
-          "label": "GST Slab",
-          "type": "select",
-          "defaultValue": "18",
-          "options": [
-            {
-              "label": "5% GST",
-              "value": "5"
-            },
-            {
-              "label": "12% GST",
-              "value": "12"
-            },
-            {
-              "label": "18% GST",
-              "value": "18"
-            },
-            {
-              "label": "28% GST",
-              "value": "28"
-            }
-          ]
-        },
-        {
-          "id": "mode",
-          "label": "Mode",
-          "type": "toggle",
-          "defaultValue": "add",
-          "options": [
-            {
-              "label": "Add GST (+)",
-              "value": "add"
-            },
-            {
-              "label": "Remove GST (-)",
-              "value": "remove"
-            }
-          ]
-        }
-      ]
-    },
-    "seo": {
-      "title": "GST 18% Calculator (Add / Remove) – ForgeKit",
-      "description": "Instantly add or extract 18% GST with CGST (9%) and SGST (9%) split."
-    }
-  },
-  {
-    "id": "gst-28-percent-calculator",
-    "name": "GST 28% Calculator (Add / Remove)",
-    "slug": "gst-28-percent-calculator",
-    "category": "calculators",
-    "engine": "formula",
-    "description": "Instantly add or extract 28% GST with CGST (14%) and SGST (14%) split.",
-    "tags": [
-      "gst",
-      "28%",
-      "tax",
-      "cgst",
-      "sgst"
-    ],
-    "aliases": [
-      "28% gst calculator"
-    ],
-    "icon": "Receipt",
-    "popular": false,
-    "config": {
-      "formula": "gst",
-      "currencySymbol": "₹",
-      "fields": [
-        {
-          "id": "amount",
-          "label": "Amount",
-          "type": "number",
-          "defaultValue": 1000,
-          "min": 0,
-          "max": 1000000000,
-          "step": 100,
-          "prefix": "₹"
-        },
-        {
-          "id": "gstRate",
-          "label": "GST Slab",
-          "type": "select",
-          "defaultValue": "28",
-          "options": [
-            {
-              "label": "5% GST",
-              "value": "5"
-            },
-            {
-              "label": "12% GST",
-              "value": "12"
-            },
-            {
-              "label": "18% GST",
-              "value": "18"
-            },
-            {
-              "label": "28% GST",
-              "value": "28"
-            }
-          ]
-        },
-        {
-          "id": "mode",
-          "label": "Mode",
-          "type": "toggle",
-          "defaultValue": "add",
-          "options": [
-            {
-              "label": "Add GST (+)",
-              "value": "add"
-            },
-            {
-              "label": "Remove GST (-)",
-              "value": "remove"
-            }
-          ]
-        }
-      ]
-    },
-    "seo": {
-      "title": "GST 28% Calculator (Add / Remove) – ForgeKit",
-      "description": "Instantly add or extract 28% GST with CGST (14%) and SGST (14%) split."
     }
   },
   {
@@ -2343,222 +1956,8 @@
     "seo": {
       "title": "Recurring Deposit (RD) Calculator – ForgeKit",
       "description": "Estimate Recurring Deposit maturity amount and interest earned with quarterly compounding."
-    }
-  },
-  {
-    "id": "ppf-calculator",
-    "name": "PPF (Public Provident Fund) Calculator",
-    "slug": "ppf-calculator",
-    "category": "calculators",
-    "engine": "formula",
-    "description": "Estimate long-term tax-free PPF corpus from yearly contribution and compounding tenure.",
-    "tags": [
-      "ppf",
-      "provident fund",
-      "tax free",
-      "india",
-      "retirement"
-    ],
-    "aliases": [
-      "ppf maturity calculator"
-    ],
-    "icon": "TrendingUp",
-    "popular": false,
-    "config": {
-      "formula": "custom",
-      "fields": [
-        {
-          "id": "yearly",
-          "label": "Yearly Investment",
-          "type": "number",
-          "defaultValue": 150000,
-          "min": 500,
-          "max": 150000,
-          "step": 5000,
-          "prefix": "₹"
-        },
-        {
-          "id": "rate",
-          "label": "PPF Interest Rate",
-          "type": "number",
-          "defaultValue": 7.1,
-          "min": 1,
-          "max": 15,
-          "step": 0.1,
-          "suffix": "%"
-        },
-        {
-          "id": "years",
-          "label": "Duration",
-          "type": "number",
-          "defaultValue": 15,
-          "min": 15,
-          "max": 50,
-          "step": 5,
-          "suffix": "yrs"
-        }
-      ],
-      "customExpression": "yearly * ((pow(1 + rate/100, years) - 1) / (rate/100)) * (1 + rate/100)",
-      "customTitle": "PPF Maturity Value",
-      "customUnit": "",
-      "customPrefix": "₹",
-      "customDecimals": 2,
-      "secondaryExpressions": [
-        {
-          "id": "inv",
-          "label": "Total Invested",
-          "expression": "yearly * years",
-          "prefix": "₹"
-        }
-      ]
     },
-    "seo": {
-      "title": "PPF (Public Provident Fund) Calculator – ForgeKit",
-      "description": "Estimate long-term tax-free PPF corpus from yearly contribution and compounding tenure."
-    }
-  },
-  {
-    "id": "epf-calculator",
-    "name": "EPF Retirement Corpus Estimator",
-    "slug": "epf-calculator",
-    "category": "calculators",
-    "engine": "formula",
-    "description": "Project Employee Provident Fund savings from monthly combined contribution, current rate, and service years.",
-    "tags": [
-      "epf",
-      "pf",
-      "retirement",
-      "salary",
-      "india"
-    ],
-    "aliases": [
-      "provident fund calculator"
-    ],
-    "icon": "TrendingUp",
-    "popular": false,
-    "config": {
-      "formula": "custom",
-      "fields": [
-        {
-          "id": "monthly",
-          "label": "Monthly Total PF (Emp + Empr)",
-          "type": "number",
-          "defaultValue": 7200,
-          "min": 500,
-          "prefix": "₹"
-        },
-        {
-          "id": "rate",
-          "label": "EPF Rate",
-          "type": "number",
-          "defaultValue": 8.25,
-          "min": 1,
-          "max": 15,
-          "step": 0.05,
-          "suffix": "%"
-        },
-        {
-          "id": "years",
-          "label": "Years Left",
-          "type": "number",
-          "defaultValue": 25,
-          "min": 1,
-          "max": 45,
-          "suffix": "yrs"
-        }
-      ],
-      "customExpression": "monthly * ((pow(1 + rate/1200, years*12) - 1) / (rate/1200)) * (1 + rate/1200)",
-      "customTitle": "Estimated EPF Corpus",
-      "customUnit": "",
-      "customPrefix": "₹",
-      "customDecimals": 2,
-      "secondaryExpressions": [
-        {
-          "id": "contrib",
-          "label": "Total Contributions",
-          "expression": "monthly * years * 12",
-          "prefix": "₹"
-        }
-      ]
-    },
-    "seo": {
-      "title": "EPF Retirement Corpus Estimator – ForgeKit",
-      "description": "Project Employee Provident Fund savings from monthly combined contribution, current rate, and service years."
-    }
-  },
-  {
-    "id": "nps-calculator",
-    "name": "NPS Pension Corpus Calculator",
-    "slug": "nps-calculator",
-    "category": "calculators",
-    "engine": "formula",
-    "description": "Project National Pension System wealth and 40% annuity allocation at retirement.",
-    "tags": [
-      "nps",
-      "pension",
-      "retirement",
-      "india"
-    ],
-    "aliases": [
-      "national pension scheme calculator"
-    ],
-    "icon": "TrendingUp",
-    "popular": false,
-    "config": {
-      "formula": "custom",
-      "fields": [
-        {
-          "id": "monthly",
-          "label": "Monthly Contribution",
-          "type": "number",
-          "defaultValue": 10000,
-          "min": 500,
-          "prefix": "₹"
-        },
-        {
-          "id": "rate",
-          "label": "Expected Return",
-          "type": "number",
-          "defaultValue": 10,
-          "min": 1,
-          "max": 20,
-          "step": 0.5,
-          "suffix": "%"
-        },
-        {
-          "id": "years",
-          "label": "Years to 60",
-          "type": "number",
-          "defaultValue": 25,
-          "min": 1,
-          "max": 42,
-          "suffix": "yrs"
-        }
-      ],
-      "customExpression": "monthly * ((pow(1 + rate/1200, years*12) - 1) / (rate/1200)) * (1 + rate/1200)",
-      "customTitle": "Total NPS Corpus",
-      "customUnit": "",
-      "customPrefix": "₹",
-      "customDecimals": 2,
-      "secondaryExpressions": [
-        {
-          "id": "lump",
-          "label": "60% Lump Sum Withdrawal",
-          "expression": "0.6 * monthly * ((pow(1 + rate/1200, years*12) - 1) / (rate/1200)) * (1 + rate/1200)",
-          "prefix": "₹"
-        },
-        {
-          "id": "annuity",
-          "label": "40% Annuity Corpus",
-          "expression": "0.4 * monthly * ((pow(1 + rate/1200, years*12) - 1) / (rate/1200)) * (1 + rate/1200)",
-          "prefix": "₹"
-        }
-      ]
-    },
-    "seo": {
-      "title": "NPS Pension Corpus Calculator – ForgeKit",
-      "description": "Project National Pension System wealth and 40% annuity allocation at retirement."
-    }
+    "disclaimer": "investment"
   },
   {
     "id": "step-up-sip-calculator",
@@ -2627,7 +2026,8 @@
     "seo": {
       "title": "Step-Up SIP Estimator – ForgeKit",
       "description": "Approximate SIP corpus with an annual step-up percentage boost."
-    }
+    },
+    "disclaimer": "investment"
   },
   {
     "id": "swp-sustainability-calculator",
@@ -2703,7 +2103,8 @@
     "seo": {
       "title": "SWP (Systematic Withdrawal) Calculator – ForgeKit",
       "description": "Estimate remaining corpus after regular monthly withdrawals and annual portfolio returns."
-    }
+    },
+    "disclaimer": "investment"
   },
   {
     "id": "inflation-calculator",
@@ -2772,7 +2173,8 @@
     "seo": {
       "title": "Inflation Purchasing Power Calculator – ForgeKit",
       "description": "Calculate future cost of today’s expenses adjusted for annual inflation."
-    }
+    },
+    "disclaimer": "investment"
   },
   {
     "id": "retirement-corpus-calculator",
@@ -2833,375 +2235,8 @@
     "seo": {
       "title": "FIRE / Retirement Corpus Calculator (25× Rule) – ForgeKit",
       "description": "Calculate your Financial Independence (FIRE) target corpus from monthly expenses and withdrawal rate."
-    }
-  },
-  {
-    "id": "income-tax-india-new-regime",
-    "name": "Income Tax Estimator (India New Regime)",
-    "slug": "income-tax-india-new-regime",
-    "category": "calculators",
-    "engine": "formula",
-    "description": "Estimate annual tax liability with ₹75,000 standard deduction and New Regime progressive slabs.",
-    "tags": [
-      "income tax",
-      "india",
-      "new regime",
-      "salary",
-      "tax"
-    ],
-    "aliases": [
-      "tax calculator india",
-      "new tax regime"
-    ],
-    "icon": "Receipt",
-    "popular": false,
-    "config": {
-      "formula": "custom",
-      "fields": [
-        {
-          "id": "grossIncome",
-          "label": "Annual Gross Salary",
-          "type": "number",
-          "defaultValue": 1500000,
-          "min": 0,
-          "step": 25000,
-          "prefix": "₹"
-        },
-        {
-          "id": "stdDed",
-          "label": "Standard Deduction",
-          "type": "number",
-          "defaultValue": 75000,
-          "min": 0,
-          "prefix": "₹"
-        }
-      ],
-      "customExpression": "1.04 * (ifgte(max(0, grossIncome - stdDed), 1200001, max(0, min(max(0, grossIncome - stdDed), 800000) - 400000) * 0.05 + max(0, min(max(0, grossIncome - stdDed), 1200000) - 800000) * 0.10 + max(0, min(max(0, grossIncome - stdDed), 1600000) - 1200000) * 0.15 + max(0, min(max(0, grossIncome - stdDed), 2000000) - 1600000) * 0.20 + max(0, min(max(0, grossIncome - stdDed), 2400000) - 2000000) * 0.25 + max(0, max(0, grossIncome - stdDed) - 2400000) * 0.30, 0))",
-      "customTitle": "Estimated Tax (Incl. 4% Cess)",
-      "customUnit": "",
-      "customPrefix": "₹",
-      "customDecimals": 2,
-      "secondaryExpressions": [
-        {
-          "id": "taxable",
-          "label": "Taxable Income",
-          "expression": "max(0, grossIncome - stdDed)",
-          "prefix": "₹"
-        }
-      ]
     },
-    "seo": {
-      "title": "Income Tax Estimator (India New Regime) – ForgeKit",
-      "description": "Estimate annual tax liability with ₹75,000 standard deduction and New Regime progressive slabs."
-    }
-  },
-  {
-    "id": "hra-exemption-calculator",
-    "name": "HRA Tax Exemption Calculator",
-    "slug": "hra-exemption-calculator",
-    "category": "calculators",
-    "engine": "formula",
-    "description": "Compute eligible House Rent Allowance (HRA) tax exemption under Old Regime rules.",
-    "tags": [
-      "hra",
-      "salary",
-      "tax",
-      "rent",
-      "india"
-    ],
-    "aliases": [
-      "house rent allowance calculator"
-    ],
-    "icon": "Receipt",
-    "popular": false,
-    "config": {
-      "formula": "custom",
-      "fields": [
-        {
-          "id": "basic",
-          "label": "Annual Basic + DA",
-          "type": "number",
-          "defaultValue": 600000,
-          "min": 0,
-          "prefix": "₹"
-        },
-        {
-          "id": "hra",
-          "label": "Annual HRA Received",
-          "type": "number",
-          "defaultValue": 240000,
-          "min": 0,
-          "prefix": "₹"
-        },
-        {
-          "id": "rent",
-          "label": "Annual Rent Paid",
-          "type": "number",
-          "defaultValue": 216000,
-          "min": 0,
-          "prefix": "₹"
-        },
-        {
-          "id": "metroPct",
-          "label": "City Allowance (50% Metro / 40% Non-Metro)",
-          "type": "number",
-          "defaultValue": 50,
-          "min": 40,
-          "max": 50,
-          "suffix": "%"
-        }
-      ],
-      "customExpression": "max(0, min(hra, min((metroPct / 100) * basic, rent - 0.1 * basic)))",
-      "customTitle": "Exempt HRA Amount",
-      "customUnit": "",
-      "customPrefix": "₹",
-      "customDecimals": 2,
-      "secondaryExpressions": [
-        {
-          "id": "taxableHra",
-          "label": "Taxable HRA",
-          "expression": "max(0, hra - max(0, min(hra, min((metroPct / 100) * basic, rent - 0.1 * basic))))",
-          "prefix": "₹"
-        }
-      ]
-    },
-    "seo": {
-      "title": "HRA Tax Exemption Calculator – ForgeKit",
-      "description": "Compute eligible House Rent Allowance (HRA) tax exemption under Old Regime rules."
-    }
-  },
-  {
-    "id": "ctc-to-in-hand-salary",
-    "name": "CTC to Monthly In-Hand Salary Estimator",
-    "slug": "ctc-to-in-hand-salary",
-    "category": "calculators",
-    "engine": "formula",
-    "description": "Estimate monthly take-home pay from annual CTC after employer PF, employee PF, and tax deductions.",
-    "tags": [
-      "ctc",
-      "in-hand",
-      "salary",
-      "take home",
-      "payroll"
-    ],
-    "aliases": [
-      "salary calculator",
-      "take home pay"
-    ],
-    "icon": "Receipt",
-    "popular": false,
-    "config": {
-      "formula": "custom",
-      "fields": [
-        {
-          "id": "ctc",
-          "label": "Annual CTC",
-          "type": "number",
-          "defaultValue": 1200000,
-          "min": 0,
-          "step": 25000,
-          "prefix": "₹"
-        },
-        {
-          "id": "deductionPct",
-          "label": "Total PF + Tax + Prof. Tax %",
-          "type": "number",
-          "defaultValue": 14,
-          "min": 0,
-          "max": 50,
-          "step": 0.5,
-          "suffix": "%"
-        }
-      ],
-      "customExpression": "(ctc * (1 - deductionPct / 100)) / 12",
-      "customTitle": "Estimated Monthly In-Hand",
-      "customUnit": "",
-      "customPrefix": "₹",
-      "customDecimals": 2,
-      "secondaryExpressions": [
-        {
-          "id": "annualNet",
-          "label": "Annual Net Pay",
-          "expression": "ctc * (1 - deductionPct / 100)",
-          "prefix": "₹"
-        }
-      ]
-    },
-    "seo": {
-      "title": "CTC to Monthly In-Hand Salary Estimator – ForgeKit",
-      "description": "Estimate monthly take-home pay from annual CTC after employer PF, employee PF, and tax deductions."
-    }
-  },
-  {
-    "id": "gratuity-calculator",
-    "name": "Gratuity Calculator (India)",
-    "slug": "gratuity-calculator",
-    "category": "calculators",
-    "engine": "formula",
-    "description": "Calculate statutory employee gratuity using (15 × Last Drawn Salary × Years) / 26.",
-    "tags": [
-      "gratuity",
-      "salary",
-      "india",
-      "hr",
-      "retirement"
-    ],
-    "aliases": [
-      "employee gratuity formula"
-    ],
-    "icon": "Calculator",
-    "popular": false,
-    "config": {
-      "formula": "custom",
-      "fields": [
-        {
-          "id": "salary",
-          "label": "Monthly Basic + DA",
-          "type": "number",
-          "defaultValue": 50000,
-          "min": 1000,
-          "prefix": "₹"
-        },
-        {
-          "id": "years",
-          "label": "Completed Years",
-          "type": "number",
-          "defaultValue": 6,
-          "min": 5,
-          "max": 50,
-          "suffix": "yrs"
-        }
-      ],
-      "customExpression": "(15 * salary * years) / 26",
-      "customTitle": "Gratuity Payable",
-      "customUnit": "",
-      "customPrefix": "₹",
-      "customDecimals": 2,
-      "secondaryExpressions": []
-    },
-    "seo": {
-      "title": "Gratuity Calculator (India) – ForgeKit",
-      "description": "Calculate statutory employee gratuity using (15 × Last Drawn Salary × Years) / 26."
-    }
-  },
-  {
-    "id": "vat-calculator",
-    "name": "VAT / Sales Tax Calculator",
-    "slug": "vat-calculator",
-    "category": "calculators",
-    "engine": "formula",
-    "description": "Compute Value Added Tax (VAT) or sales tax and total price from net amount.",
-    "tags": [
-      "vat",
-      "sales tax",
-      "tax",
-      "invoice",
-      "ecommerce"
-    ],
-    "aliases": [
-      "sales tax calculator",
-      "add vat"
-    ],
-    "icon": "Receipt",
-    "popular": false,
-    "config": {
-      "formula": "custom",
-      "fields": [
-        {
-          "id": "price",
-          "label": "Net Price",
-          "type": "number",
-          "defaultValue": 250,
-          "min": 0,
-          "prefix": "$"
-        },
-        {
-          "id": "rate",
-          "label": "Tax / VAT Rate",
-          "type": "number",
-          "defaultValue": 20,
-          "min": 0,
-          "max": 50,
-          "step": 0.5,
-          "suffix": "%"
-        }
-      ],
-      "customExpression": "price * (1 + rate / 100)",
-      "customTitle": "Total Price (Incl. Tax)",
-      "customUnit": "",
-      "customPrefix": "$",
-      "customDecimals": 2,
-      "secondaryExpressions": [
-        {
-          "id": "tax",
-          "label": "Tax Amount",
-          "expression": "price * (rate / 100)",
-          "prefix": "$"
-        }
-      ]
-    },
-    "seo": {
-      "title": "VAT / Sales Tax Calculator – ForgeKit",
-      "description": "Compute Value Added Tax (VAT) or sales tax and total price from net amount."
-    }
-  },
-  {
-    "id": "reverse-vat-calculator",
-    "name": "Reverse VAT / Tax Extractor",
-    "slug": "reverse-vat-calculator",
-    "category": "calculators",
-    "engine": "formula",
-    "description": "Extract pre-tax price and tax component from a tax-inclusive gross total.",
-    "tags": [
-      "reverse vat",
-      "extract tax",
-      "inclusive tax"
-    ],
-    "aliases": [
-      "remove vat",
-      "gross to net tax"
-    ],
-    "icon": "Receipt",
-    "popular": false,
-    "config": {
-      "formula": "custom",
-      "fields": [
-        {
-          "id": "gross",
-          "label": "Gross Total",
-          "type": "number",
-          "defaultValue": 120,
-          "min": 0,
-          "prefix": "$"
-        },
-        {
-          "id": "rate",
-          "label": "Tax Rate",
-          "type": "number",
-          "defaultValue": 20,
-          "min": 0,
-          "max": 50,
-          "suffix": "%"
-        }
-      ],
-      "customExpression": "gross / (1 + rate / 100)",
-      "customTitle": "Net Price (Excl. Tax)",
-      "customUnit": "",
-      "customPrefix": "$",
-      "customDecimals": 2,
-      "secondaryExpressions": [
-        {
-          "id": "tax",
-          "label": "Tax Component",
-          "expression": "gross - (gross / (1 + rate / 100))",
-          "prefix": "$"
-        }
-      ]
-    },
-    "seo": {
-      "title": "Reverse VAT / Tax Extractor – ForgeKit",
-      "description": "Extract pre-tax price and tax component from a tax-inclusive gross total."
-    }
+    "disclaimer": "investment"
   },
   {
     "id": "loan-prepayment-calculator",
@@ -3261,7 +2296,8 @@
     "seo": {
       "title": "Loan Prepayment Interest Impact Estimator – ForgeKit",
       "description": "Estimate interest saved when making a lump-sum principal prepayment on a loan."
-    }
+    },
+    "disclaimer": "loan"
   },
   {
     "id": "credit-card-interest-calculator",
@@ -3322,7 +2358,8 @@
     "seo": {
       "title": "Credit Card Revolving Interest Calculator – ForgeKit",
       "description": "Calculate monthly and annualized interest charges on an unpaid credit card balance."
-    }
+    },
+    "disclaimer": "loan"
   },
   {
     "id": "break-even-calculator",
@@ -4044,7 +3081,8 @@
     "seo": {
       "title": "BMR (Basal Metabolic Rate) Calculator – ForgeKit",
       "description": "Calculate resting Basal Metabolic Rate (Mifflin-St Jeor equation) in kcal/day."
-    }
+    },
+    "disclaimer": "health"
   },
   {
     "id": "tdee-calculator",
@@ -4146,7 +3184,8 @@
     "seo": {
       "title": "TDEE (Total Daily Energy Expenditure) Calculator – ForgeKit",
       "description": "Estimate daily maintenance calories based on BMR and weekly physical activity level."
-    }
+    },
+    "disclaimer": "health"
   },
   {
     "id": "daily-water-intake-calculator",
@@ -4203,7 +3242,8 @@
     "seo": {
       "title": "Daily Water Intake Calculator – ForgeKit",
       "description": "Estimate recommended daily hydration in liters based on body weight and exercise duration."
-    }
+    },
+    "disclaimer": "health"
   },
   {
     "id": "ideal-body-weight-calculator",
@@ -4262,7 +3302,8 @@
     "seo": {
       "title": "Ideal Body Weight Calculator (Devine Formula) – ForgeKit",
       "description": "Estimate ideal body weight range based on height in centimeters."
-    }
+    },
+    "disclaimer": "health"
   },
   {
     "id": "protein-intake-calculator",
@@ -4336,7 +3377,8 @@
     "seo": {
       "title": "Daily Protein Intake Calculator – ForgeKit",
       "description": "Calculate recommended daily protein in grams based on weight and fitness goal."
-    }
+    },
+    "disclaimer": "health"
   },
   {
     "id": "heart-rate-zones-calculator",
@@ -4400,7 +3442,8 @@
     "seo": {
       "title": "Target Heart Rate & Cardio Zones Calculator – ForgeKit",
       "description": "Calculate Maximum Heart Rate (220 − age) and Zone 2 fat-burn / aerobic training range."
-    }
+    },
+    "disclaimer": "health"
   },
   {
     "id": "running-pace-calculator",
@@ -4541,7 +3584,8 @@
     "seo": {
       "title": "Body Fat % Estimator (BMI Method) – ForgeKit",
       "description": "Estimate body fat percentage using age, weight, height, and sex via Deurenberg formula."
-    }
+    },
+    "disclaimer": "health"
   },
   {
     "id": "waist-to-height-ratio-calculator",
@@ -4591,7 +3635,8 @@
     "seo": {
       "title": "Waist-to-Height Ratio (WHtR) Calculator – ForgeKit",
       "description": "Check central adiposity health index (target < 0.50) from waist circumference and height."
-    }
+    },
+    "disclaimer": "health"
   },
   {
     "id": "one-rep-max-calculator",
@@ -4656,7 +3701,8 @@
     "seo": {
       "title": "1RM (One-Rep Max) Strength Calculator – ForgeKit",
       "description": "Estimate your barbell one-rep maximum using Epley formula from lifted weight and reps."
-    }
+    },
+    "disclaimer": "health"
   },
   {
     "id": "sleep-cycle-duration-calculator",
@@ -4705,7 +3751,8 @@
     "seo": {
       "title": "Sleep Cycle (90-Min) Duration Calculator – ForgeKit",
       "description": "Calculate total sleep hours and optimal 90-minute REM/deep cycles."
-    }
+    },
+    "disclaimer": "health"
   },
   {
     "id": "steps-to-calories-distance-calculator",
@@ -5539,11 +4586,11 @@
   },
   {
     "id": "ohms-law-voltage-calculator",
-    "name": "Ohm's Law Calculator (V = I × R & Power)",
+    "name": "Ohm's Law Calculator",
     "slug": "ohms-law-voltage-calculator",
     "category": "calculators",
     "engine": "formula",
-    "description": "Compute Voltage (V) and Electrical Power (W) from Current (A) and Resistance (Ω).",
+    "description": "Compute voltage (V = I × R), electrical power (W), and resistance equivalents from current and load.",
     "tags": [
       "ohms law",
       "voltage",
@@ -5552,8 +4599,10 @@
       "electronics"
     ],
     "aliases": [
-      "v = ir calculator",
-      "electrical ohm law"
+      "ohms law",
+      "voltage calculator",
+      "current calculator",
+      "resistance calculator"
     ],
     "icon": "Calculator",
     "popular": false,
@@ -5596,63 +4645,6 @@
     "seo": {
       "title": "Ohm's Law Calculator (V = I × R & Power) – ForgeKit",
       "description": "Compute Voltage (V) and Electrical Power (W) from Current (A) and Resistance (Ω)."
-    }
-  },
-  {
-    "id": "ohms-law-current-calculator",
-    "name": "Electrical Current Calculator (I = P / V)",
-    "slug": "ohms-law-current-calculator",
-    "category": "calculators",
-    "engine": "formula",
-    "description": "Compute Current (Amperes) and effective Resistance (Ω) from Power (W) and Voltage (V).",
-    "tags": [
-      "amperes",
-      "watts to amps",
-      "electrical",
-      "power"
-    ],
-    "aliases": [
-      "watts to amps calculator"
-    ],
-    "icon": "Calculator",
-    "popular": false,
-    "config": {
-      "formula": "custom",
-      "fields": [
-        {
-          "id": "p",
-          "label": "Power (P)",
-          "type": "number",
-          "defaultValue": 1500,
-          "min": 0,
-          "suffix": "W"
-        },
-        {
-          "id": "v",
-          "label": "Voltage (V)",
-          "type": "number",
-          "defaultValue": 230,
-          "min": 1,
-          "suffix": "V"
-        }
-      ],
-      "customExpression": "p / max(0.01, v)",
-      "customTitle": "Current (I)",
-      "customUnit": "A",
-      "customPrefix": "",
-      "customDecimals": 2,
-      "secondaryExpressions": [
-        {
-          "id": "res",
-          "label": "Load Resistance",
-          "expression": "(v * v) / max(0.01, p)",
-          "unit": "Ω"
-        }
-      ]
-    },
-    "seo": {
-      "title": "Electrical Current Calculator (I = P / V) – ForgeKit",
-      "description": "Compute Current (Amperes) and effective Resistance (Ω) from Power (W) and Voltage (V)."
     }
   },
   {
@@ -6083,54 +5075,42 @@
     }
   },
   {
-    "id": "mean-average-calculator",
-    "name": "3-Number Mean Average Calculator",
-    "slug": "mean-average-calculator",
+    "id": "statistics-calculator",
+    "name": "Statistics Calculator",
+    "slug": "statistics-calculator",
     "category": "calculators",
     "engine": "formula",
-    "description": "Calculate arithmetic mean of three values.",
+    "description": "Calculate mean, median, mode, population & sample standard deviation, variance, range, min, max, and sum from any list of numbers.",
     "tags": [
+      "statistics",
       "mean",
-      "average",
-      "statistics"
+      "median",
+      "mode",
+      "std-dev",
+      "variance"
     ],
     "aliases": [
-      "3-number mean average calculator"
+      "mean average",
+      "median calculator",
+      "standard deviation",
+      "variance"
     ],
     "icon": "Calculator",
     "popular": false,
     "config": {
-      "formula": "custom",
+      "formula": "statistics",
       "fields": [
         {
-          "id": "a",
-          "label": "Value A",
-          "type": "number",
-          "defaultValue": 10
-        },
-        {
-          "id": "b",
-          "label": "Value B",
-          "type": "number",
-          "defaultValue": 20
-        },
-        {
-          "id": "c",
-          "label": "Value C",
-          "type": "number",
-          "defaultValue": 30
+          "id": "values",
+          "label": "Numbers (comma, space, or line separated)",
+          "type": "text",
+          "defaultValue": "12, 18, 22, 18, 30, 42"
         }
-      ],
-      "customExpression": "(a + b + c) / 3",
-      "customTitle": "3-Number Mean Average",
-      "customUnit": "",
-      "customPrefix": "",
-      "customDecimals": 2,
-      "secondaryExpressions": []
+      ]
     },
     "seo": {
-      "title": "3-Number Mean Average Calculator – ForgeKit",
-      "description": "Calculate arithmetic mean of three values."
+      "title": "Statistics Calculator (Mean, Median, Mode, Std Dev) – ForgeKit",
+      "description": "Compute mean, median, mode, variance, and standard deviation directly in your browser."
     }
   },
   {
@@ -6404,53 +5384,6 @@
     }
   },
   {
-    "id": "ohms-law-resistance-calculator",
-    "name": "Ohm Law Resistance Calculator (R = V / I)",
-    "slug": "ohms-law-resistance-calculator",
-    "category": "calculators",
-    "engine": "formula",
-    "description": "Compute electrical resistance in Ohms from Voltage and Current.",
-    "tags": [
-      "resistance",
-      "ohms law",
-      "electronics"
-    ],
-    "aliases": [
-      "ohm law resistance calculator (r = v / i)"
-    ],
-    "icon": "Calculator",
-    "popular": false,
-    "config": {
-      "formula": "custom",
-      "fields": [
-        {
-          "id": "v",
-          "label": "Voltage (V)",
-          "type": "number",
-          "defaultValue": 12,
-          "suffix": "V"
-        },
-        {
-          "id": "i",
-          "label": "Current (I)",
-          "type": "number",
-          "defaultValue": 0.5,
-          "suffix": "A"
-        }
-      ],
-      "customExpression": "v / max(0.0001, i)",
-      "customTitle": "Ohm Law Resistance (R = V / I)",
-      "customUnit": "Ω",
-      "customPrefix": "",
-      "customDecimals": 2,
-      "secondaryExpressions": []
-    },
-    "seo": {
-      "title": "Ohm Law Resistance Calculator (R = V / I) – ForgeKit",
-      "description": "Compute electrical resistance in Ohms from Voltage and Current."
-    }
-  },
-  {
     "id": "capacitor-energy-calculator",
     "name": "Capacitor Stored Energy Calculator (½CV²)",
     "slug": "capacitor-energy-calculator",
@@ -6605,7 +5538,8 @@
     "seo": {
       "title": "Solar Panel Daily Output Estimator – ForgeKit",
       "description": "Estimate daily kWh generated from solar system kW size and peak sun hours."
-    }
+    },
+    "disclaimer": "hardware"
   },
   {
     "id": "freelance-project-rate-calculator",
@@ -7139,7 +6073,8 @@
     "seo": {
       "title": "Debt-to-Income (DTI) Ratio Calculator – ForgeKit",
       "description": "Calculate monthly Debt-to-Income percentage for loan eligibility checks."
-    }
+    },
+    "disclaimer": "loan"
   },
   {
     "id": "emergency-fund-calculator",
@@ -7296,7 +6231,8 @@
     "seo": {
       "title": "Stock Average Price Calculator – ForgeKit",
       "description": "Calculate new average buy price after averaging down or up across two stock purchases."
-    }
+    },
+    "disclaimer": "stock"
   },
   {
     "id": "dividend-yield-calculator",
@@ -7345,7 +6281,8 @@
     "seo": {
       "title": "Dividend Yield Calculator – ForgeKit",
       "description": "Compute annual dividend yield % from annual dividend per share and share price."
-    }
+    },
+    "disclaimer": "stock"
   },
   {
     "id": "pe-ratio-calculator",
@@ -7394,7 +6331,8 @@
     "seo": {
       "title": "PE Ratio Calculator – ForgeKit",
       "description": "Compute Price-to-Earnings (P/E) multiple from stock price and EPS."
-    }
+    },
+    "disclaimer": "stock"
   },
   {
     "id": "force-ma-calculator",
@@ -7732,7 +6670,8 @@
     "seo": {
       "title": "BMI Imperial (lbs & inches) Calculator – ForgeKit",
       "description": "Compute Body Mass Index using US pounds and inches."
-    }
+    },
+    "disclaimer": "health"
   },
   {
     "id": "calorie-deficit-weight-loss",
@@ -7772,7 +6711,8 @@
     "seo": {
       "title": "Calorie Deficit Fat Loss Pace Estimator – ForgeKit",
       "description": "Estimate weekly weight loss in kg from daily calorie deficit (7700 kcal ≈ 1 kg)."
-    }
+    },
+    "disclaimer": "health"
   },
   {
     "id": "lean-body-mass-calculator",
@@ -7819,7 +6759,8 @@
     "seo": {
       "title": "Lean Body Mass (Boer Formula) Calculator – ForgeKit",
       "description": "Estimate fat-free lean body mass in kg from weight and height."
-    }
+    },
+    "disclaimer": "health"
   },
   {
     "id": "waist-to-hip-ratio-calculator",
@@ -7868,7 +6809,8 @@
     "seo": {
       "title": "Waist-to-Hip Ratio (WHR) Calculator – ForgeKit",
       "description": "Compute waist-to-hip ratio from waist and hip circumferences."
-    }
+    },
+    "disclaimer": "health"
   },
   {
     "id": "marathon-finish-time-calculator",
@@ -8076,7 +7018,8 @@
     "seo": {
       "title": "Caffeine Half-Life Estimator (5h Half-Life) – ForgeKit",
       "description": "Estimate remaining caffeine in mg after a given number of hours."
-    }
+    },
+    "disclaimer": "health"
   },
   {
     "id": "screen-diagonal-calculator",
@@ -8925,7 +7868,8 @@
     "seo": {
       "title": "AC Tonnage Room Size Estimator – ForgeKit",
       "description": "Estimate recommended Air Conditioner tonnage from room area in square feet."
-    }
+    },
+    "disclaimer": "hardware"
   },
   {
     "id": "ups-backup-time-calculator",
@@ -8981,7 +7925,8 @@
     "seo": {
       "title": "UPS / Inverter Battery Backup Calculator – ForgeKit",
       "description": "Estimate inverter/UPS backup hours from battery Ah, voltage, and connected load watts."
-    }
+    },
+    "disclaimer": "hardware"
   },
   {
     "id": "cloud-server-cost-calculator",

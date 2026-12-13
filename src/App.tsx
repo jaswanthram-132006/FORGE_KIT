@@ -1,7 +1,8 @@
 import { useCallback } from 'react';
-import { BrowserRouter, Route, Routes } from 'react-router-dom';
+import { BrowserRouter, Navigate, Route, Routes, useParams } from 'react-router-dom';
 import { useTheme } from '@/hooks/useTheme';
 import { useToolPreferences } from '@/hooks/useToolPreferences';
+import { getRedirectTargetSlug } from '@/registry';
 import type { ToolDefinition } from '@/types/tool';
 import { CommandPaletteProvider } from '@/context/CommandPaletteContext';
 import { ToastProvider, useToast } from '@/components/Toast';
@@ -10,6 +11,31 @@ import { HomePage } from '@/pages/HomePage';
 import { CategoryPage } from '@/pages/CategoryPage';
 import { ToolPage } from '@/pages/ToolPage';
 import { NotFoundPage } from '@/pages/NotFoundPage';
+
+interface ToolRouteWrapperProps {
+  isFavorite: (toolId: string) => boolean;
+  onToggleFavorite: (tool: ToolDefinition) => void;
+  onRecordRecent: (toolId: string) => void;
+}
+
+function ToolRouteWrapper({
+  isFavorite,
+  onToggleFavorite,
+  onRecordRecent
+}: ToolRouteWrapperProps) {
+  const { slug = '' } = useParams<{ slug: string }>();
+  const redirectTarget = getRedirectTargetSlug(slug);
+  if (redirectTarget) {
+    return <Navigate to={`/tool/${redirectTarget}`} replace />;
+  }
+  return (
+    <ToolPage
+      isFavorite={isFavorite}
+      onToggleFavorite={onToggleFavorite}
+      onRecordRecent={onRecordRecent}
+    />
+  );
+}
 
 function AppRoutes() {
   const { theme, toggleTheme } = useTheme();
@@ -65,7 +91,7 @@ function AppRoutes() {
         <Route
           path="/tool/:slug"
           element={
-            <ToolPage
+            <ToolRouteWrapper
               isFavorite={isFavorite}
               onToggleFavorite={handleToggleFavorite}
               onRecordRecent={recordRecent}

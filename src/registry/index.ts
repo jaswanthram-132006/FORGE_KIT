@@ -6,6 +6,7 @@ import developerData from './developer.json';
 import imagePdfData from './image-pdf.json';
 import visualData from './visual.json';
 import dateEverydayData from './date-everyday.json';
+import redirectsData from './redirects.json';
 
 export const CATEGORIES: CategoryMeta[] = [
   {
@@ -82,6 +83,14 @@ export const TOOLS: ToolDefinition[] = [
   ...(visualData as ToolDefinition[]),
   ...(dateEverydayData as ToolDefinition[])
 ];
+
+export const ALL_TOOLS: ToolDefinition[] = TOOLS;
+
+export const TOOL_REDIRECTS: Record<string, string> = redirectsData as Record<string, string>;
+
+export function getRedirectTargetSlug(slug: string): string | undefined {
+  return TOOL_REDIRECTS[slug];
+}
 
 export function getCategoryById(id: string): CategoryMeta | undefined {
   return CATEGORIES.find((category) => category.id === id);

@@ -10,9 +10,9 @@ export default defineConfig({
       registerType: 'autoUpdate',
       includeAssets: ['favicon.svg', 'robots.txt'],
       manifest: {
-        name: 'ForgeKit — 500+ Browser Utility Tools',
+        name: 'ForgeKit — Browser Utility Workspace',
         short_name: 'ForgeKit',
-        description: '500+ tools, forged in your browser.',
+        description: 'Free utility tools forged in your browser.',
         theme_color: '#0b1020',
         background_color: '#0b1020',
         display: 'standalone',

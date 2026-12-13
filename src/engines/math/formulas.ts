@@ -4,6 +4,7 @@ export type FormulaName =
   | 'compound-interest'
   | 'gst'
   | 'bmi'
+  | 'statistics'
   | 'custom';
 
 export interface FormulaFieldOption {
@@ -14,7 +15,7 @@ export interface FormulaFieldOption {
 export interface FormulaFieldConfig {
   id: string;
   label: string;
-  type: 'number' | 'select' | 'toggle';
+  type: 'number' | 'select' | 'toggle' | 'text';
   defaultValue: number | string;
   min?: number;
   max?: number;
@@ -826,6 +827,107 @@ export function evaluateCustomExpression(
   return result;
 }
 
+export function calculateStatistics(inputs: FormulaInputs): FormulaResult {
+  const rawStr = String(inputs.values ?? '12, 18, 22, 18, 30, 42');
+  const numbers = rawStr
+    .split(/[\s,;]+/)
+    .map((token) => Number(token.trim()))
+    .filter((n) => tokenIsValidNumber(n));
+
+  if (numbers.length === 0) {
+    return {
+      primaryCards: [
+        {
+          id: 'mean',
+          label: 'Mean (Average)',
+          value: 0,
+          formatted: '0',
+          isPrimary: true,
+          accent: 'cyan'
+        }
+      ],
+      secondaryMetrics: [
+        { id: 'median', label: 'Median', value: 0, formatted: '0', accent: 'purple' },
+        { id: 'mode', label: 'Mode', value: 0, formatted: 'None', accent: 'pink' },
+        { id: 'stdDev', label: 'Std Dev (Pop)', value: 0, formatted: '0', accent: 'emerald' },
+        { id: 'variance', label: 'Variance (Pop)', value: 0, formatted: '0', accent: 'amber' }
+      ],
+      raw: { mean: 0, median: 0, mode: 'None', stdDev: 0, variance: 0, count: 0, sum: 0 }
+    };
+  }
+
+  const count = numbers.length;
+  const sum = numbers.reduce((acc, n) => acc + n, 0);
+  const mean = sum / count;
+
+  const sorted = [...numbers].sort((a, b) => a - b);
+  const min = sorted[0];
+  const max = sorted[count - 1];
+  const range = max - min;
+  const mid = Math.floor(count / 2);
+  const median = count % 2 === 0 ? (sorted[mid - 1] + sorted[mid]) / 2 : sorted[mid];
+
+  const freqMap = new Map<number, number>();
+  let maxFreq = 1;
+  for (const n of numbers) {
+    const f = (freqMap.get(n) ?? 0) + 1;
+    freqMap.set(n, f);
+    if (f > maxFreq) maxFreq = f;
+  }
+  const modes = maxFreq > 1
+    ? Array.from(freqMap.entries())
+        .filter(([, f]) => f === maxFreq)
+        .map(([n]) => formatNumber(n, 4))
+    : [];
+  const modeText = modes.length > 0 ? modes.join(', ') : 'None (all unique)';
+
+  const sqDiffSum = numbers.reduce((acc, n) => acc + Math.pow(n - mean, 2), 0);
+  const variance = sqDiffSum / count;
+  const popStdDev = Math.sqrt(variance);
+  const sampleVariance = count > 1 ? sqDiffSum / (count - 1) : 0;
+  const sampleStdDev = count > 1 ? Math.sqrt(sampleVariance) : 0;
+
+  return {
+    primaryCards: [
+      {
+        id: 'mean',
+        label: 'Mean (Average)',
+        value: mean,
+        formatted: formatNumber(mean, 4),
+        isPrimary: true,
+        accent: 'cyan'
+      }
+    ],
+    secondaryMetrics: [
+      { id: 'median', label: 'Median', value: median, formatted: formatNumber(median, 4), accent: 'purple' },
+      { id: 'mode', label: 'Mode', value: modes.length > 0 ? Number(modes[0]) || 0 : 0, formatted: modeText, accent: 'pink' },
+      { id: 'stdDev', label: 'Std Dev (Pop / Sample)', value: popStdDev, formatted: `${formatNumber(popStdDev, 4)} / ${formatNumber(sampleStdDev, 4)}`, accent: 'emerald' },
+      { id: 'variance', label: 'Variance (Pop / Sample)', value: variance, formatted: `${formatNumber(variance, 4)} / ${formatNumber(sampleVariance, 4)}`, accent: 'amber' },
+      { id: 'range', label: 'Min / Max / Range', value: range, formatted: `${formatNumber(min, 4)} / ${formatNumber(max, 4)} / ${formatNumber(range, 4)}`, accent: 'purple' },
+      { id: 'sumCount', label: 'Sum / Count', value: sum, formatted: `${formatNumber(sum, 4)} (${count} items)`, accent: 'emerald' }
+    ],
+    badgeText: `${count} values analyzed`,
+    raw: {
+      mean,
+      median,
+      mode: modeText,
+      stdDev: popStdDev,
+      sampleStdDev,
+      variance,
+      sampleVariance,
+      range,
+      min,
+      max,
+      sum,
+      count
+    }
+  };
+}
+
+function tokenIsValidNumber(n: number): boolean {
+  return typeof n === 'number' && Number.isFinite(n);
+}
+
 export function evaluateFormula(config: FormulaToolConfig, inputs: FormulaInputs): FormulaResult {
   const currency = config.currencySymbol ?? '₹';
 
@@ -840,6 +942,8 @@ export function evaluateFormula(config: FormulaToolConfig, inputs: FormulaInputs
       return calculateGst(inputs, currency);
     case 'bmi':
       return calculateBmi(inputs);
+    case 'statistics':
+      return calculateStatistics(inputs);
     case 'custom': {
       const vars: Record<string, number> = {};
       for (const [k, v] of Object.entries(inputs)) {

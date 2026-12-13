@@ -48,7 +48,7 @@ interface DateUtilityConfig {
   defaultOperation?: 'add' | 'subtract';
   defaultAmount?: number;
   defaultUnit?: 'days' | 'weeks' | 'months' | 'years';
-  defaultRandomMode?: 'number' | 'dice' | 'coin' | 'picker' | 'teams';
+  defaultRandomMode?: 'number' | 'dice' | 'coin' | 'yesno' | 'picker' | 'teams';
 }
 
 interface DateUtilityEngineProps {
@@ -121,15 +121,12 @@ export function DateUtilityEngine({ tool }: DateUtilityEngineProps) {
   const [cityFilter, setCityFilter] = useState<string>(config.defaultFilter ?? '');
 
   // Pomodoro state
-  const customDurations = useMemo(
-    () => ({
-      work: (config.defaultWorkMinutes ?? 25) * 60,
-      'short-break': (config.defaultBreakMinutes ?? 5) * 60,
-      'long-break': Math.max(10, (config.defaultBreakMinutes ?? 5) * 3) * 60
-    }),
-    [config.defaultWorkMinutes, config.defaultBreakMinutes]
-  );
-  const [pomo, setPomo] = useState(() => createPomodoroState('work', customDurations));
+  const [pomoDurations, setPomoDurations] = useState<Record<PomodoroPhase, number>>(() => ({
+    work: (config.defaultWorkMinutes ?? 25) * 60,
+    'short-break': (config.defaultBreakMinutes ?? 5) * 60,
+    'long-break': Math.max(10, (config.defaultBreakMinutes ?? 5) * 3) * 60
+  }));
+  const [pomo, setPomo] = useState(() => createPomodoroState('work', pomoDurations));
 
   // Countdown state
   const [countdownMins, setCountdownMins] = useState<number>(config.defaultMinutes ?? 5);
@@ -143,8 +140,8 @@ export function DateUtilityEngine({ tool }: DateUtilityEngineProps) {
 
   // Randomizer state
   const [randomMode, setRandomMode] = useState<
-    'number' | 'dice' | 'coin' | 'picker' | 'teams'
-  >(config.defaultRandomMode ?? 'number');
+    'number' | 'dice' | 'coin' | 'yesno' | 'picker' | 'teams'
+  >((config.defaultRandomMode as 'number' | 'dice' | 'coin' | 'yesno' | 'picker' | 'teams') ?? 'number');
   const [randMin, setRandMin] = useState(1);
   const [randMax, setRandMax] = useState(100);
   const [randVal, setRandVal] = useState<string>(() => String(randomIntInclusive(1, 100)));
@@ -162,7 +159,13 @@ export function DateUtilityEngine({ tool }: DateUtilityEngineProps) {
     setDateAmount(config.defaultAmount ?? 30);
     setDateUnit(config.defaultUnit ?? 'days');
     setRandomMode(config.defaultRandomMode ?? 'number');
-    setPomo(createPomodoroState('work', customDurations));
+    const initialDurations: Record<PomodoroPhase, number> = {
+      work: (config.defaultWorkMinutes ?? 25) * 60,
+      'short-break': (config.defaultBreakMinutes ?? 5) * 60,
+      'long-break': Math.max(10, (config.defaultBreakMinutes ?? 5) * 3) * 60
+    };
+    setPomoDurations(initialDurations);
+    setPomo(createPomodoroState('work', initialDurations));
     const mins = config.defaultMinutes ?? 5;
     setCountdownMins(mins);
     setCountdownSec(mins * 60);
@@ -220,10 +223,10 @@ export function DateUtilityEngine({ tool }: DateUtilityEngineProps) {
   useEffect(() => {
     if (mode !== 'pomodoro-timer' || !pomo.running) return;
     const id = window.setInterval(() => {
-      setPomo((prev) => tickPomodoroState(prev, customDurations));
+      setPomo((prev) => tickPomodoroState(prev, pomoDurations));
     }, 1000);
     return () => window.clearInterval(id);
-  }, [mode, pomo.running, customDurations]);
+  }, [mode, pomo.running, pomoDurations]);
 
   useEffect(() => {
     if (mode !== 'countdown' || !countdownRunning) return;
@@ -331,7 +334,7 @@ export function DateUtilityEngine({ tool }: DateUtilityEngineProps) {
     }
   };
 
-  const pomoTotal = customDurations[pomo.phase];
+  const pomoTotal = pomoDurations[pomo.phase];
   const pomoProgress = ((pomoTotal - pomo.secondsLeft) / pomoTotal) * 100;
 
   const formatStopwatch = (ms: number) => {
@@ -349,6 +352,8 @@ export function DateUtilityEngine({ tool }: DateUtilityEngineProps) {
       setRandVal(`${d1} & ${d2} (Total: ${d1 + d2})`);
     } else if (randomMode === 'coin') {
       setRandVal(randomIntInclusive(0, 1) === 0 ? 'Heads' : 'Tails');
+    } else if (randomMode === 'yesno') {
+      setRandVal(randomIntInclusive(0, 1) === 0 ? 'Yes' : 'No');
     } else if (randomMode === 'picker') {
       const names = namesInput
         .split(/\r?\n|,/)
@@ -937,20 +942,55 @@ export function DateUtilityEngine({ tool }: DateUtilityEngineProps) {
           </div>
         )}
 
-        {/* Pomodoro Focus Timer */}
+        {/* Pomodoro & Countdown Focus Timer */}
         {mode === 'pomodoro-timer' && (
           <div className="flex flex-col items-center text-center space-y-5 py-2">
-            <div className="glass-pill p-1 inline-flex items-center gap-1">
+            {/* Timer Duration Presets */}
+            <div className="flex flex-wrap items-center justify-center gap-2">
+              {[
+                { label: 'Classic 25/5', work: 25, brk: 5 },
+                { label: 'Deep Work 50/10', work: 50, brk: 10 },
+                { label: '15m Standup', work: 15, brk: 5 },
+                { label: '5m Quick Break', work: 5, brk: 1 }
+              ].map((preset) => {
+                const isSelected = Math.round(pomoDurations.work / 60) === preset.work;
+                return (
+                  <button
+                    key={preset.label}
+                    type="button"
+                    onClick={() => {
+                      const nextDurations: Record<PomodoroPhase, number> = {
+                        work: preset.work * 60,
+                        'short-break': preset.brk * 60,
+                        'long-break': Math.max(10, preset.brk * 3) * 60
+                      };
+                      setPomoDurations(nextDurations);
+                      setPomo((prev) => ({
+                        ...createPomodoroState('work', nextDurations),
+                        completedSessions: prev.completedSessions
+                      }));
+                    }}
+                    className={`glass-pill px-3 py-1.5 text-xs font-semibold ${
+                      isSelected ? 'fk-active-surface' : 'fk-text-secondary'
+                    }`}
+                  >
+                    {preset.label}
+                  </button>
+                );
+              })}
+            </div>
+
+            <div className="glass-pill p-1 inline-flex flex-wrap justify-center items-center gap-1">
               {(
                 [
-                  { id: 'work', label: `Focus (${Math.round(customDurations.work / 60)}m)` },
+                  { id: 'work', label: `Focus (${Math.round(pomoDurations.work / 60)}m)` },
                   {
                     id: 'short-break',
-                    label: `Short Break (${Math.round(customDurations['short-break'] / 60)}m)`
+                    label: `Short Break (${Math.round(pomoDurations['short-break'] / 60)}m)`
                   },
                   {
                     id: 'long-break',
-                    label: `Long Break (${Math.round(customDurations['long-break'] / 60)}m)`
+                    label: `Long Break (${Math.round(pomoDurations['long-break'] / 60)}m)`
                   }
                 ] as Array<{ id: PomodoroPhase; label: string }>
               ).map((item) => (
@@ -959,7 +999,7 @@ export function DateUtilityEngine({ tool }: DateUtilityEngineProps) {
                   type="button"
                   onClick={() =>
                     setPomo((prev) => ({
-                      ...createPomodoroState(item.id, customDurations),
+                      ...createPomodoroState(item.id, pomoDurations),
                       completedSessions: prev.completedSessions
                     }))
                   }
@@ -1022,7 +1062,7 @@ export function DateUtilityEngine({ tool }: DateUtilityEngineProps) {
                 type="button"
                 onClick={() =>
                   setPomo((prev) => ({
-                    ...createPomodoroState(prev.phase, customDurations),
+                    ...createPomodoroState(prev.phase, pomoDurations),
                     completedSessions: prev.completedSessions
                   }))
                 }
@@ -1135,15 +1175,16 @@ export function DateUtilityEngine({ tool }: DateUtilityEngineProps) {
           </div>
         )}
 
-        {/* Randomizer (Number, Dice, Coin, Name Picker, Team Splitter) */}
+        {/* Randomizer (Number, Dice, Coin, Yes/No, Name Picker, Team Splitter) */}
         {mode === 'randomizer' && (
           <div className="space-y-4">
             <div className="glass-pill p-1 inline-flex flex-wrap items-center gap-1">
               {(
                 [
                   { id: 'number', label: 'Random Number' },
-                  { id: 'dice', label: 'Dice Roller' },
+                  { id: 'dice', label: 'Dice Roller (2d6)' },
                   { id: 'coin', label: 'Coin Flip' },
+                  { id: 'yesno', label: 'Yes / No' },
                   { id: 'picker', label: 'Name Picker' },
                   { id: 'teams', label: 'Team Splitter' }
                 ] as const
@@ -1213,11 +1254,13 @@ export function DateUtilityEngine({ tool }: DateUtilityEngineProps) {
                 ? 'Roll Dice'
                 : randomMode === 'coin'
                   ? 'Flip Coin'
-                  : randomMode === 'picker'
-                    ? 'Pick Random Name'
-                    : randomMode === 'teams'
-                      ? 'Split Teams'
-                      : 'Generate Number'}
+                  : randomMode === 'yesno'
+                    ? 'Decide Yes / No'
+                    : randomMode === 'picker'
+                      ? 'Pick Random Name'
+                      : randomMode === 'teams'
+                        ? 'Split Teams'
+                        : 'Generate Number'}
             </button>
 
             <div className="glass p-6 font-display text-3xl font-bold fk-text-accent">
