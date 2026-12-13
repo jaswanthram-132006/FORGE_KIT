@@ -1,0 +1,870 @@
+[
+  {
+    "id": "password-generator",
+    "name": "Password Generator",
+    "slug": "password-generator",
+    "category": "date-everyday",
+    "engine": "date-utility",
+    "description": "Generate cryptographically secure passwords with custom length, character sets, entropy bits, and strength rating.",
+    "tags": [
+      "password",
+      "security",
+      "random",
+      "entropy",
+      "generator",
+      "crypto"
+    ],
+    "aliases": [
+      "strong password",
+      "random password",
+      "passphrase generator"
+    ],
+    "icon": "Lock",
+    "popular": true,
+    "config": {
+      "mode": "password-generator",
+      "defaultLength": 16
+    },
+    "seo": {
+      "title": "Password Generator – ForgeKit",
+      "description": "Generate cryptographically secure passwords with custom length, character sets, entropy bits, and strength rating."
+    }
+  },
+  {
+    "id": "age-calculator",
+    "name": "Age Calculator",
+    "slug": "age-calculator",
+    "category": "date-everyday",
+    "engine": "date-utility",
+    "description": "Calculate exact age in years, months, days, total weeks, total hours, and days until your next birthday.",
+    "tags": [
+      "age",
+      "birthday",
+      "dob",
+      "date",
+      "years",
+      "months"
+    ],
+    "aliases": [
+      "dob calculator",
+      "how old am i",
+      "birthday countdown"
+    ],
+    "icon": "Cake",
+    "popular": false,
+    "config": {
+      "mode": "age-calculator",
+      "defaultBirthDate": "1998-05-15"
+    },
+    "seo": {
+      "title": "Age Calculator – ForgeKit",
+      "description": "Calculate exact age in years, months, days, total weeks, total hours, and days until your next birthday."
+    }
+  },
+  {
+    "id": "date-difference-calculator",
+    "name": "Date Difference Calculator",
+    "slug": "date-difference-calculator",
+    "category": "date-everyday",
+    "engine": "date-utility",
+    "description": "Find total days, weeks, business weekdays, and weekend days between any two calendar dates.",
+    "tags": [
+      "date diff",
+      "days between",
+      "business days",
+      "calendar",
+      "duration"
+    ],
+    "aliases": [
+      "days calculator",
+      "date duration",
+      "working days calculator"
+    ],
+    "icon": "CalendarRange",
+    "popular": false,
+    "config": {
+      "mode": "date-diff",
+      "defaultStartDate": "2026-01-01",
+      "defaultEndDate": "2026-12-31"
+    },
+    "seo": {
+      "title": "Date Difference Calculator – ForgeKit",
+      "description": "Find total days, weeks, business weekdays, and weekend days between any two calendar dates."
+    }
+  },
+  {
+    "id": "world-clock",
+    "name": "World Clock",
+    "slug": "world-clock",
+    "category": "date-everyday",
+    "engine": "date-utility",
+    "description": "Track live local time, UTC offsets, and dates across global cities and timezones in real time.",
+    "tags": [
+      "world clock",
+      "timezone",
+      "utc",
+      "ist",
+      "est",
+      "time"
+    ],
+    "aliases": [
+      "time zones",
+      "global clock",
+      "utc clock",
+      "city time"
+    ],
+    "icon": "Globe",
+    "popular": false,
+    "config": {
+      "mode": "world-clock"
+    },
+    "seo": {
+      "title": "World Clock – ForgeKit",
+      "description": "Track live local time, UTC offsets, and dates across global cities and timezones in real time."
+    }
+  },
+  {
+    "id": "pomodoro-focus-timer",
+    "name": "Pomodoro Focus Timer",
+    "slug": "pomodoro-focus-timer",
+    "category": "date-everyday",
+    "engine": "date-utility",
+    "description": "Stay focused with a Liquid Glass 25/5/15 Pomodoro timer, progress ring, and completed session tracking.",
+    "tags": [
+      "pomodoro",
+      "timer",
+      "focus",
+      "productivity",
+      "countdown",
+      "study"
+    ],
+    "aliases": [
+      "focus timer",
+      "25 minute timer",
+      "study timer"
+    ],
+    "icon": "Timer",
+    "popular": false,
+    "config": {
+      "mode": "pomodoro-timer"
+    },
+    "seo": {
+      "title": "Pomodoro Focus Timer – ForgeKit",
+      "description": "Stay focused with a Liquid Glass 25/5/15 Pomodoro timer, progress ring, and completed session tracking."
+    }
+  },
+  {
+    "id": "ist-india-world-clock",
+    "name": "IST / India Live Clock",
+    "slug": "ist-india-world-clock",
+    "category": "date-everyday",
+    "engine": "date-utility",
+    "description": "IST / India Live Clock running 100% locally in your browser.",
+    "tags": [
+      "date",
+      "everyday",
+      "world-clock"
+    ],
+    "aliases": [
+      "ist / india live clock"
+    ],
+    "icon": "Globe",
+    "popular": false,
+    "config": {
+      "mode": "world-clock",
+      "defaultFilter": "India"
+    },
+    "seo": {
+      "title": "IST / India Live Clock – ForgeKit",
+      "description": "IST / India Live Clock running 100% locally in your browser."
+    }
+  },
+  {
+    "id": "us-eastern-world-clock",
+    "name": "US Eastern (New York) Live Clock",
+    "slug": "us-eastern-world-clock",
+    "category": "date-everyday",
+    "engine": "date-utility",
+    "description": "US Eastern (New York) Live Clock running 100% locally in your browser.",
+    "tags": [
+      "date",
+      "everyday",
+      "world-clock"
+    ],
+    "aliases": [
+      "us eastern (new york) live clock"
+    ],
+    "icon": "Globe",
+    "popular": false,
+    "config": {
+      "mode": "world-clock",
+      "defaultFilter": "New York"
+    },
+    "seo": {
+      "title": "US Eastern (New York) Live Clock – ForgeKit",
+      "description": "US Eastern (New York) Live Clock running 100% locally in your browser."
+    }
+  },
+  {
+    "id": "us-pacific-world-clock",
+    "name": "US Pacific (San Francisco) Live Clock",
+    "slug": "us-pacific-world-clock",
+    "category": "date-everyday",
+    "engine": "date-utility",
+    "description": "US Pacific (San Francisco) Live Clock running 100% locally in your browser.",
+    "tags": [
+      "date",
+      "everyday",
+      "world-clock"
+    ],
+    "aliases": [
+      "us pacific (san francisco) live clock"
+    ],
+    "icon": "Globe",
+    "popular": false,
+    "config": {
+      "mode": "world-clock",
+      "defaultFilter": "San Francisco"
+    },
+    "seo": {
+      "title": "US Pacific (San Francisco) Live Clock – ForgeKit",
+      "description": "US Pacific (San Francisco) Live Clock running 100% locally in your browser."
+    }
+  },
+  {
+    "id": "london-gmt-world-clock",
+    "name": "London (GMT/BST) Live Clock",
+    "slug": "london-gmt-world-clock",
+    "category": "date-everyday",
+    "engine": "date-utility",
+    "description": "London (GMT/BST) Live Clock running 100% locally in your browser.",
+    "tags": [
+      "date",
+      "everyday",
+      "world-clock"
+    ],
+    "aliases": [
+      "london (gmt/bst) live clock"
+    ],
+    "icon": "Globe",
+    "popular": false,
+    "config": {
+      "mode": "world-clock",
+      "defaultFilter": "London"
+    },
+    "seo": {
+      "title": "London (GMT/BST) Live Clock – ForgeKit",
+      "description": "London (GMT/BST) Live Clock running 100% locally in your browser."
+    }
+  },
+  {
+    "id": "utc-world-clock",
+    "name": "UTC Coordinated Universal Clock",
+    "slug": "utc-world-clock",
+    "category": "date-everyday",
+    "engine": "date-utility",
+    "description": "UTC Coordinated Universal Clock running 100% locally in your browser.",
+    "tags": [
+      "date",
+      "everyday",
+      "world-clock"
+    ],
+    "aliases": [
+      "utc coordinated universal clock"
+    ],
+    "icon": "Globe",
+    "popular": false,
+    "config": {
+      "mode": "world-clock",
+      "defaultFilter": "UTC"
+    },
+    "seo": {
+      "title": "UTC Coordinated Universal Clock – ForgeKit",
+      "description": "UTC Coordinated Universal Clock running 100% locally in your browser."
+    }
+  },
+  {
+    "id": "tokyo-jst-world-clock",
+    "name": "Tokyo (JST) Live Clock",
+    "slug": "tokyo-jst-world-clock",
+    "category": "date-everyday",
+    "engine": "date-utility",
+    "description": "Tokyo (JST) Live Clock running 100% locally in your browser.",
+    "tags": [
+      "date",
+      "everyday",
+      "world-clock"
+    ],
+    "aliases": [
+      "tokyo (jst) live clock"
+    ],
+    "icon": "Globe",
+    "popular": false,
+    "config": {
+      "mode": "world-clock",
+      "defaultFilter": "Tokyo"
+    },
+    "seo": {
+      "title": "Tokyo (JST) Live Clock – ForgeKit",
+      "description": "Tokyo (JST) Live Clock running 100% locally in your browser."
+    }
+  },
+  {
+    "id": "working-business-days-calculator",
+    "name": "Working & Business Days Calculator",
+    "slug": "working-business-days-calculator",
+    "category": "date-everyday",
+    "engine": "date-utility",
+    "description": "Working & Business Days Calculator running 100% locally in your browser.",
+    "tags": [
+      "date",
+      "everyday",
+      "date-diff"
+    ],
+    "aliases": [
+      "working & business days calculator"
+    ],
+    "icon": "CalendarRange",
+    "popular": false,
+    "config": {
+      "mode": "date-diff",
+      "defaultStartDate": "2026-01-01",
+      "defaultEndDate": "2026-03-31"
+    },
+    "seo": {
+      "title": "Working & Business Days Calculator – ForgeKit",
+      "description": "Working & Business Days Calculator running 100% locally in your browser."
+    }
+  },
+  {
+    "id": "project-sprint-days-counter",
+    "name": "Project Sprint Days Counter",
+    "slug": "project-sprint-days-counter",
+    "category": "date-everyday",
+    "engine": "date-utility",
+    "description": "Project Sprint Days Counter running 100% locally in your browser.",
+    "tags": [
+      "date",
+      "everyday",
+      "date-diff"
+    ],
+    "aliases": [
+      "project sprint days counter"
+    ],
+    "icon": "CalendarRange",
+    "popular": false,
+    "config": {
+      "mode": "date-diff",
+      "defaultStartDate": "2026-12-01",
+      "defaultEndDate": "2026-12-15"
+    },
+    "seo": {
+      "title": "Project Sprint Days Counter – ForgeKit",
+      "description": "Project Sprint Days Counter running 100% locally in your browser."
+    }
+  },
+  {
+    "id": "add-days-to-date",
+    "name": "Add Days to Date Calculator",
+    "slug": "add-days-to-date",
+    "category": "date-everyday",
+    "engine": "date-utility",
+    "description": "Add Days to Date Calculator running 100% locally in your browser.",
+    "tags": [
+      "date",
+      "everyday",
+      "date-math"
+    ],
+    "aliases": [
+      "add days to date calculator"
+    ],
+    "icon": "CalendarClock",
+    "popular": false,
+    "config": {
+      "mode": "date-math",
+      "defaultOperation": "add",
+      "defaultAmount": 30,
+      "defaultUnit": "days"
+    },
+    "seo": {
+      "title": "Add Days to Date Calculator – ForgeKit",
+      "description": "Add Days to Date Calculator running 100% locally in your browser."
+    }
+  },
+  {
+    "id": "subtract-days-from-date",
+    "name": "Subtract Days from Date Calculator",
+    "slug": "subtract-days-from-date",
+    "category": "date-everyday",
+    "engine": "date-utility",
+    "description": "Subtract Days from Date Calculator running 100% locally in your browser.",
+    "tags": [
+      "date",
+      "everyday",
+      "date-math"
+    ],
+    "aliases": [
+      "subtract days from date calculator"
+    ],
+    "icon": "CalendarClock",
+    "popular": false,
+    "config": {
+      "mode": "date-math",
+      "defaultOperation": "subtract",
+      "defaultAmount": 14,
+      "defaultUnit": "days"
+    },
+    "seo": {
+      "title": "Subtract Days from Date Calculator – ForgeKit",
+      "description": "Subtract Days from Date Calculator running 100% locally in your browser."
+    }
+  },
+  {
+    "id": "add-weeks-to-date",
+    "name": "Add Weeks to Date Calculator",
+    "slug": "add-weeks-to-date",
+    "category": "date-everyday",
+    "engine": "date-utility",
+    "description": "Add Weeks to Date Calculator running 100% locally in your browser.",
+    "tags": [
+      "date",
+      "everyday",
+      "date-math"
+    ],
+    "aliases": [
+      "add weeks to date calculator"
+    ],
+    "icon": "CalendarClock",
+    "popular": false,
+    "config": {
+      "mode": "date-math",
+      "defaultOperation": "add",
+      "defaultAmount": 6,
+      "defaultUnit": "weeks"
+    },
+    "seo": {
+      "title": "Add Weeks to Date Calculator – ForgeKit",
+      "description": "Add Weeks to Date Calculator running 100% locally in your browser."
+    }
+  },
+  {
+    "id": "add-months-to-date",
+    "name": "Add Months to Date Calculator",
+    "slug": "add-months-to-date",
+    "category": "date-everyday",
+    "engine": "date-utility",
+    "description": "Add Months to Date Calculator running 100% locally in your browser.",
+    "tags": [
+      "date",
+      "everyday",
+      "date-math"
+    ],
+    "aliases": [
+      "add months to date calculator"
+    ],
+    "icon": "CalendarClock",
+    "popular": false,
+    "config": {
+      "mode": "date-math",
+      "defaultOperation": "add",
+      "defaultAmount": 3,
+      "defaultUnit": "months"
+    },
+    "seo": {
+      "title": "Add Months to Date Calculator – ForgeKit",
+      "description": "Add Months to Date Calculator running 100% locally in your browser."
+    }
+  },
+  {
+    "id": "dob-birthday-countdown",
+    "name": "Exact DOB & Birthday Countdown",
+    "slug": "dob-birthday-countdown",
+    "category": "date-everyday",
+    "engine": "date-utility",
+    "description": "Exact DOB & Birthday Countdown running 100% locally in your browser.",
+    "tags": [
+      "date",
+      "everyday",
+      "age-calculator"
+    ],
+    "aliases": [
+      "exact dob & birthday countdown"
+    ],
+    "icon": "Cake",
+    "popular": false,
+    "config": {
+      "mode": "age-calculator",
+      "defaultBirthDate": "2000-01-01"
+    },
+    "seo": {
+      "title": "Exact DOB & Birthday Countdown – ForgeKit",
+      "description": "Exact DOB & Birthday Countdown running 100% locally in your browser."
+    }
+  },
+  {
+    "id": "deep-work-50-10-pomodoro",
+    "name": "Deep Work 50/10 Pomodoro Timer",
+    "slug": "deep-work-50-10-pomodoro",
+    "category": "date-everyday",
+    "engine": "date-utility",
+    "description": "Deep Work 50/10 Pomodoro Timer running 100% locally in your browser.",
+    "tags": [
+      "date",
+      "everyday",
+      "pomodoro-timer"
+    ],
+    "aliases": [
+      "deep work 50/10 pomodoro timer"
+    ],
+    "icon": "Timer",
+    "popular": false,
+    "config": {
+      "mode": "pomodoro-timer",
+      "defaultWorkMinutes": 50,
+      "defaultBreakMinutes": 10
+    },
+    "seo": {
+      "title": "Deep Work 50/10 Pomodoro Timer – ForgeKit",
+      "description": "Deep Work 50/10 Pomodoro Timer running 100% locally in your browser."
+    }
+  },
+  {
+    "id": "countdown-timer",
+    "name": "Countdown Timer",
+    "slug": "countdown-timer",
+    "category": "date-everyday",
+    "engine": "date-utility",
+    "description": "Countdown Timer running 100% locally in your browser.",
+    "tags": [
+      "date",
+      "everyday",
+      "countdown"
+    ],
+    "aliases": [
+      "countdown timer"
+    ],
+    "icon": "Timer",
+    "popular": false,
+    "config": {
+      "mode": "countdown",
+      "defaultMinutes": 10
+    },
+    "seo": {
+      "title": "Countdown Timer – ForgeKit",
+      "description": "Countdown Timer running 100% locally in your browser."
+    }
+  },
+  {
+    "id": "5-minute-countdown-timer",
+    "name": "5-Minute Quick Break Timer",
+    "slug": "5-minute-countdown-timer",
+    "category": "date-everyday",
+    "engine": "date-utility",
+    "description": "5-Minute Quick Break Timer running 100% locally in your browser.",
+    "tags": [
+      "date",
+      "everyday",
+      "countdown"
+    ],
+    "aliases": [
+      "5-minute quick break timer"
+    ],
+    "icon": "Timer",
+    "popular": false,
+    "config": {
+      "mode": "countdown",
+      "defaultMinutes": 5
+    },
+    "seo": {
+      "title": "5-Minute Quick Break Timer – ForgeKit",
+      "description": "5-Minute Quick Break Timer running 100% locally in your browser."
+    }
+  },
+  {
+    "id": "15-minute-countdown-timer",
+    "name": "15-Minute Standup Countdown Timer",
+    "slug": "15-minute-countdown-timer",
+    "category": "date-everyday",
+    "engine": "date-utility",
+    "description": "15-Minute Standup Countdown Timer running 100% locally in your browser.",
+    "tags": [
+      "date",
+      "everyday",
+      "countdown"
+    ],
+    "aliases": [
+      "15-minute standup countdown timer"
+    ],
+    "icon": "Timer",
+    "popular": false,
+    "config": {
+      "mode": "countdown",
+      "defaultMinutes": 15
+    },
+    "seo": {
+      "title": "15-Minute Standup Countdown Timer – ForgeKit",
+      "description": "15-Minute Standup Countdown Timer running 100% locally in your browser."
+    }
+  },
+  {
+    "id": "online-stopwatch",
+    "name": "Online Lap Stopwatch",
+    "slug": "online-stopwatch",
+    "category": "date-everyday",
+    "engine": "date-utility",
+    "description": "Online Lap Stopwatch running 100% locally in your browser.",
+    "tags": [
+      "date",
+      "everyday",
+      "stopwatch"
+    ],
+    "aliases": [
+      "online lap stopwatch"
+    ],
+    "icon": "Timer",
+    "popular": false,
+    "config": {
+      "mode": "stopwatch"
+    },
+    "seo": {
+      "title": "Online Lap Stopwatch – ForgeKit",
+      "description": "Online Lap Stopwatch running 100% locally in your browser."
+    }
+  },
+  {
+    "id": "strong-24-char-password",
+    "name": "Strong 24-Char Password Generator",
+    "slug": "strong-24-char-password",
+    "category": "date-everyday",
+    "engine": "date-utility",
+    "description": "Strong 24-Char Password Generator running 100% locally in your browser.",
+    "tags": [
+      "date",
+      "everyday",
+      "password-generator"
+    ],
+    "aliases": [
+      "strong 24-char password generator"
+    ],
+    "icon": "Lock",
+    "popular": false,
+    "config": {
+      "mode": "password-generator",
+      "defaultPreset": "strong",
+      "defaultLength": 24
+    },
+    "seo": {
+      "title": "Strong 24-Char Password Generator – ForgeKit",
+      "description": "Strong 24-Char Password Generator running 100% locally in your browser."
+    }
+  },
+  {
+    "id": "pin-code-generator",
+    "name": "Numeric PIN Code Generator",
+    "slug": "pin-code-generator",
+    "category": "date-everyday",
+    "engine": "date-utility",
+    "description": "Numeric PIN Code Generator running 100% locally in your browser.",
+    "tags": [
+      "date",
+      "everyday",
+      "password-generator"
+    ],
+    "aliases": [
+      "numeric pin code generator"
+    ],
+    "icon": "Lock",
+    "popular": false,
+    "config": {
+      "mode": "password-generator",
+      "defaultPreset": "pin",
+      "defaultLength": 6
+    },
+    "seo": {
+      "title": "Numeric PIN Code Generator – ForgeKit",
+      "description": "Numeric PIN Code Generator running 100% locally in your browser."
+    }
+  },
+  {
+    "id": "memorable-passphrase-generator",
+    "name": "Memorable Passphrase Generator",
+    "slug": "memorable-passphrase-generator",
+    "category": "date-everyday",
+    "engine": "date-utility",
+    "description": "Memorable Passphrase Generator running 100% locally in your browser.",
+    "tags": [
+      "date",
+      "everyday",
+      "password-generator"
+    ],
+    "aliases": [
+      "memorable passphrase generator"
+    ],
+    "icon": "Lock",
+    "popular": false,
+    "config": {
+      "mode": "password-generator",
+      "defaultPreset": "memorable"
+    },
+    "seo": {
+      "title": "Memorable Passphrase Generator – ForgeKit",
+      "description": "Memorable Passphrase Generator running 100% locally in your browser."
+    }
+  },
+  {
+    "id": "dice-roller",
+    "name": "Dice Roller (2d6)",
+    "slug": "dice-roller",
+    "category": "date-everyday",
+    "engine": "date-utility",
+    "description": "Dice Roller (2d6) running 100% locally in your browser.",
+    "tags": [
+      "date",
+      "everyday",
+      "randomizer"
+    ],
+    "aliases": [
+      "dice roller (2d6)"
+    ],
+    "icon": "Sparkles",
+    "popular": false,
+    "config": {
+      "mode": "randomizer",
+      "defaultRandomMode": "dice"
+    },
+    "seo": {
+      "title": "Dice Roller (2d6) – ForgeKit",
+      "description": "Dice Roller (2d6) running 100% locally in your browser."
+    }
+  },
+  {
+    "id": "coin-flip",
+    "name": "Coin Flipper (Heads / Tails)",
+    "slug": "coin-flip",
+    "category": "date-everyday",
+    "engine": "date-utility",
+    "description": "Coin Flipper (Heads / Tails) running 100% locally in your browser.",
+    "tags": [
+      "date",
+      "everyday",
+      "randomizer"
+    ],
+    "aliases": [
+      "coin flipper (heads / tails)"
+    ],
+    "icon": "Sparkles",
+    "popular": false,
+    "config": {
+      "mode": "randomizer",
+      "defaultRandomMode": "coin"
+    },
+    "seo": {
+      "title": "Coin Flipper (Heads / Tails) – ForgeKit",
+      "description": "Coin Flipper (Heads / Tails) running 100% locally in your browser."
+    }
+  },
+  {
+    "id": "random-number-generator",
+    "name": "Random Number Generator (RNG)",
+    "slug": "random-number-generator",
+    "category": "date-everyday",
+    "engine": "date-utility",
+    "description": "Random Number Generator (RNG) running 100% locally in your browser.",
+    "tags": [
+      "date",
+      "everyday",
+      "randomizer"
+    ],
+    "aliases": [
+      "random number generator (rng)"
+    ],
+    "icon": "Sparkles",
+    "popular": false,
+    "config": {
+      "mode": "randomizer",
+      "defaultRandomMode": "number"
+    },
+    "seo": {
+      "title": "Random Number Generator (RNG) – ForgeKit",
+      "description": "Random Number Generator (RNG) running 100% locally in your browser."
+    }
+  },
+  {
+    "id": "random-name-picker",
+    "name": "Random Name / Raffle Picker",
+    "slug": "random-name-picker",
+    "category": "date-everyday",
+    "engine": "date-utility",
+    "description": "Random Name / Raffle Picker running 100% locally in your browser.",
+    "tags": [
+      "date",
+      "everyday",
+      "randomizer"
+    ],
+    "aliases": [
+      "random name / raffle picker"
+    ],
+    "icon": "Sparkles",
+    "popular": false,
+    "config": {
+      "mode": "randomizer",
+      "defaultRandomMode": "picker"
+    },
+    "seo": {
+      "title": "Random Name / Raffle Picker – ForgeKit",
+      "description": "Random Name / Raffle Picker running 100% locally in your browser."
+    }
+  },
+  {
+    "id": "random-team-splitter",
+    "name": "Random Team Splitter",
+    "slug": "random-team-splitter",
+    "category": "date-everyday",
+    "engine": "date-utility",
+    "description": "Random Team Splitter running 100% locally in your browser.",
+    "tags": [
+      "date",
+      "everyday",
+      "randomizer"
+    ],
+    "aliases": [
+      "random team splitter"
+    ],
+    "icon": "Sparkles",
+    "popular": false,
+    "config": {
+      "mode": "randomizer",
+      "defaultRandomMode": "teams"
+    },
+    "seo": {
+      "title": "Random Team Splitter – ForgeKit",
+      "description": "Random Team Splitter running 100% locally in your browser."
+    }
+  },
+  {
+    "id": "yes-no-decision-flipper",
+    "name": "Yes / No Quick Decision Flipper",
+    "slug": "yes-no-decision-flipper",
+    "category": "date-everyday",
+    "engine": "date-utility",
+    "description": "Yes / No Quick Decision Flipper running 100% locally in your browser.",
+    "tags": [
+      "date",
+      "everyday",
+      "randomizer"
+    ],
+    "aliases": [
+      "yes / no quick decision flipper"
+    ],
+    "icon": "Sparkles",
+    "popular": false,
+    "config": {
+      "mode": "randomizer",
+      "defaultRandomMode": "coin"
+    },
+    "seo": {
+      "title": "Yes / No Quick Decision Flipper – ForgeKit",
+      "description": "Yes / No Quick Decision Flipper running 100% locally in your browser."
+    }
+  }
+]

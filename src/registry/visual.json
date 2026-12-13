@@ -1,0 +1,1167 @@
+[
+  {
+    "id": "color-converter",
+    "name": "HEX / RGB / HSL / OKLCH Color Converter",
+    "slug": "color-converter",
+    "category": "visual",
+    "engine": "visual",
+    "description": "Convert colors seamlessly between HEX, RGB, HSL, and modern CSS OKLCH with live swatch preview and sliders.",
+    "tags": [
+      "color",
+      "hex",
+      "rgb",
+      "hsl",
+      "oklch",
+      "css",
+      "palette"
+    ],
+    "aliases": [
+      "hex to rgb",
+      "rgb to hsl",
+      "oklch converter",
+      "color picker"
+    ],
+    "icon": "Pipette",
+    "popular": true,
+    "config": {
+      "mode": "color-converter",
+      "defaultHex": "#38bdf8"
+    },
+    "seo": {
+      "title": "HEX / RGB / HSL / OKLCH Color Converter – ForgeKit",
+      "description": "Convert colors seamlessly between HEX, RGB, HSL, and modern CSS OKLCH with live swatch preview and sliders."
+    }
+  },
+  {
+    "id": "wcag-color-contrast-checker",
+    "name": "WCAG Color Contrast Checker",
+    "slug": "wcag-color-contrast-checker",
+    "category": "visual",
+    "engine": "visual",
+    "description": "Verify foreground and background color pairs against WCAG 2.1 AA and AAA accessibility contrast standards.",
+    "tags": [
+      "wcag",
+      "contrast",
+      "accessibility",
+      "a11y",
+      "color",
+      "aa",
+      "aaa"
+    ],
+    "aliases": [
+      "contrast checker",
+      "a11y contrast",
+      "color accessibility"
+    ],
+    "icon": "Contrast",
+    "popular": false,
+    "config": {
+      "mode": "wcag-contrast",
+      "defaultFg": "#f8fafc",
+      "defaultBg": "#0f172a"
+    },
+    "seo": {
+      "title": "WCAG Color Contrast Checker – ForgeKit",
+      "description": "Verify foreground and background color pairs against WCAG 2.1 AA and AAA accessibility contrast standards."
+    }
+  },
+  {
+    "id": "css-gradient-generator",
+    "name": "CSS Gradient Generator",
+    "slug": "css-gradient-generator",
+    "category": "visual",
+    "engine": "visual",
+    "description": "Design multi-stop linear, radial, and conic CSS gradients with live angle and stop controls.",
+    "tags": [
+      "css",
+      "gradient",
+      "linear",
+      "radial",
+      "conic",
+      "background"
+    ],
+    "aliases": [
+      "gradient maker",
+      "background gradient",
+      "css linear gradient"
+    ],
+    "icon": "Blend",
+    "popular": false,
+    "config": {
+      "mode": "gradient-generator"
+    },
+    "seo": {
+      "title": "CSS Gradient Generator – ForgeKit",
+      "description": "Design multi-stop linear, radial, and conic CSS gradients with live angle and stop controls."
+    }
+  },
+  {
+    "id": "liquid-glass-generator",
+    "name": "Liquid Glass / Glassmorphism Generator",
+    "slug": "liquid-glass-generator",
+    "category": "visual",
+    "engine": "visual",
+    "description": "Craft frosted Liquid Glass CSS cards with live backdrop blur, saturation, fill opacity, border highlight, and radius controls.",
+    "tags": [
+      "glassmorphism",
+      "liquid glass",
+      "backdrop-filter",
+      "blur",
+      "css",
+      "frosted"
+    ],
+    "aliases": [
+      "glass css generator",
+      "frosted glass css",
+      "glassmorphism maker"
+    ],
+    "icon": "Layers",
+    "popular": true,
+    "config": {
+      "mode": "glassmorphism-generator"
+    },
+    "seo": {
+      "title": "Liquid Glass / Glassmorphism Generator – ForgeKit",
+      "description": "Craft frosted Liquid Glass CSS cards with live backdrop blur, saturation, fill opacity, border highlight, and radius controls."
+    }
+  },
+  {
+    "id": "css-box-shadow-generator",
+    "name": "CSS Box-Shadow Generator",
+    "slug": "css-box-shadow-generator",
+    "category": "visual",
+    "engine": "visual",
+    "description": "Tune X/Y offsets, blur, spread, color, opacity, and inset shadows visually with one-click CSS export.",
+    "tags": [
+      "box-shadow",
+      "shadow",
+      "css",
+      "elevation",
+      "inset"
+    ],
+    "aliases": [
+      "shadow generator",
+      "css shadow",
+      "drop shadow css"
+    ],
+    "icon": "BoxSelect",
+    "popular": false,
+    "config": {
+      "mode": "box-shadow-generator"
+    },
+    "seo": {
+      "title": "CSS Box-Shadow Generator – ForgeKit",
+      "description": "Tune X/Y offsets, blur, spread, color, opacity, and inset shadows visually with one-click CSS export."
+    }
+  },
+  {
+    "id": "hex-to-rgb-converter",
+    "name": "HEX to RGB Color Converter",
+    "slug": "hex-to-rgb-converter",
+    "category": "visual",
+    "engine": "visual",
+    "description": "HEX to RGB Color Converter with real-time preview and one-click CSS export.",
+    "tags": [
+      "css",
+      "visual",
+      "design",
+      "color-converter"
+    ],
+    "aliases": [
+      "hex to rgb color converter"
+    ],
+    "icon": "Pipette",
+    "popular": false,
+    "config": {
+      "mode": "color-converter",
+      "defaultHex": "#38bdf8"
+    },
+    "seo": {
+      "title": "HEX to RGB Color Converter – ForgeKit",
+      "description": "HEX to RGB Color Converter with real-time preview and one-click CSS export."
+    }
+  },
+  {
+    "id": "rgb-to-hex-converter",
+    "name": "RGB to HEX Color Converter",
+    "slug": "rgb-to-hex-converter",
+    "category": "visual",
+    "engine": "visual",
+    "description": "RGB to HEX Color Converter with real-time preview and one-click CSS export.",
+    "tags": [
+      "css",
+      "visual",
+      "design",
+      "color-converter"
+    ],
+    "aliases": [
+      "rgb to hex color converter"
+    ],
+    "icon": "Pipette",
+    "popular": false,
+    "config": {
+      "mode": "color-converter",
+      "defaultHex": "#a855f7"
+    },
+    "seo": {
+      "title": "RGB to HEX Color Converter – ForgeKit",
+      "description": "RGB to HEX Color Converter with real-time preview and one-click CSS export."
+    }
+  },
+  {
+    "id": "hex-to-hsl-converter",
+    "name": "HEX to HSL Color Converter",
+    "slug": "hex-to-hsl-converter",
+    "category": "visual",
+    "engine": "visual",
+    "description": "HEX to HSL Color Converter with real-time preview and one-click CSS export.",
+    "tags": [
+      "css",
+      "visual",
+      "design",
+      "color-converter"
+    ],
+    "aliases": [
+      "hex to hsl color converter"
+    ],
+    "icon": "Pipette",
+    "popular": false,
+    "config": {
+      "mode": "color-converter",
+      "defaultHex": "#f472b6"
+    },
+    "seo": {
+      "title": "HEX to HSL Color Converter – ForgeKit",
+      "description": "HEX to HSL Color Converter with real-time preview and one-click CSS export."
+    }
+  },
+  {
+    "id": "rgb-to-oklch-converter",
+    "name": "RGB to OKLCH Color Converter",
+    "slug": "rgb-to-oklch-converter",
+    "category": "visual",
+    "engine": "visual",
+    "description": "RGB to OKLCH Color Converter with real-time preview and one-click CSS export.",
+    "tags": [
+      "css",
+      "visual",
+      "design",
+      "color-converter"
+    ],
+    "aliases": [
+      "rgb to oklch color converter"
+    ],
+    "icon": "Pipette",
+    "popular": false,
+    "config": {
+      "mode": "color-converter",
+      "defaultHex": "#22d3ee"
+    },
+    "seo": {
+      "title": "RGB to OKLCH Color Converter – ForgeKit",
+      "description": "RGB to OKLCH Color Converter with real-time preview and one-click CSS export."
+    }
+  },
+  {
+    "id": "oklch-color-picker",
+    "name": "Modern CSS OKLCH Color Picker",
+    "slug": "oklch-color-picker",
+    "category": "visual",
+    "engine": "visual",
+    "description": "Modern CSS OKLCH Color Picker with real-time preview and one-click CSS export.",
+    "tags": [
+      "css",
+      "visual",
+      "design",
+      "color-converter"
+    ],
+    "aliases": [
+      "modern css oklch color picker"
+    ],
+    "icon": "Pipette",
+    "popular": false,
+    "config": {
+      "mode": "color-converter",
+      "defaultHex": "#818cf8"
+    },
+    "seo": {
+      "title": "Modern CSS OKLCH Color Picker – ForgeKit",
+      "description": "Modern CSS OKLCH Color Picker with real-time preview and one-click CSS export."
+    }
+  },
+  {
+    "id": "emerald-color-converter",
+    "name": "Emerald Green Color Inspector",
+    "slug": "emerald-color-converter",
+    "category": "visual",
+    "engine": "visual",
+    "description": "Emerald Green Color Inspector with real-time preview and one-click CSS export.",
+    "tags": [
+      "css",
+      "visual",
+      "design",
+      "color-converter"
+    ],
+    "aliases": [
+      "emerald green color inspector"
+    ],
+    "icon": "Pipette",
+    "popular": false,
+    "config": {
+      "mode": "color-converter",
+      "defaultHex": "#10b981"
+    },
+    "seo": {
+      "title": "Emerald Green Color Inspector – ForgeKit",
+      "description": "Emerald Green Color Inspector with real-time preview and one-click CSS export."
+    }
+  },
+  {
+    "id": "dark-surface-hex-converter",
+    "name": "Slate Dark Surface HEX Converter",
+    "slug": "dark-surface-hex-converter",
+    "category": "visual",
+    "engine": "visual",
+    "description": "Slate Dark Surface HEX Converter with real-time preview and one-click CSS export.",
+    "tags": [
+      "css",
+      "visual",
+      "design",
+      "color-converter"
+    ],
+    "aliases": [
+      "slate dark surface hex converter"
+    ],
+    "icon": "Pipette",
+    "popular": false,
+    "config": {
+      "mode": "color-converter",
+      "defaultHex": "#0b1020"
+    },
+    "seo": {
+      "title": "Slate Dark Surface HEX Converter – ForgeKit",
+      "description": "Slate Dark Surface HEX Converter with real-time preview and one-click CSS export."
+    }
+  },
+  {
+    "id": "amber-color-converter",
+    "name": "Amber Accent Color Converter",
+    "slug": "amber-color-converter",
+    "category": "visual",
+    "engine": "visual",
+    "description": "Amber Accent Color Converter with real-time preview and one-click CSS export.",
+    "tags": [
+      "css",
+      "visual",
+      "design",
+      "color-converter"
+    ],
+    "aliases": [
+      "amber accent color converter"
+    ],
+    "icon": "Pipette",
+    "popular": false,
+    "config": {
+      "mode": "color-converter",
+      "defaultHex": "#f59e0b"
+    },
+    "seo": {
+      "title": "Amber Accent Color Converter – ForgeKit",
+      "description": "Amber Accent Color Converter with real-time preview and one-click CSS export."
+    }
+  },
+  {
+    "id": "rose-color-converter",
+    "name": "Rose Accent Color Converter",
+    "slug": "rose-color-converter",
+    "category": "visual",
+    "engine": "visual",
+    "description": "Rose Accent Color Converter with real-time preview and one-click CSS export.",
+    "tags": [
+      "css",
+      "visual",
+      "design",
+      "color-converter"
+    ],
+    "aliases": [
+      "rose accent color converter"
+    ],
+    "icon": "Pipette",
+    "popular": false,
+    "config": {
+      "mode": "color-converter",
+      "defaultHex": "#f43f5e"
+    },
+    "seo": {
+      "title": "Rose Accent Color Converter – ForgeKit",
+      "description": "Rose Accent Color Converter with real-time preview and one-click CSS export."
+    }
+  },
+  {
+    "id": "wcag-aa-contrast-checker",
+    "name": "WCAG AA Body Text Contrast Checker",
+    "slug": "wcag-aa-contrast-checker",
+    "category": "visual",
+    "engine": "visual",
+    "description": "WCAG AA Body Text Contrast Checker with real-time preview and one-click CSS export.",
+    "tags": [
+      "css",
+      "visual",
+      "design",
+      "wcag-contrast"
+    ],
+    "aliases": [
+      "wcag aa body text contrast checker"
+    ],
+    "icon": "Contrast",
+    "popular": false,
+    "config": {
+      "mode": "wcag-contrast",
+      "defaultFg": "#e2e8f0",
+      "defaultBg": "#0f172a"
+    },
+    "seo": {
+      "title": "WCAG AA Body Text Contrast Checker – ForgeKit",
+      "description": "WCAG AA Body Text Contrast Checker with real-time preview and one-click CSS export."
+    }
+  },
+  {
+    "id": "wcag-aaa-contrast-checker",
+    "name": "WCAG AAA High Contrast Checker",
+    "slug": "wcag-aaa-contrast-checker",
+    "category": "visual",
+    "engine": "visual",
+    "description": "WCAG AAA High Contrast Checker with real-time preview and one-click CSS export.",
+    "tags": [
+      "css",
+      "visual",
+      "design",
+      "wcag-contrast"
+    ],
+    "aliases": [
+      "wcag aaa high contrast checker"
+    ],
+    "icon": "Contrast",
+    "popular": false,
+    "config": {
+      "mode": "wcag-contrast",
+      "defaultFg": "#ffffff",
+      "defaultBg": "#090d16"
+    },
+    "seo": {
+      "title": "WCAG AAA High Contrast Checker – ForgeKit",
+      "description": "WCAG AAA High Contrast Checker with real-time preview and one-click CSS export."
+    }
+  },
+  {
+    "id": "light-mode-contrast-checker",
+    "name": "Light Mode Text Contrast Checker",
+    "slug": "light-mode-contrast-checker",
+    "category": "visual",
+    "engine": "visual",
+    "description": "Light Mode Text Contrast Checker with real-time preview and one-click CSS export.",
+    "tags": [
+      "css",
+      "visual",
+      "design",
+      "wcag-contrast"
+    ],
+    "aliases": [
+      "light mode text contrast checker"
+    ],
+    "icon": "Contrast",
+    "popular": false,
+    "config": {
+      "mode": "wcag-contrast",
+      "defaultFg": "#0f172a",
+      "defaultBg": "#f8fafc"
+    },
+    "seo": {
+      "title": "Light Mode Text Contrast Checker – ForgeKit",
+      "description": "Light Mode Text Contrast Checker with real-time preview and one-click CSS export."
+    }
+  },
+  {
+    "id": "button-contrast-auditor",
+    "name": "Button Foreground Contrast Auditor",
+    "slug": "button-contrast-auditor",
+    "category": "visual",
+    "engine": "visual",
+    "description": "Button Foreground Contrast Auditor with real-time preview and one-click CSS export.",
+    "tags": [
+      "css",
+      "visual",
+      "design",
+      "wcag-contrast"
+    ],
+    "aliases": [
+      "button foreground contrast auditor"
+    ],
+    "icon": "Contrast",
+    "popular": false,
+    "config": {
+      "mode": "wcag-contrast",
+      "defaultFg": "#0f172a",
+      "defaultBg": "#38bdf8"
+    },
+    "seo": {
+      "title": "Button Foreground Contrast Auditor – ForgeKit",
+      "description": "Button Foreground Contrast Auditor with real-time preview and one-click CSS export."
+    }
+  },
+  {
+    "id": "css-linear-gradient-generator",
+    "name": "CSS Linear Gradient Maker",
+    "slug": "css-linear-gradient-generator",
+    "category": "visual",
+    "engine": "visual",
+    "description": "CSS Linear Gradient Maker with real-time preview and one-click CSS export.",
+    "tags": [
+      "css",
+      "visual",
+      "design",
+      "gradient-generator"
+    ],
+    "aliases": [
+      "css linear gradient maker"
+    ],
+    "icon": "Blend",
+    "popular": false,
+    "config": {
+      "mode": "gradient-generator",
+      "defaultGradType": "linear"
+    },
+    "seo": {
+      "title": "CSS Linear Gradient Maker – ForgeKit",
+      "description": "CSS Linear Gradient Maker with real-time preview and one-click CSS export."
+    }
+  },
+  {
+    "id": "css-radial-gradient-generator",
+    "name": "CSS Radial Gradient Maker",
+    "slug": "css-radial-gradient-generator",
+    "category": "visual",
+    "engine": "visual",
+    "description": "CSS Radial Gradient Maker with real-time preview and one-click CSS export.",
+    "tags": [
+      "css",
+      "visual",
+      "design",
+      "gradient-generator"
+    ],
+    "aliases": [
+      "css radial gradient maker"
+    ],
+    "icon": "Blend",
+    "popular": false,
+    "config": {
+      "mode": "gradient-generator",
+      "defaultGradType": "radial"
+    },
+    "seo": {
+      "title": "CSS Radial Gradient Maker – ForgeKit",
+      "description": "CSS Radial Gradient Maker with real-time preview and one-click CSS export."
+    }
+  },
+  {
+    "id": "css-conic-gradient-generator",
+    "name": "CSS Conic Gradient Maker",
+    "slug": "css-conic-gradient-generator",
+    "category": "visual",
+    "engine": "visual",
+    "description": "CSS Conic Gradient Maker with real-time preview and one-click CSS export.",
+    "tags": [
+      "css",
+      "visual",
+      "design",
+      "gradient-generator"
+    ],
+    "aliases": [
+      "css conic gradient maker"
+    ],
+    "icon": "Blend",
+    "popular": false,
+    "config": {
+      "mode": "gradient-generator",
+      "defaultGradType": "conic"
+    },
+    "seo": {
+      "title": "CSS Conic Gradient Maker – ForgeKit",
+      "description": "CSS Conic Gradient Maker with real-time preview and one-click CSS export."
+    }
+  },
+  {
+    "id": "aurora-gradient-builder",
+    "name": "Aurora Mesh Gradient Builder",
+    "slug": "aurora-gradient-builder",
+    "category": "visual",
+    "engine": "visual",
+    "description": "Aurora Mesh Gradient Builder with real-time preview and one-click CSS export.",
+    "tags": [
+      "css",
+      "visual",
+      "design",
+      "gradient-generator"
+    ],
+    "aliases": [
+      "aurora mesh gradient builder"
+    ],
+    "icon": "Blend",
+    "popular": false,
+    "config": {
+      "mode": "gradient-generator",
+      "defaultGradType": "linear"
+    },
+    "seo": {
+      "title": "Aurora Mesh Gradient Builder – ForgeKit",
+      "description": "Aurora Mesh Gradient Builder with real-time preview and one-click CSS export."
+    }
+  },
+  {
+    "id": "button-gradient-designer",
+    "name": "Glass Button Gradient Designer",
+    "slug": "button-gradient-designer",
+    "category": "visual",
+    "engine": "visual",
+    "description": "Glass Button Gradient Designer with real-time preview and one-click CSS export.",
+    "tags": [
+      "css",
+      "visual",
+      "design",
+      "gradient-generator"
+    ],
+    "aliases": [
+      "glass button gradient designer"
+    ],
+    "icon": "Blend",
+    "popular": false,
+    "config": {
+      "mode": "gradient-generator",
+      "defaultGradType": "linear"
+    },
+    "seo": {
+      "title": "Glass Button Gradient Designer – ForgeKit",
+      "description": "Glass Button Gradient Designer with real-time preview and one-click CSS export."
+    }
+  },
+  {
+    "id": "frosted-navbar-glass-maker",
+    "name": "Frosted Navbar Glass CSS Maker",
+    "slug": "frosted-navbar-glass-maker",
+    "category": "visual",
+    "engine": "visual",
+    "description": "Frosted Navbar Glass CSS Maker with real-time preview and one-click CSS export.",
+    "tags": [
+      "css",
+      "visual",
+      "design",
+      "glassmorphism-generator"
+    ],
+    "aliases": [
+      "frosted navbar glass css maker"
+    ],
+    "icon": "Layers",
+    "popular": false,
+    "config": {
+      "mode": "glassmorphism-generator"
+    },
+    "seo": {
+      "title": "Frosted Navbar Glass CSS Maker – ForgeKit",
+      "description": "Frosted Navbar Glass CSS Maker with real-time preview and one-click CSS export."
+    }
+  },
+  {
+    "id": "dark-glass-card-generator",
+    "name": "Dark Mode Glass Card Generator",
+    "slug": "dark-glass-card-generator",
+    "category": "visual",
+    "engine": "visual",
+    "description": "Dark Mode Glass Card Generator with real-time preview and one-click CSS export.",
+    "tags": [
+      "css",
+      "visual",
+      "design",
+      "glassmorphism-generator"
+    ],
+    "aliases": [
+      "dark mode glass card generator"
+    ],
+    "icon": "Layers",
+    "popular": false,
+    "config": {
+      "mode": "glassmorphism-generator"
+    },
+    "seo": {
+      "title": "Dark Mode Glass Card Generator – ForgeKit",
+      "description": "Dark Mode Glass Card Generator with real-time preview and one-click CSS export."
+    }
+  },
+  {
+    "id": "light-glass-card-generator",
+    "name": "Light Mode Glass Surface Generator",
+    "slug": "light-glass-card-generator",
+    "category": "visual",
+    "engine": "visual",
+    "description": "Light Mode Glass Surface Generator with real-time preview and one-click CSS export.",
+    "tags": [
+      "css",
+      "visual",
+      "design",
+      "glassmorphism-generator"
+    ],
+    "aliases": [
+      "light mode glass surface generator"
+    ],
+    "icon": "Layers",
+    "popular": false,
+    "config": {
+      "mode": "glassmorphism-generator"
+    },
+    "seo": {
+      "title": "Light Mode Glass Surface Generator – ForgeKit",
+      "description": "Light Mode Glass Surface Generator with real-time preview and one-click CSS export."
+    }
+  },
+  {
+    "id": "subtle-card-shadow-generator",
+    "name": "Subtle UI Card Shadow Generator",
+    "slug": "subtle-card-shadow-generator",
+    "category": "visual",
+    "engine": "visual",
+    "description": "Subtle UI Card Shadow Generator with real-time preview and one-click CSS export.",
+    "tags": [
+      "css",
+      "visual",
+      "design",
+      "box-shadow-generator"
+    ],
+    "aliases": [
+      "subtle ui card shadow generator"
+    ],
+    "icon": "BoxSelect",
+    "popular": false,
+    "config": {
+      "mode": "box-shadow-generator"
+    },
+    "seo": {
+      "title": "Subtle UI Card Shadow Generator – ForgeKit",
+      "description": "Subtle UI Card Shadow Generator with real-time preview and one-click CSS export."
+    }
+  },
+  {
+    "id": "neon-glow-shadow-generator",
+    "name": "Neon Glow Box-Shadow Generator",
+    "slug": "neon-glow-shadow-generator",
+    "category": "visual",
+    "engine": "visual",
+    "description": "Neon Glow Box-Shadow Generator with real-time preview and one-click CSS export.",
+    "tags": [
+      "css",
+      "visual",
+      "design",
+      "box-shadow-generator"
+    ],
+    "aliases": [
+      "neon glow box-shadow generator"
+    ],
+    "icon": "BoxSelect",
+    "popular": false,
+    "config": {
+      "mode": "box-shadow-generator"
+    },
+    "seo": {
+      "title": "Neon Glow Box-Shadow Generator – ForgeKit",
+      "description": "Neon Glow Box-Shadow Generator with real-time preview and one-click CSS export."
+    }
+  },
+  {
+    "id": "inset-shadow-generator",
+    "name": "Inset Neumorphic Shadow Generator",
+    "slug": "inset-shadow-generator",
+    "category": "visual",
+    "engine": "visual",
+    "description": "Inset Neumorphic Shadow Generator with real-time preview and one-click CSS export.",
+    "tags": [
+      "css",
+      "visual",
+      "design",
+      "box-shadow-generator"
+    ],
+    "aliases": [
+      "inset neumorphic shadow generator"
+    ],
+    "icon": "BoxSelect",
+    "popular": false,
+    "config": {
+      "mode": "box-shadow-generator"
+    },
+    "seo": {
+      "title": "Inset Neumorphic Shadow Generator – ForgeKit",
+      "description": "Inset Neumorphic Shadow Generator with real-time preview and one-click CSS export."
+    }
+  },
+  {
+    "id": "css-border-radius-generator",
+    "name": "CSS Border-Radius Generator",
+    "slug": "css-border-radius-generator",
+    "category": "visual",
+    "engine": "visual",
+    "description": "CSS Border-Radius Generator with real-time preview and one-click CSS export.",
+    "tags": [
+      "css",
+      "visual",
+      "design",
+      "border-radius-generator"
+    ],
+    "aliases": [
+      "css border-radius generator"
+    ],
+    "icon": "BoxSelect",
+    "popular": false,
+    "config": {
+      "mode": "border-radius-generator"
+    },
+    "seo": {
+      "title": "CSS Border-Radius Generator – ForgeKit",
+      "description": "CSS Border-Radius Generator with real-time preview and one-click CSS export."
+    }
+  },
+  {
+    "id": "asymmetric-border-radius",
+    "name": "4-Corner Asymmetric Radius Builder",
+    "slug": "asymmetric-border-radius",
+    "category": "visual",
+    "engine": "visual",
+    "description": "4-Corner Asymmetric Radius Builder with real-time preview and one-click CSS export.",
+    "tags": [
+      "css",
+      "visual",
+      "design",
+      "border-radius-generator"
+    ],
+    "aliases": [
+      "4-corner asymmetric radius builder"
+    ],
+    "icon": "BoxSelect",
+    "popular": false,
+    "config": {
+      "mode": "border-radius-generator"
+    },
+    "seo": {
+      "title": "4-Corner Asymmetric Radius Builder – ForgeKit",
+      "description": "4-Corner Asymmetric Radius Builder with real-time preview and one-click CSS export."
+    }
+  },
+  {
+    "id": "squircle-border-radius",
+    "name": "Squircle Card Border Radius Helper",
+    "slug": "squircle-border-radius",
+    "category": "visual",
+    "engine": "visual",
+    "description": "Squircle Card Border Radius Helper with real-time preview and one-click CSS export.",
+    "tags": [
+      "css",
+      "visual",
+      "design",
+      "border-radius-generator"
+    ],
+    "aliases": [
+      "squircle card border radius helper"
+    ],
+    "icon": "BoxSelect",
+    "popular": false,
+    "config": {
+      "mode": "border-radius-generator"
+    },
+    "seo": {
+      "title": "Squircle Card Border Radius Helper – ForgeKit",
+      "description": "Squircle Card Border Radius Helper with real-time preview and one-click CSS export."
+    }
+  },
+  {
+    "id": "fluid-typography-clamp-generator",
+    "name": "Fluid Typography clamp() Generator",
+    "slug": "fluid-typography-clamp-generator",
+    "category": "visual",
+    "engine": "visual",
+    "description": "Fluid Typography clamp() Generator with real-time preview and one-click CSS export.",
+    "tags": [
+      "css",
+      "visual",
+      "design",
+      "clamp-generator"
+    ],
+    "aliases": [
+      "fluid typography clamp() generator"
+    ],
+    "icon": "Type",
+    "popular": false,
+    "config": {
+      "mode": "clamp-generator"
+    },
+    "seo": {
+      "title": "Fluid Typography clamp() Generator – ForgeKit",
+      "description": "Fluid Typography clamp() Generator with real-time preview and one-click CSS export."
+    }
+  },
+  {
+    "id": "h1-clamp-calculator",
+    "name": "Responsive H1 Heading clamp() Calculator",
+    "slug": "h1-clamp-calculator",
+    "category": "visual",
+    "engine": "visual",
+    "description": "Responsive H1 Heading clamp() Calculator with real-time preview and one-click CSS export.",
+    "tags": [
+      "css",
+      "visual",
+      "design",
+      "clamp-generator"
+    ],
+    "aliases": [
+      "responsive h1 heading clamp() calculator"
+    ],
+    "icon": "Type",
+    "popular": false,
+    "config": {
+      "mode": "clamp-generator"
+    },
+    "seo": {
+      "title": "Responsive H1 Heading clamp() Calculator – ForgeKit",
+      "description": "Responsive H1 Heading clamp() Calculator with real-time preview and one-click CSS export."
+    }
+  },
+  {
+    "id": "body-clamp-calculator",
+    "name": "Responsive Body Font clamp() Calculator",
+    "slug": "body-clamp-calculator",
+    "category": "visual",
+    "engine": "visual",
+    "description": "Responsive Body Font clamp() Calculator with real-time preview and one-click CSS export.",
+    "tags": [
+      "css",
+      "visual",
+      "design",
+      "clamp-generator"
+    ],
+    "aliases": [
+      "responsive body font clamp() calculator"
+    ],
+    "icon": "Type",
+    "popular": false,
+    "config": {
+      "mode": "clamp-generator"
+    },
+    "seo": {
+      "title": "Responsive Body Font clamp() Calculator – ForgeKit",
+      "description": "Responsive Body Font clamp() Calculator with real-time preview and one-click CSS export."
+    }
+  },
+  {
+    "id": "css-text-shadow-generator",
+    "name": "CSS Text-Shadow Generator",
+    "slug": "css-text-shadow-generator",
+    "category": "visual",
+    "engine": "visual",
+    "description": "CSS Text-Shadow Generator with real-time preview and one-click CSS export.",
+    "tags": [
+      "css",
+      "visual",
+      "design",
+      "text-shadow-generator"
+    ],
+    "aliases": [
+      "css text-shadow generator"
+    ],
+    "icon": "Type",
+    "popular": false,
+    "config": {
+      "mode": "text-shadow-generator"
+    },
+    "seo": {
+      "title": "CSS Text-Shadow Generator – ForgeKit",
+      "description": "CSS Text-Shadow Generator with real-time preview and one-click CSS export."
+    }
+  },
+  {
+    "id": "neon-text-shadow-generator",
+    "name": "Neon Glow Text-Shadow Designer",
+    "slug": "neon-text-shadow-generator",
+    "category": "visual",
+    "engine": "visual",
+    "description": "Neon Glow Text-Shadow Designer with real-time preview and one-click CSS export.",
+    "tags": [
+      "css",
+      "visual",
+      "design",
+      "text-shadow-generator"
+    ],
+    "aliases": [
+      "neon glow text-shadow designer"
+    ],
+    "icon": "Type",
+    "popular": false,
+    "config": {
+      "mode": "text-shadow-generator"
+    },
+    "seo": {
+      "title": "Neon Glow Text-Shadow Designer – ForgeKit",
+      "description": "Neon Glow Text-Shadow Designer with real-time preview and one-click CSS export."
+    }
+  },
+  {
+    "id": "css-filter-generator",
+    "name": "CSS Filter Playground (Blur/Contrast/Hue)",
+    "slug": "css-filter-generator",
+    "category": "visual",
+    "engine": "visual",
+    "description": "CSS Filter Playground (Blur/Contrast/Hue) with real-time preview and one-click CSS export.",
+    "tags": [
+      "css",
+      "visual",
+      "design",
+      "css-filter-generator"
+    ],
+    "aliases": [
+      "css filter playground (blur/contrast/hue)"
+    ],
+    "icon": "Palette",
+    "popular": false,
+    "config": {
+      "mode": "css-filter-generator"
+    },
+    "seo": {
+      "title": "CSS Filter Playground (Blur/Contrast/Hue) – ForgeKit",
+      "description": "CSS Filter Playground (Blur/Contrast/Hue) with real-time preview and one-click CSS export."
+    }
+  },
+  {
+    "id": "grayscale-css-filter",
+    "name": "Grayscale & Vintage CSS Filter Tester",
+    "slug": "grayscale-css-filter",
+    "category": "visual",
+    "engine": "visual",
+    "description": "Grayscale & Vintage CSS Filter Tester with real-time preview and one-click CSS export.",
+    "tags": [
+      "css",
+      "visual",
+      "design",
+      "css-filter-generator"
+    ],
+    "aliases": [
+      "grayscale & vintage css filter tester"
+    ],
+    "icon": "Palette",
+    "popular": false,
+    "config": {
+      "mode": "css-filter-generator"
+    },
+    "seo": {
+      "title": "Grayscale & Vintage CSS Filter Tester – ForgeKit",
+      "description": "Grayscale & Vintage CSS Filter Tester with real-time preview and one-click CSS export."
+    }
+  },
+  {
+    "id": "hue-saturate-css-filter",
+    "name": "Hue-Rotate & Saturate Filter Maker",
+    "slug": "hue-saturate-css-filter",
+    "category": "visual",
+    "engine": "visual",
+    "description": "Hue-Rotate & Saturate Filter Maker with real-time preview and one-click CSS export.",
+    "tags": [
+      "css",
+      "visual",
+      "design",
+      "css-filter-generator"
+    ],
+    "aliases": [
+      "hue-rotate & saturate filter maker"
+    ],
+    "icon": "Palette",
+    "popular": false,
+    "config": {
+      "mode": "css-filter-generator"
+    },
+    "seo": {
+      "title": "Hue-Rotate & Saturate Filter Maker – ForgeKit",
+      "description": "Hue-Rotate & Saturate Filter Maker with real-time preview and one-click CSS export."
+    }
+  },
+  {
+    "id": "aspect-ratio-calculator",
+    "name": "Aspect Ratio Calculator (16:9 / 4:3 / CSS)",
+    "slug": "aspect-ratio-calculator",
+    "category": "visual",
+    "engine": "visual",
+    "description": "Aspect Ratio Calculator (16:9 / 4:3 / CSS) with real-time preview and one-click CSS export.",
+    "tags": [
+      "css",
+      "visual",
+      "design",
+      "aspect-ratio-calculator"
+    ],
+    "aliases": [
+      "aspect ratio calculator (16:9 / 4:3 / css)"
+    ],
+    "icon": "Maximize2",
+    "popular": false,
+    "config": {
+      "mode": "aspect-ratio-calculator"
+    },
+    "seo": {
+      "title": "Aspect Ratio Calculator (16:9 / 4:3 / CSS) – ForgeKit",
+      "description": "Aspect Ratio Calculator (16:9 / 4:3 / CSS) with real-time preview and one-click CSS export."
+    }
+  },
+  {
+    "id": "16-9-aspect-ratio-checker",
+    "name": "16:9 Video Aspect Ratio Checker",
+    "slug": "16-9-aspect-ratio-checker",
+    "category": "visual",
+    "engine": "visual",
+    "description": "16:9 Video Aspect Ratio Checker with real-time preview and one-click CSS export.",
+    "tags": [
+      "css",
+      "visual",
+      "design",
+      "aspect-ratio-calculator"
+    ],
+    "aliases": [
+      "16:9 video aspect ratio checker"
+    ],
+    "icon": "Maximize2",
+    "popular": false,
+    "config": {
+      "mode": "aspect-ratio-calculator"
+    },
+    "seo": {
+      "title": "16:9 Video Aspect Ratio Checker – ForgeKit",
+      "description": "16:9 Video Aspect Ratio Checker with real-time preview and one-click CSS export."
+    }
+  },
+  {
+    "id": "css-aspect-ratio-helper",
+    "name": "CSS aspect-ratio Property Helper",
+    "slug": "css-aspect-ratio-helper",
+    "category": "visual",
+    "engine": "visual",
+    "description": "CSS aspect-ratio Property Helper with real-time preview and one-click CSS export.",
+    "tags": [
+      "css",
+      "visual",
+      "design",
+      "aspect-ratio-calculator"
+    ],
+    "aliases": [
+      "css aspect-ratio property helper"
+    ],
+    "icon": "Maximize2",
+    "popular": false,
+    "config": {
+      "mode": "aspect-ratio-calculator"
+    },
+    "seo": {
+      "title": "CSS aspect-ratio Property Helper – ForgeKit",
+      "description": "CSS aspect-ratio Property Helper with real-time preview and one-click CSS export."
+    }
+  }
+]

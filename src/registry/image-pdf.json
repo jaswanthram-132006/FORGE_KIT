@@ -1,0 +1,1607 @@
+[
+  {
+    "id": "image-compressor-converter",
+    "name": "Image Compressor & Converter (WebP/PNG/JPG)",
+    "slug": "image-compressor-converter",
+    "category": "image-pdf",
+    "engine": "canvas-pdf",
+    "description": "Compress and convert images between WebP, JPEG, and PNG locally using HTML5 Canvas with live file size comparison.",
+    "tags": [
+      "image",
+      "compress",
+      "webp",
+      "png",
+      "jpg",
+      "jpeg",
+      "converter",
+      "canvas"
+    ],
+    "aliases": [
+      "png to webp",
+      "jpg compressor",
+      "reduce image size",
+      "image optimizer"
+    ],
+    "icon": "ImageDown",
+    "popular": true,
+    "config": {
+      "mode": "image-compress-convert",
+      "defaultFormat": "image/webp",
+      "defaultQuality": 0.82
+    },
+    "seo": {
+      "title": "Image Compressor & Converter (WebP/PNG/JPG) – ForgeKit",
+      "description": "Compress and convert images between WebP, JPEG, and PNG locally using HTML5 Canvas with live file size comparison."
+    }
+  },
+  {
+    "id": "image-resizer",
+    "name": "Image Resizer",
+    "slug": "image-resizer",
+    "category": "image-pdf",
+    "engine": "canvas-pdf",
+    "description": "Resize images to exact pixel dimensions with optional aspect-ratio locking and instant PNG, WebP, or JPEG export.",
+    "tags": [
+      "resize",
+      "image",
+      "dimensions",
+      "pixels",
+      "aspect ratio",
+      "scale"
+    ],
+    "aliases": [
+      "resize photo",
+      "change image size",
+      "image dimensions"
+    ],
+    "icon": "Maximize2",
+    "popular": false,
+    "config": {
+      "mode": "image-resize",
+      "defaultFormat": "image/png"
+    },
+    "seo": {
+      "title": "Image Resizer – ForgeKit",
+      "description": "Resize images to exact pixel dimensions with optional aspect-ratio locking and instant PNG, WebP, or JPEG export."
+    }
+  },
+  {
+    "id": "qr-code-generator",
+    "name": "QR Code Generator",
+    "slug": "qr-code-generator",
+    "category": "image-pdf",
+    "engine": "canvas-pdf",
+    "description": "Generate crisp QR codes for URLs, text, or UPI payment links with custom colors, sizes, and PNG/SVG download.",
+    "tags": [
+      "qr",
+      "qr code",
+      "barcode",
+      "upi",
+      "url",
+      "svg",
+      "png"
+    ],
+    "aliases": [
+      "create qr code",
+      "upi qr",
+      "url to qr",
+      "qr maker"
+    ],
+    "icon": "QrCode",
+    "popular": true,
+    "config": {
+      "mode": "qr-generator",
+      "defaultQrText": "https://forgekit.dev"
+    },
+    "seo": {
+      "title": "QR Code Generator – ForgeKit",
+      "description": "Generate crisp QR codes for URLs, text, or UPI payment links with custom colors, sizes, and PNG/SVG download."
+    }
+  },
+  {
+    "id": "image-to-base64",
+    "name": "Image to Base64",
+    "slug": "image-to-base64",
+    "category": "image-pdf",
+    "engine": "canvas-pdf",
+    "description": "Encode any PNG, JPEG, WebP, or SVG image into a copyable Data URL or raw Base64 string for HTML and CSS.",
+    "tags": [
+      "base64",
+      "image",
+      "data url",
+      "encode",
+      "inline image",
+      "svg"
+    ],
+    "aliases": [
+      "img to base64",
+      "data uri generator",
+      "image encoder"
+    ],
+    "icon": "FileCode2",
+    "popular": false,
+    "config": {
+      "mode": "image-to-base64"
+    },
+    "seo": {
+      "title": "Image to Base64 – ForgeKit",
+      "description": "Encode any PNG, JPEG, WebP, or SVG image into a copyable Data URL or raw Base64 string for HTML and CSS."
+    }
+  },
+  {
+    "id": "pdf-merger",
+    "name": "PDF Merger",
+    "slug": "pdf-merger",
+    "category": "image-pdf",
+    "engine": "canvas-pdf",
+    "description": "Combine multiple PDF documents in any order 100% locally in your browser with zero server uploads.",
+    "tags": [
+      "pdf",
+      "merge",
+      "combine",
+      "documents",
+      "pdf-lib"
+    ],
+    "aliases": [
+      "combine pdf",
+      "join pdf",
+      "merge pdf files"
+    ],
+    "icon": "Files",
+    "popular": true,
+    "config": {
+      "mode": "pdf-merge"
+    },
+    "seo": {
+      "title": "PDF Merger – ForgeKit",
+      "description": "Combine multiple PDF documents in any order 100% locally in your browser with zero server uploads."
+    }
+  },
+  {
+    "id": "jpg-to-webp",
+    "name": "JPG to WebP Converter",
+    "slug": "jpg-to-webp",
+    "category": "image-pdf",
+    "engine": "canvas-pdf",
+    "description": "JPG to WebP Converter running 100% client-side on HTML5 Canvas with instant download.",
+    "tags": [
+      "image",
+      "convert",
+      "compress",
+      "webp"
+    ],
+    "aliases": [
+      "jpg to webp converter"
+    ],
+    "icon": "ImageDown",
+    "popular": false,
+    "config": {
+      "mode": "image-compress-convert",
+      "defaultFormat": "image/webp",
+      "defaultQuality": 0.82
+    },
+    "seo": {
+      "title": "JPG to WebP Converter – ForgeKit",
+      "description": "JPG to WebP Converter running 100% client-side on HTML5 Canvas with instant download."
+    }
+  },
+  {
+    "id": "png-to-webp",
+    "name": "PNG to WebP Converter",
+    "slug": "png-to-webp",
+    "category": "image-pdf",
+    "engine": "canvas-pdf",
+    "description": "PNG to WebP Converter running 100% client-side on HTML5 Canvas with instant download.",
+    "tags": [
+      "image",
+      "convert",
+      "compress",
+      "webp"
+    ],
+    "aliases": [
+      "png to webp converter"
+    ],
+    "icon": "ImageDown",
+    "popular": false,
+    "config": {
+      "mode": "image-compress-convert",
+      "defaultFormat": "image/webp",
+      "defaultQuality": 0.85
+    },
+    "seo": {
+      "title": "PNG to WebP Converter – ForgeKit",
+      "description": "PNG to WebP Converter running 100% client-side on HTML5 Canvas with instant download."
+    }
+  },
+  {
+    "id": "webp-to-png",
+    "name": "WebP to PNG Converter",
+    "slug": "webp-to-png",
+    "category": "image-pdf",
+    "engine": "canvas-pdf",
+    "description": "WebP to PNG Converter running 100% client-side on HTML5 Canvas with instant download.",
+    "tags": [
+      "image",
+      "convert",
+      "compress",
+      "png"
+    ],
+    "aliases": [
+      "webp to png converter"
+    ],
+    "icon": "ImageDown",
+    "popular": false,
+    "config": {
+      "mode": "image-compress-convert",
+      "defaultFormat": "image/png",
+      "defaultQuality": 1
+    },
+    "seo": {
+      "title": "WebP to PNG Converter – ForgeKit",
+      "description": "WebP to PNG Converter running 100% client-side on HTML5 Canvas with instant download."
+    }
+  },
+  {
+    "id": "webp-to-jpg",
+    "name": "WebP to JPG Converter",
+    "slug": "webp-to-jpg",
+    "category": "image-pdf",
+    "engine": "canvas-pdf",
+    "description": "WebP to JPG Converter running 100% client-side on HTML5 Canvas with instant download.",
+    "tags": [
+      "image",
+      "convert",
+      "compress",
+      "jpeg"
+    ],
+    "aliases": [
+      "webp to jpg converter"
+    ],
+    "icon": "ImageDown",
+    "popular": false,
+    "config": {
+      "mode": "image-compress-convert",
+      "defaultFormat": "image/jpeg",
+      "defaultQuality": 0.9
+    },
+    "seo": {
+      "title": "WebP to JPG Converter – ForgeKit",
+      "description": "WebP to JPG Converter running 100% client-side on HTML5 Canvas with instant download."
+    }
+  },
+  {
+    "id": "png-to-jpg",
+    "name": "PNG to JPG Converter",
+    "slug": "png-to-jpg",
+    "category": "image-pdf",
+    "engine": "canvas-pdf",
+    "description": "PNG to JPG Converter running 100% client-side on HTML5 Canvas with instant download.",
+    "tags": [
+      "image",
+      "convert",
+      "compress",
+      "jpeg"
+    ],
+    "aliases": [
+      "png to jpg converter"
+    ],
+    "icon": "ImageDown",
+    "popular": false,
+    "config": {
+      "mode": "image-compress-convert",
+      "defaultFormat": "image/jpeg",
+      "defaultQuality": 0.9
+    },
+    "seo": {
+      "title": "PNG to JPG Converter – ForgeKit",
+      "description": "PNG to JPG Converter running 100% client-side on HTML5 Canvas with instant download."
+    }
+  },
+  {
+    "id": "jpg-to-png",
+    "name": "JPG to PNG Converter",
+    "slug": "jpg-to-png",
+    "category": "image-pdf",
+    "engine": "canvas-pdf",
+    "description": "JPG to PNG Converter running 100% client-side on HTML5 Canvas with instant download.",
+    "tags": [
+      "image",
+      "convert",
+      "compress",
+      "png"
+    ],
+    "aliases": [
+      "jpg to png converter"
+    ],
+    "icon": "ImageDown",
+    "popular": false,
+    "config": {
+      "mode": "image-compress-convert",
+      "defaultFormat": "image/png",
+      "defaultQuality": 1
+    },
+    "seo": {
+      "title": "JPG to PNG Converter – ForgeKit",
+      "description": "JPG to PNG Converter running 100% client-side on HTML5 Canvas with instant download."
+    }
+  },
+  {
+    "id": "high-compression-webp",
+    "name": "High-Compression WebP Optimizer (60%)",
+    "slug": "high-compression-webp",
+    "category": "image-pdf",
+    "engine": "canvas-pdf",
+    "description": "High-Compression WebP Optimizer (60%) running 100% client-side on HTML5 Canvas with instant download.",
+    "tags": [
+      "image",
+      "convert",
+      "compress",
+      "webp"
+    ],
+    "aliases": [
+      "high-compression webp optimizer (60%)"
+    ],
+    "icon": "ImageDown",
+    "popular": false,
+    "config": {
+      "mode": "image-compress-convert",
+      "defaultFormat": "image/webp",
+      "defaultQuality": 0.6
+    },
+    "seo": {
+      "title": "High-Compression WebP Optimizer (60%) – ForgeKit",
+      "description": "High-Compression WebP Optimizer (60%) running 100% client-side on HTML5 Canvas with instant download."
+    }
+  },
+  {
+    "id": "lossless-png-converter",
+    "name": "Lossless PNG Exporter",
+    "slug": "lossless-png-converter",
+    "category": "image-pdf",
+    "engine": "canvas-pdf",
+    "description": "Lossless PNG Exporter running 100% client-side on HTML5 Canvas with instant download.",
+    "tags": [
+      "image",
+      "convert",
+      "compress",
+      "png"
+    ],
+    "aliases": [
+      "lossless png exporter"
+    ],
+    "icon": "ImageDown",
+    "popular": false,
+    "config": {
+      "mode": "image-compress-convert",
+      "defaultFormat": "image/png",
+      "defaultQuality": 1
+    },
+    "seo": {
+      "title": "Lossless PNG Exporter – ForgeKit",
+      "description": "Lossless PNG Exporter running 100% client-side on HTML5 Canvas with instant download."
+    }
+  },
+  {
+    "id": "jpeg-compressor-70",
+    "name": "Low-Size JPEG Compressor (70%)",
+    "slug": "jpeg-compressor-70",
+    "category": "image-pdf",
+    "engine": "canvas-pdf",
+    "description": "Low-Size JPEG Compressor (70%) running 100% client-side on HTML5 Canvas with instant download.",
+    "tags": [
+      "image",
+      "convert",
+      "compress",
+      "jpeg"
+    ],
+    "aliases": [
+      "low-size jpeg compressor (70%)"
+    ],
+    "icon": "ImageDown",
+    "popular": false,
+    "config": {
+      "mode": "image-compress-convert",
+      "defaultFormat": "image/jpeg",
+      "defaultQuality": 0.7
+    },
+    "seo": {
+      "title": "Low-Size JPEG Compressor (70%) – ForgeKit",
+      "description": "Low-Size JPEG Compressor (70%) running 100% client-side on HTML5 Canvas with instant download."
+    }
+  },
+  {
+    "id": "ecommerce-webp-optimizer",
+    "name": "E-Commerce Product Image WebP Optimizer",
+    "slug": "ecommerce-webp-optimizer",
+    "category": "image-pdf",
+    "engine": "canvas-pdf",
+    "description": "E-Commerce Product Image WebP Optimizer running 100% client-side on HTML5 Canvas with instant download.",
+    "tags": [
+      "image",
+      "convert",
+      "compress",
+      "webp"
+    ],
+    "aliases": [
+      "e-commerce product image webp optimizer"
+    ],
+    "icon": "ImageDown",
+    "popular": false,
+    "config": {
+      "mode": "image-compress-convert",
+      "defaultFormat": "image/webp",
+      "defaultQuality": 0.8
+    },
+    "seo": {
+      "title": "E-Commerce Product Image WebP Optimizer – ForgeKit",
+      "description": "E-Commerce Product Image WebP Optimizer running 100% client-side on HTML5 Canvas with instant download."
+    }
+  },
+  {
+    "id": "blog-image-webp-compressor",
+    "name": "Blog Hero Image WebP Compressor",
+    "slug": "blog-image-webp-compressor",
+    "category": "image-pdf",
+    "engine": "canvas-pdf",
+    "description": "Blog Hero Image WebP Compressor running 100% client-side on HTML5 Canvas with instant download.",
+    "tags": [
+      "image",
+      "convert",
+      "compress",
+      "webp"
+    ],
+    "aliases": [
+      "blog hero image webp compressor"
+    ],
+    "icon": "ImageDown",
+    "popular": false,
+    "config": {
+      "mode": "image-compress-convert",
+      "defaultFormat": "image/webp",
+      "defaultQuality": 0.78
+    },
+    "seo": {
+      "title": "Blog Hero Image WebP Compressor – ForgeKit",
+      "description": "Blog Hero Image WebP Compressor running 100% client-side on HTML5 Canvas with instant download."
+    }
+  },
+  {
+    "id": "avatar-photo-compressor",
+    "name": "Avatar & Profile Photo Compressor",
+    "slug": "avatar-photo-compressor",
+    "category": "image-pdf",
+    "engine": "canvas-pdf",
+    "description": "Avatar & Profile Photo Compressor running 100% client-side on HTML5 Canvas with instant download.",
+    "tags": [
+      "image",
+      "convert",
+      "compress",
+      "webp"
+    ],
+    "aliases": [
+      "avatar & profile photo compressor"
+    ],
+    "icon": "ImageDown",
+    "popular": false,
+    "config": {
+      "mode": "image-compress-convert",
+      "defaultFormat": "image/webp",
+      "defaultQuality": 0.82
+    },
+    "seo": {
+      "title": "Avatar & Profile Photo Compressor – ForgeKit",
+      "description": "Avatar & Profile Photo Compressor running 100% client-side on HTML5 Canvas with instant download."
+    }
+  },
+  {
+    "id": "screenshot-png-to-webp",
+    "name": "Screenshot PNG to WebP Converter",
+    "slug": "screenshot-png-to-webp",
+    "category": "image-pdf",
+    "engine": "canvas-pdf",
+    "description": "Screenshot PNG to WebP Converter running 100% client-side on HTML5 Canvas with instant download.",
+    "tags": [
+      "image",
+      "convert",
+      "compress",
+      "webp"
+    ],
+    "aliases": [
+      "screenshot png to webp converter"
+    ],
+    "icon": "ImageDown",
+    "popular": false,
+    "config": {
+      "mode": "image-compress-convert",
+      "defaultFormat": "image/webp",
+      "defaultQuality": 0.85
+    },
+    "seo": {
+      "title": "Screenshot PNG to WebP Converter – ForgeKit",
+      "description": "Screenshot PNG to WebP Converter running 100% client-side on HTML5 Canvas with instant download."
+    }
+  },
+  {
+    "id": "thumbnail-jpeg-optimizer",
+    "name": "Thumbnail JPEG Optimizer",
+    "slug": "thumbnail-jpeg-optimizer",
+    "category": "image-pdf",
+    "engine": "canvas-pdf",
+    "description": "Thumbnail JPEG Optimizer running 100% client-side on HTML5 Canvas with instant download.",
+    "tags": [
+      "image",
+      "convert",
+      "compress",
+      "jpeg"
+    ],
+    "aliases": [
+      "thumbnail jpeg optimizer"
+    ],
+    "icon": "ImageDown",
+    "popular": false,
+    "config": {
+      "mode": "image-compress-convert",
+      "defaultFormat": "image/jpeg",
+      "defaultQuality": 0.8
+    },
+    "seo": {
+      "title": "Thumbnail JPEG Optimizer – ForgeKit",
+      "description": "Thumbnail JPEG Optimizer running 100% client-side on HTML5 Canvas with instant download."
+    }
+  },
+  {
+    "id": "instagram-square-resizer",
+    "name": "Instagram Square Resizer (1080×1080)",
+    "slug": "instagram-square-resizer",
+    "category": "image-pdf",
+    "engine": "canvas-pdf",
+    "description": "Resize any photo to 1080×1080px cleanly in your browser.",
+    "tags": [
+      "resize",
+      "social media",
+      "1080x1080",
+      "image"
+    ],
+    "aliases": [
+      "instagram square resizer (1080×1080)"
+    ],
+    "icon": "Maximize2",
+    "popular": false,
+    "config": {
+      "mode": "image-resize",
+      "defaultWidth": 1080,
+      "defaultHeight": 1080,
+      "defaultLockAspect": false,
+      "defaultFormat": "image/jpeg"
+    },
+    "seo": {
+      "title": "Instagram Square Resizer (1080×1080) – ForgeKit",
+      "description": "Resize any photo to 1080×1080px cleanly in your browser."
+    }
+  },
+  {
+    "id": "instagram-portrait-resizer",
+    "name": "Instagram Portrait Resizer (1080×1350)",
+    "slug": "instagram-portrait-resizer",
+    "category": "image-pdf",
+    "engine": "canvas-pdf",
+    "description": "Resize any photo to 1080×1350px cleanly in your browser.",
+    "tags": [
+      "resize",
+      "social media",
+      "1080x1350",
+      "image"
+    ],
+    "aliases": [
+      "instagram portrait resizer (1080×1350)"
+    ],
+    "icon": "Maximize2",
+    "popular": false,
+    "config": {
+      "mode": "image-resize",
+      "defaultWidth": 1080,
+      "defaultHeight": 1350,
+      "defaultLockAspect": false,
+      "defaultFormat": "image/jpeg"
+    },
+    "seo": {
+      "title": "Instagram Portrait Resizer (1080×1350) – ForgeKit",
+      "description": "Resize any photo to 1080×1350px cleanly in your browser."
+    }
+  },
+  {
+    "id": "instagram-story-resizer",
+    "name": "Instagram Story Resizer (1080×1920)",
+    "slug": "instagram-story-resizer",
+    "category": "image-pdf",
+    "engine": "canvas-pdf",
+    "description": "Resize any photo to 1080×1920px cleanly in your browser.",
+    "tags": [
+      "resize",
+      "social media",
+      "1080x1920",
+      "image"
+    ],
+    "aliases": [
+      "instagram story resizer (1080×1920)"
+    ],
+    "icon": "Maximize2",
+    "popular": false,
+    "config": {
+      "mode": "image-resize",
+      "defaultWidth": 1080,
+      "defaultHeight": 1920,
+      "defaultLockAspect": false,
+      "defaultFormat": "image/jpeg"
+    },
+    "seo": {
+      "title": "Instagram Story Resizer (1080×1920) – ForgeKit",
+      "description": "Resize any photo to 1080×1920px cleanly in your browser."
+    }
+  },
+  {
+    "id": "youtube-thumbnail-resizer",
+    "name": "YouTube Thumbnail Resizer (1280×720)",
+    "slug": "youtube-thumbnail-resizer",
+    "category": "image-pdf",
+    "engine": "canvas-pdf",
+    "description": "Resize any photo to 1280×720px cleanly in your browser.",
+    "tags": [
+      "resize",
+      "social media",
+      "1280x720",
+      "image"
+    ],
+    "aliases": [
+      "youtube thumbnail resizer (1280×720)"
+    ],
+    "icon": "Maximize2",
+    "popular": false,
+    "config": {
+      "mode": "image-resize",
+      "defaultWidth": 1280,
+      "defaultHeight": 720,
+      "defaultLockAspect": false,
+      "defaultFormat": "image/jpeg"
+    },
+    "seo": {
+      "title": "YouTube Thumbnail Resizer (1280×720) – ForgeKit",
+      "description": "Resize any photo to 1280×720px cleanly in your browser."
+    }
+  },
+  {
+    "id": "linkedin-banner-resizer",
+    "name": "LinkedIn Banner Resizer (1584×396)",
+    "slug": "linkedin-banner-resizer",
+    "category": "image-pdf",
+    "engine": "canvas-pdf",
+    "description": "Resize any photo to 1584×396px cleanly in your browser.",
+    "tags": [
+      "resize",
+      "social media",
+      "1584x396",
+      "image"
+    ],
+    "aliases": [
+      "linkedin banner resizer (1584×396)"
+    ],
+    "icon": "Maximize2",
+    "popular": false,
+    "config": {
+      "mode": "image-resize",
+      "defaultWidth": 1584,
+      "defaultHeight": 396,
+      "defaultLockAspect": false,
+      "defaultFormat": "image/png"
+    },
+    "seo": {
+      "title": "LinkedIn Banner Resizer (1584×396) – ForgeKit",
+      "description": "Resize any photo to 1584×396px cleanly in your browser."
+    }
+  },
+  {
+    "id": "linkedin-post-resizer",
+    "name": "LinkedIn Post Image Resizer (1200×627)",
+    "slug": "linkedin-post-resizer",
+    "category": "image-pdf",
+    "engine": "canvas-pdf",
+    "description": "Resize any photo to 1200×627px cleanly in your browser.",
+    "tags": [
+      "resize",
+      "social media",
+      "1200x627",
+      "image"
+    ],
+    "aliases": [
+      "linkedin post image resizer (1200×627)"
+    ],
+    "icon": "Maximize2",
+    "popular": false,
+    "config": {
+      "mode": "image-resize",
+      "defaultWidth": 1200,
+      "defaultHeight": 627,
+      "defaultLockAspect": false,
+      "defaultFormat": "image/png"
+    },
+    "seo": {
+      "title": "LinkedIn Post Image Resizer (1200×627) – ForgeKit",
+      "description": "Resize any photo to 1200×627px cleanly in your browser."
+    }
+  },
+  {
+    "id": "twitter-header-resizer",
+    "name": "X / Twitter Header Resizer (1500×500)",
+    "slug": "twitter-header-resizer",
+    "category": "image-pdf",
+    "engine": "canvas-pdf",
+    "description": "Resize any photo to 1500×500px cleanly in your browser.",
+    "tags": [
+      "resize",
+      "social media",
+      "1500x500",
+      "image"
+    ],
+    "aliases": [
+      "x / twitter header resizer (1500×500)"
+    ],
+    "icon": "Maximize2",
+    "popular": false,
+    "config": {
+      "mode": "image-resize",
+      "defaultWidth": 1500,
+      "defaultHeight": 500,
+      "defaultLockAspect": false,
+      "defaultFormat": "image/png"
+    },
+    "seo": {
+      "title": "X / Twitter Header Resizer (1500×500) – ForgeKit",
+      "description": "Resize any photo to 1500×500px cleanly in your browser."
+    }
+  },
+  {
+    "id": "twitter-post-resizer",
+    "name": "X / Twitter Post Resizer (1200×675)",
+    "slug": "twitter-post-resizer",
+    "category": "image-pdf",
+    "engine": "canvas-pdf",
+    "description": "Resize any photo to 1200×675px cleanly in your browser.",
+    "tags": [
+      "resize",
+      "social media",
+      "1200x675",
+      "image"
+    ],
+    "aliases": [
+      "x / twitter post resizer (1200×675)"
+    ],
+    "icon": "Maximize2",
+    "popular": false,
+    "config": {
+      "mode": "image-resize",
+      "defaultWidth": 1200,
+      "defaultHeight": 675,
+      "defaultLockAspect": false,
+      "defaultFormat": "image/jpeg"
+    },
+    "seo": {
+      "title": "X / Twitter Post Resizer (1200×675) – ForgeKit",
+      "description": "Resize any photo to 1200×675px cleanly in your browser."
+    }
+  },
+  {
+    "id": "facebook-cover-resizer",
+    "name": "Facebook Cover Resizer (820×312)",
+    "slug": "facebook-cover-resizer",
+    "category": "image-pdf",
+    "engine": "canvas-pdf",
+    "description": "Resize any photo to 820×312px cleanly in your browser.",
+    "tags": [
+      "resize",
+      "social media",
+      "820x312",
+      "image"
+    ],
+    "aliases": [
+      "facebook cover resizer (820×312)"
+    ],
+    "icon": "Maximize2",
+    "popular": false,
+    "config": {
+      "mode": "image-resize",
+      "defaultWidth": 820,
+      "defaultHeight": 312,
+      "defaultLockAspect": false,
+      "defaultFormat": "image/jpeg"
+    },
+    "seo": {
+      "title": "Facebook Cover Resizer (820×312) – ForgeKit",
+      "description": "Resize any photo to 820×312px cleanly in your browser."
+    }
+  },
+  {
+    "id": "passport-photo-resizer",
+    "name": "Passport Photo Resizer (413×531)",
+    "slug": "passport-photo-resizer",
+    "category": "image-pdf",
+    "engine": "canvas-pdf",
+    "description": "Resize any photo to 413×531px cleanly in your browser.",
+    "tags": [
+      "resize",
+      "social media",
+      "413x531",
+      "image"
+    ],
+    "aliases": [
+      "passport photo resizer (413×531)"
+    ],
+    "icon": "Maximize2",
+    "popular": false,
+    "config": {
+      "mode": "image-resize",
+      "defaultWidth": 413,
+      "defaultHeight": 531,
+      "defaultLockAspect": false,
+      "defaultFormat": "image/jpeg"
+    },
+    "seo": {
+      "title": "Passport Photo Resizer (413×531) – ForgeKit",
+      "description": "Resize any photo to 413×531px cleanly in your browser."
+    }
+  },
+  {
+    "id": "favicon-32-resizer",
+    "name": "Favicon 32×32 PNG Resizer",
+    "slug": "favicon-32-resizer",
+    "category": "image-pdf",
+    "engine": "canvas-pdf",
+    "description": "Resize any photo to 32×32px cleanly in your browser.",
+    "tags": [
+      "resize",
+      "social media",
+      "32x32",
+      "image"
+    ],
+    "aliases": [
+      "favicon 32×32 png resizer"
+    ],
+    "icon": "Maximize2",
+    "popular": false,
+    "config": {
+      "mode": "image-resize",
+      "defaultWidth": 32,
+      "defaultHeight": 32,
+      "defaultLockAspect": false,
+      "defaultFormat": "image/png"
+    },
+    "seo": {
+      "title": "Favicon 32×32 PNG Resizer – ForgeKit",
+      "description": "Resize any photo to 32×32px cleanly in your browser."
+    }
+  },
+  {
+    "id": "favicon-64-resizer",
+    "name": "Favicon 64×64 PNG Resizer",
+    "slug": "favicon-64-resizer",
+    "category": "image-pdf",
+    "engine": "canvas-pdf",
+    "description": "Resize any photo to 64×64px cleanly in your browser.",
+    "tags": [
+      "resize",
+      "social media",
+      "64x64",
+      "image"
+    ],
+    "aliases": [
+      "favicon 64×64 png resizer"
+    ],
+    "icon": "Maximize2",
+    "popular": false,
+    "config": {
+      "mode": "image-resize",
+      "defaultWidth": 64,
+      "defaultHeight": 64,
+      "defaultLockAspect": false,
+      "defaultFormat": "image/png"
+    },
+    "seo": {
+      "title": "Favicon 64×64 PNG Resizer – ForgeKit",
+      "description": "Resize any photo to 64×64px cleanly in your browser."
+    }
+  },
+  {
+    "id": "pwa-icon-192-resizer",
+    "name": "PWA App Icon 192×192 Resizer",
+    "slug": "pwa-icon-192-resizer",
+    "category": "image-pdf",
+    "engine": "canvas-pdf",
+    "description": "Resize any photo to 192×192px cleanly in your browser.",
+    "tags": [
+      "resize",
+      "social media",
+      "192x192",
+      "image"
+    ],
+    "aliases": [
+      "pwa app icon 192×192 resizer"
+    ],
+    "icon": "Maximize2",
+    "popular": false,
+    "config": {
+      "mode": "image-resize",
+      "defaultWidth": 192,
+      "defaultHeight": 192,
+      "defaultLockAspect": false,
+      "defaultFormat": "image/png"
+    },
+    "seo": {
+      "title": "PWA App Icon 192×192 Resizer – ForgeKit",
+      "description": "Resize any photo to 192×192px cleanly in your browser."
+    }
+  },
+  {
+    "id": "pwa-icon-512-resizer",
+    "name": "PWA App Icon 512×512 Resizer",
+    "slug": "pwa-icon-512-resizer",
+    "category": "image-pdf",
+    "engine": "canvas-pdf",
+    "description": "Resize any photo to 512×512px cleanly in your browser.",
+    "tags": [
+      "resize",
+      "social media",
+      "512x512",
+      "image"
+    ],
+    "aliases": [
+      "pwa app icon 512×512 resizer"
+    ],
+    "icon": "Maximize2",
+    "popular": false,
+    "config": {
+      "mode": "image-resize",
+      "defaultWidth": 512,
+      "defaultHeight": 512,
+      "defaultLockAspect": false,
+      "defaultFormat": "image/png"
+    },
+    "seo": {
+      "title": "PWA App Icon 512×512 Resizer – ForgeKit",
+      "description": "Resize any photo to 512×512px cleanly in your browser."
+    }
+  },
+  {
+    "id": "og-image-resizer",
+    "name": "Open Graph OG Image Resizer (1200×630)",
+    "slug": "og-image-resizer",
+    "category": "image-pdf",
+    "engine": "canvas-pdf",
+    "description": "Resize any photo to 1200×630px cleanly in your browser.",
+    "tags": [
+      "resize",
+      "social media",
+      "1200x630",
+      "image"
+    ],
+    "aliases": [
+      "open graph og image resizer (1200×630)"
+    ],
+    "icon": "Maximize2",
+    "popular": false,
+    "config": {
+      "mode": "image-resize",
+      "defaultWidth": 1200,
+      "defaultHeight": 630,
+      "defaultLockAspect": false,
+      "defaultFormat": "image/png"
+    },
+    "seo": {
+      "title": "Open Graph OG Image Resizer (1200×630) – ForgeKit",
+      "description": "Resize any photo to 1200×630px cleanly in your browser."
+    }
+  },
+  {
+    "id": "hd-720p-resizer",
+    "name": "HD 720p Image Resizer (1280×720)",
+    "slug": "hd-720p-resizer",
+    "category": "image-pdf",
+    "engine": "canvas-pdf",
+    "description": "Resize any photo to 1280×720px cleanly in your browser.",
+    "tags": [
+      "resize",
+      "social media",
+      "1280x720",
+      "image"
+    ],
+    "aliases": [
+      "hd 720p image resizer (1280×720)"
+    ],
+    "icon": "Maximize2",
+    "popular": false,
+    "config": {
+      "mode": "image-resize",
+      "defaultWidth": 1280,
+      "defaultHeight": 720,
+      "defaultLockAspect": true,
+      "defaultFormat": "image/webp"
+    },
+    "seo": {
+      "title": "HD 720p Image Resizer (1280×720) – ForgeKit",
+      "description": "Resize any photo to 1280×720px cleanly in your browser."
+    }
+  },
+  {
+    "id": "full-hd-1080p-resizer",
+    "name": "Full HD 1080p Image Resizer (1920×1080)",
+    "slug": "full-hd-1080p-resizer",
+    "category": "image-pdf",
+    "engine": "canvas-pdf",
+    "description": "Resize any photo to 1920×1080px cleanly in your browser.",
+    "tags": [
+      "resize",
+      "social media",
+      "1920x1080",
+      "image"
+    ],
+    "aliases": [
+      "full hd 1080p image resizer (1920×1080)"
+    ],
+    "icon": "Maximize2",
+    "popular": false,
+    "config": {
+      "mode": "image-resize",
+      "defaultWidth": 1920,
+      "defaultHeight": 1080,
+      "defaultLockAspect": true,
+      "defaultFormat": "image/webp"
+    },
+    "seo": {
+      "title": "Full HD 1080p Image Resizer (1920×1080) – ForgeKit",
+      "description": "Resize any photo to 1920×1080px cleanly in your browser."
+    }
+  },
+  {
+    "id": "4k-uhd-resizer",
+    "name": "4K UHD Image Resizer (3840×2160)",
+    "slug": "4k-uhd-resizer",
+    "category": "image-pdf",
+    "engine": "canvas-pdf",
+    "description": "Resize any photo to 3840×2160px cleanly in your browser.",
+    "tags": [
+      "resize",
+      "social media",
+      "3840x2160",
+      "image"
+    ],
+    "aliases": [
+      "4k uhd image resizer (3840×2160)"
+    ],
+    "icon": "Maximize2",
+    "popular": false,
+    "config": {
+      "mode": "image-resize",
+      "defaultWidth": 3840,
+      "defaultHeight": 2160,
+      "defaultLockAspect": true,
+      "defaultFormat": "image/webp"
+    },
+    "seo": {
+      "title": "4K UHD Image Resizer (3840×2160) – ForgeKit",
+      "description": "Resize any photo to 3840×2160px cleanly in your browser."
+    }
+  },
+  {
+    "id": "square-1000-product-resizer",
+    "name": "Square Product 1000×1000 Resizer",
+    "slug": "square-1000-product-resizer",
+    "category": "image-pdf",
+    "engine": "canvas-pdf",
+    "description": "Resize any photo to 1000×1000px cleanly in your browser.",
+    "tags": [
+      "resize",
+      "social media",
+      "1000x1000",
+      "image"
+    ],
+    "aliases": [
+      "square product 1000×1000 resizer"
+    ],
+    "icon": "Maximize2",
+    "popular": false,
+    "config": {
+      "mode": "image-resize",
+      "defaultWidth": 1000,
+      "defaultHeight": 1000,
+      "defaultLockAspect": false,
+      "defaultFormat": "image/webp"
+    },
+    "seo": {
+      "title": "Square Product 1000×1000 Resizer – ForgeKit",
+      "description": "Resize any photo to 1000×1000px cleanly in your browser."
+    }
+  },
+  {
+    "id": "png-to-base64",
+    "name": "PNG to Base64 Data URL",
+    "slug": "png-to-base64",
+    "category": "image-pdf",
+    "engine": "canvas-pdf",
+    "description": "PNG to Base64 Data URL for inline HTML/CSS embedding without external HTTP requests.",
+    "tags": [
+      "base64",
+      "data url",
+      "image"
+    ],
+    "aliases": [
+      "png to base64 data url"
+    ],
+    "icon": "FileCode2",
+    "popular": false,
+    "config": {
+      "mode": "image-to-base64"
+    },
+    "seo": {
+      "title": "PNG to Base64 Data URL – ForgeKit",
+      "description": "PNG to Base64 Data URL for inline HTML/CSS embedding without external HTTP requests."
+    }
+  },
+  {
+    "id": "svg-to-data-url",
+    "name": "SVG to Data URL Encoder",
+    "slug": "svg-to-data-url",
+    "category": "image-pdf",
+    "engine": "canvas-pdf",
+    "description": "SVG to Data URL Encoder for inline HTML/CSS embedding without external HTTP requests.",
+    "tags": [
+      "base64",
+      "data url",
+      "image"
+    ],
+    "aliases": [
+      "svg to data url encoder"
+    ],
+    "icon": "FileCode2",
+    "popular": false,
+    "config": {
+      "mode": "image-to-base64"
+    },
+    "seo": {
+      "title": "SVG to Data URL Encoder – ForgeKit",
+      "description": "SVG to Data URL Encoder for inline HTML/CSS embedding without external HTTP requests."
+    }
+  },
+  {
+    "id": "webp-to-base64",
+    "name": "WebP to Base64 Encoder",
+    "slug": "webp-to-base64",
+    "category": "image-pdf",
+    "engine": "canvas-pdf",
+    "description": "WebP to Base64 Encoder for inline HTML/CSS embedding without external HTTP requests.",
+    "tags": [
+      "base64",
+      "data url",
+      "image"
+    ],
+    "aliases": [
+      "webp to base64 encoder"
+    ],
+    "icon": "FileCode2",
+    "popular": false,
+    "config": {
+      "mode": "image-to-base64"
+    },
+    "seo": {
+      "title": "WebP to Base64 Encoder – ForgeKit",
+      "description": "WebP to Base64 Encoder for inline HTML/CSS embedding without external HTTP requests."
+    }
+  },
+  {
+    "id": "css-background-data-uri",
+    "name": "CSS Background Data URI Generator",
+    "slug": "css-background-data-uri",
+    "category": "image-pdf",
+    "engine": "canvas-pdf",
+    "description": "CSS Background Data URI Generator for inline HTML/CSS embedding without external HTTP requests.",
+    "tags": [
+      "base64",
+      "data url",
+      "image"
+    ],
+    "aliases": [
+      "css background data uri generator"
+    ],
+    "icon": "FileCode2",
+    "popular": false,
+    "config": {
+      "mode": "image-to-base64"
+    },
+    "seo": {
+      "title": "CSS Background Data URI Generator – ForgeKit",
+      "description": "CSS Background Data URI Generator for inline HTML/CSS embedding without external HTTP requests."
+    }
+  },
+  {
+    "id": "url-qr-generator",
+    "name": "Website URL QR Code Generator",
+    "slug": "url-qr-generator",
+    "category": "image-pdf",
+    "engine": "canvas-pdf",
+    "description": "Website URL QR Code Generator with PNG and crisp vector SVG download.",
+    "tags": [
+      "qr",
+      "qr code",
+      "barcode"
+    ],
+    "aliases": [
+      "website url qr code generator"
+    ],
+    "icon": "QrCode",
+    "popular": false,
+    "config": {
+      "mode": "qr-generator",
+      "defaultQrText": "https://forgekit.dev"
+    },
+    "seo": {
+      "title": "Website URL QR Code Generator – ForgeKit",
+      "description": "Website URL QR Code Generator with PNG and crisp vector SVG download."
+    }
+  },
+  {
+    "id": "wifi-qr-generator",
+    "name": "Wi-Fi Network QR Code Generator",
+    "slug": "wifi-qr-generator",
+    "category": "image-pdf",
+    "engine": "canvas-pdf",
+    "description": "Wi-Fi Network QR Code Generator with PNG and crisp vector SVG download.",
+    "tags": [
+      "qr",
+      "qr code",
+      "barcode"
+    ],
+    "aliases": [
+      "wi-fi network qr code generator"
+    ],
+    "icon": "QrCode",
+    "popular": false,
+    "config": {
+      "mode": "qr-generator",
+      "defaultQrText": "WIFI:T:WPA;S:MyWiFiNetwork;P:MyPassword;;"
+    },
+    "seo": {
+      "title": "Wi-Fi Network QR Code Generator – ForgeKit",
+      "description": "Wi-Fi Network QR Code Generator with PNG and crisp vector SVG download."
+    }
+  },
+  {
+    "id": "upi-payment-qr-generator",
+    "name": "UPI Payment QR Code Generator",
+    "slug": "upi-payment-qr-generator",
+    "category": "image-pdf",
+    "engine": "canvas-pdf",
+    "description": "UPI Payment QR Code Generator with PNG and crisp vector SVG download.",
+    "tags": [
+      "qr",
+      "qr code",
+      "barcode"
+    ],
+    "aliases": [
+      "upi payment qr code generator"
+    ],
+    "icon": "QrCode",
+    "popular": false,
+    "config": {
+      "mode": "qr-generator",
+      "defaultQrText": "upi://pay?pa=merchant@upi&pn=ForgeKit&cu=INR"
+    },
+    "seo": {
+      "title": "UPI Payment QR Code Generator – ForgeKit",
+      "description": "UPI Payment QR Code Generator with PNG and crisp vector SVG download."
+    }
+  },
+  {
+    "id": "email-qr-generator",
+    "name": "Email (mailto) QR Code Generator",
+    "slug": "email-qr-generator",
+    "category": "image-pdf",
+    "engine": "canvas-pdf",
+    "description": "Email (mailto) QR Code Generator with PNG and crisp vector SVG download.",
+    "tags": [
+      "qr",
+      "qr code",
+      "barcode"
+    ],
+    "aliases": [
+      "email (mailto) qr code generator"
+    ],
+    "icon": "QrCode",
+    "popular": false,
+    "config": {
+      "mode": "qr-generator",
+      "defaultQrText": "mailto:hello@forgekit.dev?subject=Hello"
+    },
+    "seo": {
+      "title": "Email (mailto) QR Code Generator – ForgeKit",
+      "description": "Email (mailto) QR Code Generator with PNG and crisp vector SVG download."
+    }
+  },
+  {
+    "id": "phone-qr-generator",
+    "name": "Phone Call (tel) QR Code Generator",
+    "slug": "phone-qr-generator",
+    "category": "image-pdf",
+    "engine": "canvas-pdf",
+    "description": "Phone Call (tel) QR Code Generator with PNG and crisp vector SVG download.",
+    "tags": [
+      "qr",
+      "qr code",
+      "barcode"
+    ],
+    "aliases": [
+      "phone call (tel) qr code generator"
+    ],
+    "icon": "QrCode",
+    "popular": false,
+    "config": {
+      "mode": "qr-generator",
+      "defaultQrText": "tel:+919876543210"
+    },
+    "seo": {
+      "title": "Phone Call (tel) QR Code Generator – ForgeKit",
+      "description": "Phone Call (tel) QR Code Generator with PNG and crisp vector SVG download."
+    }
+  },
+  {
+    "id": "whatsapp-qr-generator",
+    "name": "WhatsApp Chat QR Code Generator",
+    "slug": "whatsapp-qr-generator",
+    "category": "image-pdf",
+    "engine": "canvas-pdf",
+    "description": "WhatsApp Chat QR Code Generator with PNG and crisp vector SVG download.",
+    "tags": [
+      "qr",
+      "qr code",
+      "barcode"
+    ],
+    "aliases": [
+      "whatsapp chat qr code generator"
+    ],
+    "icon": "QrCode",
+    "popular": false,
+    "config": {
+      "mode": "qr-generator",
+      "defaultQrText": "https://wa.me/919876543210?text=Hello"
+    },
+    "seo": {
+      "title": "WhatsApp Chat QR Code Generator – ForgeKit",
+      "description": "WhatsApp Chat QR Code Generator with PNG and crisp vector SVG download."
+    }
+  },
+  {
+    "id": "sms-qr-generator",
+    "name": "SMS Text QR Code Generator",
+    "slug": "sms-qr-generator",
+    "category": "image-pdf",
+    "engine": "canvas-pdf",
+    "description": "SMS Text QR Code Generator with PNG and crisp vector SVG download.",
+    "tags": [
+      "qr",
+      "qr code",
+      "barcode"
+    ],
+    "aliases": [
+      "sms text qr code generator"
+    ],
+    "icon": "QrCode",
+    "popular": false,
+    "config": {
+      "mode": "qr-generator",
+      "defaultQrText": "smsto:+919876543210:Hello"
+    },
+    "seo": {
+      "title": "SMS Text QR Code Generator – ForgeKit",
+      "description": "SMS Text QR Code Generator with PNG and crisp vector SVG download."
+    }
+  },
+  {
+    "id": "vcard-qr-generator",
+    "name": "vCard Contact QR Code Generator",
+    "slug": "vcard-qr-generator",
+    "category": "image-pdf",
+    "engine": "canvas-pdf",
+    "description": "vCard Contact QR Code Generator with PNG and crisp vector SVG download.",
+    "tags": [
+      "qr",
+      "qr code",
+      "barcode"
+    ],
+    "aliases": [
+      "vcard contact qr code generator"
+    ],
+    "icon": "QrCode",
+    "popular": false,
+    "config": {
+      "mode": "qr-generator",
+      "defaultQrText": "BEGIN:VCARD\nVERSION:3.0\nFN:ForgeKit User\nTEL:+919876543210\nEND:VCARD"
+    },
+    "seo": {
+      "title": "vCard Contact QR Code Generator – ForgeKit",
+      "description": "vCard Contact QR Code Generator with PNG and crisp vector SVG download."
+    }
+  },
+  {
+    "id": "event-link-qr-generator",
+    "name": "Event & App Link QR Generator",
+    "slug": "event-link-qr-generator",
+    "category": "image-pdf",
+    "engine": "canvas-pdf",
+    "description": "Event & App Link QR Generator with PNG and crisp vector SVG download.",
+    "tags": [
+      "qr",
+      "qr code",
+      "barcode"
+    ],
+    "aliases": [
+      "event & app link qr generator"
+    ],
+    "icon": "QrCode",
+    "popular": false,
+    "config": {
+      "mode": "qr-generator",
+      "defaultQrText": "https://forgekit.dev/tool/qr-code-generator"
+    },
+    "seo": {
+      "title": "Event & App Link QR Generator – ForgeKit",
+      "description": "Event & App Link QR Generator with PNG and crisp vector SVG download."
+    }
+  },
+  {
+    "id": "svg-qr-generator",
+    "name": "High-Resolution SVG QR Generator",
+    "slug": "svg-qr-generator",
+    "category": "image-pdf",
+    "engine": "canvas-pdf",
+    "description": "High-Resolution SVG QR Generator with PNG and crisp vector SVG download.",
+    "tags": [
+      "qr",
+      "qr code",
+      "barcode"
+    ],
+    "aliases": [
+      "high-resolution svg qr generator"
+    ],
+    "icon": "QrCode",
+    "popular": false,
+    "config": {
+      "mode": "qr-generator",
+      "defaultQrText": "https://forgekit.dev"
+    },
+    "seo": {
+      "title": "High-Resolution SVG QR Generator – ForgeKit",
+      "description": "High-Resolution SVG QR Generator with PNG and crisp vector SVG download."
+    }
+  },
+  {
+    "id": "pdf-splitter",
+    "name": "PDF Splitter (By Page Range)",
+    "slug": "pdf-splitter",
+    "category": "image-pdf",
+    "engine": "canvas-pdf",
+    "description": "PDF Splitter (By Page Range) 100% locally in your browser using client-side pdf-lib.",
+    "tags": [
+      "pdf",
+      "pdf-split",
+      "documents"
+    ],
+    "aliases": [
+      "pdf splitter (by page range)"
+    ],
+    "icon": "Files",
+    "popular": false,
+    "config": {
+      "mode": "pdf-split"
+    },
+    "seo": {
+      "title": "PDF Splitter (By Page Range) – ForgeKit",
+      "description": "PDF Splitter (By Page Range) 100% locally in your browser using client-side pdf-lib."
+    }
+  },
+  {
+    "id": "extract-pdf-pages",
+    "name": "Extract PDF Pages",
+    "slug": "extract-pdf-pages",
+    "category": "image-pdf",
+    "engine": "canvas-pdf",
+    "description": "Extract PDF Pages 100% locally in your browser using client-side pdf-lib.",
+    "tags": [
+      "pdf",
+      "pdf-split",
+      "documents"
+    ],
+    "aliases": [
+      "extract pdf pages"
+    ],
+    "icon": "Files",
+    "popular": false,
+    "config": {
+      "mode": "pdf-split"
+    },
+    "seo": {
+      "title": "Extract PDF Pages – ForgeKit",
+      "description": "Extract PDF Pages 100% locally in your browser using client-side pdf-lib."
+    }
+  },
+  {
+    "id": "pdf-first-pages-extractor",
+    "name": "PDF First Pages Extractor",
+    "slug": "pdf-first-pages-extractor",
+    "category": "image-pdf",
+    "engine": "canvas-pdf",
+    "description": "PDF First Pages Extractor 100% locally in your browser using client-side pdf-lib.",
+    "tags": [
+      "pdf",
+      "pdf-split",
+      "documents"
+    ],
+    "aliases": [
+      "pdf first pages extractor"
+    ],
+    "icon": "Files",
+    "popular": false,
+    "config": {
+      "mode": "pdf-split"
+    },
+    "seo": {
+      "title": "PDF First Pages Extractor – ForgeKit",
+      "description": "PDF First Pages Extractor 100% locally in your browser using client-side pdf-lib."
+    }
+  },
+  {
+    "id": "combine-reorder-pdfs",
+    "name": "Combine & Reorder PDFs",
+    "slug": "combine-reorder-pdfs",
+    "category": "image-pdf",
+    "engine": "canvas-pdf",
+    "description": "Combine & Reorder PDFs 100% locally in your browser using client-side pdf-lib.",
+    "tags": [
+      "pdf",
+      "pdf-merge",
+      "documents"
+    ],
+    "aliases": [
+      "combine & reorder pdfs"
+    ],
+    "icon": "Files",
+    "popular": false,
+    "config": {
+      "mode": "pdf-merge"
+    },
+    "seo": {
+      "title": "Combine & Reorder PDFs – ForgeKit",
+      "description": "Combine & Reorder PDFs 100% locally in your browser using client-side pdf-lib."
+    }
+  },
+  {
+    "id": "join-pdf-invoices",
+    "name": "Join PDF Invoices & Receipts",
+    "slug": "join-pdf-invoices",
+    "category": "image-pdf",
+    "engine": "canvas-pdf",
+    "description": "Join PDF Invoices & Receipts 100% locally in your browser using client-side pdf-lib.",
+    "tags": [
+      "pdf",
+      "pdf-merge",
+      "documents"
+    ],
+    "aliases": [
+      "join pdf invoices & receipts"
+    ],
+    "icon": "Files",
+    "popular": false,
+    "config": {
+      "mode": "pdf-merge"
+    },
+    "seo": {
+      "title": "Join PDF Invoices & Receipts – ForgeKit",
+      "description": "Join PDF Invoices & Receipts 100% locally in your browser using client-side pdf-lib."
+    }
+  }
+]

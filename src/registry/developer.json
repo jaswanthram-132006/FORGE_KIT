@@ -1,0 +1,2226 @@
+[
+  {
+    "id": "json-formatter-validator",
+    "name": "JSON Formatter & Validator",
+    "slug": "json-formatter-validator",
+    "category": "developer",
+    "engine": "codec",
+    "description": "Pretty-print, minify, and validate JSON payloads with line/column syntax error reporting and byte size metrics.",
+    "tags": [
+      "json",
+      "formatter",
+      "validator",
+      "minify",
+      "pretty print",
+      "lint"
+    ],
+    "aliases": [
+      "json beautifier",
+      "json lint",
+      "json minifier",
+      "format json"
+    ],
+    "icon": "Braces",
+    "popular": true,
+    "config": {
+      "mode": "json-format",
+      "defaultInput": "{\"app\":\"ForgeKit\",\"phase\":5,\"clientSide\":true,\"engines\":[\"conversion\",\"formula\",\"text\",\"codec\",\"date-utility\",\"canvas-pdf\",\"visual\"]}"
+    },
+    "seo": {
+      "title": "JSON Formatter & Validator – ForgeKit",
+      "description": "Pretty-print, minify, and validate JSON payloads with line/column syntax error reporting and byte size metrics."
+    }
+  },
+  {
+    "id": "base64-encoder-decoder",
+    "name": "Base64 Encoder / Decoder",
+    "slug": "base64-encoder-decoder",
+    "category": "developer",
+    "engine": "codec",
+    "description": "Encode and decode UTF-8 text safely to and from Base64, including Unicode and emoji characters.",
+    "tags": [
+      "base64",
+      "encode",
+      "decode",
+      "utf8",
+      "btoa",
+      "atob"
+    ],
+    "aliases": [
+      "b64 encode",
+      "b64 decode",
+      "base64 converter",
+      "utf8 base64"
+    ],
+    "icon": "Binary",
+    "popular": false,
+    "config": {
+      "mode": "base64",
+      "defaultInput": "ForgeKit — 100% browser utilities 🚀"
+    },
+    "seo": {
+      "title": "Base64 Encoder / Decoder – ForgeKit",
+      "description": "Encode and decode UTF-8 text safely to and from Base64, including Unicode and emoji characters."
+    }
+  },
+  {
+    "id": "jwt-decoder",
+    "name": "JWT Decoder",
+    "slug": "jwt-decoder",
+    "category": "developer",
+    "engine": "codec",
+    "description": "Inspect JSON Web Token (JWT) header, payload claims, and expiration status locally without sending tokens to any server.",
+    "tags": [
+      "jwt",
+      "json web token",
+      "auth",
+      "token",
+      "claims",
+      "decode"
+    ],
+    "aliases": [
+      "jwt parser",
+      "decode jwt",
+      "bearer token decoder",
+      "jwt inspector"
+    ],
+    "icon": "KeyRound",
+    "popular": false,
+    "config": {
+      "mode": "jwt-decode",
+      "defaultInput": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzdWIiOiJmb3JnZWtpdC11c2VyIiwibmFtZSI6IkZvcmdlS2l0IERldmVsb3BlciIsImlhdCI6MTcwMDAwMDAwMCwiZXhwIjoyMDAwMDAwMDAwfQ.signature_placeholder"
+    },
+    "seo": {
+      "title": "JWT Decoder – ForgeKit",
+      "description": "Inspect JSON Web Token (JWT) header, payload claims, and expiration status locally without sending tokens to any server."
+    }
+  },
+  {
+    "id": "regex-tester",
+    "name": "Regex Tester",
+    "slug": "regex-tester",
+    "category": "developer",
+    "engine": "codec",
+    "description": "Test regular expressions with live highlighted matches, flag toggles (g, i, m, s), and capture group extraction.",
+    "tags": [
+      "regex",
+      "regexp",
+      "pattern",
+      "match",
+      "capture groups",
+      "developer"
+    ],
+    "aliases": [
+      "regular expression tester",
+      "regex101",
+      "regex matcher"
+    ],
+    "icon": "Regex",
+    "popular": false,
+    "config": {
+      "mode": "regex-tester",
+      "defaultPattern": "(\\b[A-Za-z]+)-(\\d+)",
+      "defaultFlags": "g",
+      "defaultInput": "Tickets: FK-101, FK-204, and UI-42 are scheduled for release."
+    },
+    "seo": {
+      "title": "Regex Tester – ForgeKit",
+      "description": "Test regular expressions with live highlighted matches, flag toggles (g, i, m, s), and capture group extraction."
+    }
+  },
+  {
+    "id": "uuid-v4-generator",
+    "name": "UUID v4 Generator",
+    "slug": "uuid-v4-generator",
+    "category": "developer",
+    "engine": "codec",
+    "description": "Generate cryptographically random RFC 4122 UUID v4 identifiers in bulk with uppercase and hyphen toggles.",
+    "tags": [
+      "uuid",
+      "guid",
+      "uuidv4",
+      "random id",
+      "crypto",
+      "generator"
+    ],
+    "aliases": [
+      "guid generator",
+      "uuid generator",
+      "random uuid"
+    ],
+    "icon": "Fingerprint",
+    "popular": false,
+    "config": {
+      "mode": "uuid-generator",
+      "defaultCount": 6
+    },
+    "seo": {
+      "title": "UUID v4 Generator – ForgeKit",
+      "description": "Generate cryptographically random RFC 4122 UUID v4 identifiers in bulk with uppercase and hyphen toggles."
+    }
+  },
+  {
+    "id": "json-minifier",
+    "name": "JSON Minifier & Compactor",
+    "slug": "json-minifier",
+    "category": "developer",
+    "engine": "codec",
+    "description": "JSON Minifier & Compactor running locally in your browser with line and column syntax checking.",
+    "tags": [
+      "json",
+      "minify",
+      "developer"
+    ],
+    "aliases": [
+      "json minifier & compactor"
+    ],
+    "icon": "Braces",
+    "popular": false,
+    "config": {
+      "mode": "json-format",
+      "defaultAction": "minify",
+      "defaultInput": "{\n  \"name\": \"ForgeKit\",\n  \"version\": \"1.0.0\"\n}"
+    },
+    "seo": {
+      "title": "JSON Minifier & Compactor – ForgeKit",
+      "description": "JSON Minifier & Compactor running locally in your browser with line and column syntax checking."
+    }
+  },
+  {
+    "id": "json-validator",
+    "name": "JSON Syntax Validator",
+    "slug": "json-validator",
+    "category": "developer",
+    "engine": "codec",
+    "description": "JSON Syntax Validator running locally in your browser with line and column syntax checking.",
+    "tags": [
+      "json",
+      "validate",
+      "developer"
+    ],
+    "aliases": [
+      "json syntax validator"
+    ],
+    "icon": "Braces",
+    "popular": false,
+    "config": {
+      "mode": "json-format",
+      "defaultAction": "validate",
+      "defaultInput": "{\"valid\": true, \"items\": [1, 2, 3]}"
+    },
+    "seo": {
+      "title": "JSON Syntax Validator – ForgeKit",
+      "description": "JSON Syntax Validator running locally in your browser with line and column syntax checking."
+    }
+  },
+  {
+    "id": "json-pretty-printer",
+    "name": "JSON Pretty Printer (Beautifier)",
+    "slug": "json-pretty-printer",
+    "category": "developer",
+    "engine": "codec",
+    "description": "JSON Pretty Printer (Beautifier) running locally in your browser with line and column syntax checking.",
+    "tags": [
+      "json",
+      "pretty",
+      "developer"
+    ],
+    "aliases": [
+      "json pretty printer (beautifier)"
+    ],
+    "icon": "Braces",
+    "popular": false,
+    "config": {
+      "mode": "json-format",
+      "defaultAction": "pretty",
+      "defaultInput": "{\"a\":1,\"b\":{\"c\":2,\"d\":[3,4]}}"
+    },
+    "seo": {
+      "title": "JSON Pretty Printer (Beautifier) – ForgeKit",
+      "description": "JSON Pretty Printer (Beautifier) running locally in your browser with line and column syntax checking."
+    }
+  },
+  {
+    "id": "package-json-formatter",
+    "name": "package.json Formatter",
+    "slug": "package-json-formatter",
+    "category": "developer",
+    "engine": "codec",
+    "description": "package.json Formatter running locally in your browser with line and column syntax checking.",
+    "tags": [
+      "json",
+      "pretty",
+      "developer"
+    ],
+    "aliases": [
+      "package.json formatter"
+    ],
+    "icon": "Braces",
+    "popular": false,
+    "config": {
+      "mode": "json-format",
+      "defaultAction": "pretty",
+      "defaultInput": "{\"name\":\"my-app\",\"private\":true,\"scripts\":{\"dev\":\"vite\",\"build\":\"vite build\"}}"
+    },
+    "seo": {
+      "title": "package.json Formatter – ForgeKit",
+      "description": "package.json Formatter running locally in your browser with line and column syntax checking."
+    }
+  },
+  {
+    "id": "tsconfig-json-validator",
+    "name": "tsconfig.json Validator",
+    "slug": "tsconfig-json-validator",
+    "category": "developer",
+    "engine": "codec",
+    "description": "tsconfig.json Validator running locally in your browser with line and column syntax checking.",
+    "tags": [
+      "json",
+      "validate",
+      "developer"
+    ],
+    "aliases": [
+      "tsconfig.json validator"
+    ],
+    "icon": "Braces",
+    "popular": false,
+    "config": {
+      "mode": "json-format",
+      "defaultAction": "validate",
+      "defaultInput": "{\"compilerOptions\":{\"target\":\"ES2020\",\"strict\":true}}"
+    },
+    "seo": {
+      "title": "tsconfig.json Validator – ForgeKit",
+      "description": "tsconfig.json Validator running locally in your browser with line and column syntax checking."
+    }
+  },
+  {
+    "id": "api-payload-formatter",
+    "name": "API JSON Payload Formatter",
+    "slug": "api-payload-formatter",
+    "category": "developer",
+    "engine": "codec",
+    "description": "API JSON Payload Formatter running locally in your browser with line and column syntax checking.",
+    "tags": [
+      "json",
+      "pretty",
+      "developer"
+    ],
+    "aliases": [
+      "api json payload formatter"
+    ],
+    "icon": "Braces",
+    "popular": false,
+    "config": {
+      "mode": "json-format",
+      "defaultAction": "pretty",
+      "defaultInput": "{\"status\":200,\"data\":{\"userId\":42,\"role\":\"admin\"}}"
+    },
+    "seo": {
+      "title": "API JSON Payload Formatter – ForgeKit",
+      "description": "API JSON Payload Formatter running locally in your browser with line and column syntax checking."
+    }
+  },
+  {
+    "id": "geojson-formatter",
+    "name": "GeoJSON Formatter & Validator",
+    "slug": "geojson-formatter",
+    "category": "developer",
+    "engine": "codec",
+    "description": "GeoJSON Formatter & Validator running locally in your browser with line and column syntax checking.",
+    "tags": [
+      "json",
+      "pretty",
+      "developer"
+    ],
+    "aliases": [
+      "geojson formatter & validator"
+    ],
+    "icon": "Braces",
+    "popular": false,
+    "config": {
+      "mode": "json-format",
+      "defaultAction": "pretty",
+      "defaultInput": "{\"type\":\"Point\",\"coordinates\":[77.5946,12.9716]}"
+    },
+    "seo": {
+      "title": "GeoJSON Formatter & Validator – ForgeKit",
+      "description": "GeoJSON Formatter & Validator running locally in your browser with line and column syntax checking."
+    }
+  },
+  {
+    "id": "webhook-json-minifier",
+    "name": "Webhook JSON Body Minifier",
+    "slug": "webhook-json-minifier",
+    "category": "developer",
+    "engine": "codec",
+    "description": "Webhook JSON Body Minifier running locally in your browser with line and column syntax checking.",
+    "tags": [
+      "json",
+      "minify",
+      "developer"
+    ],
+    "aliases": [
+      "webhook json body minifier"
+    ],
+    "icon": "Braces",
+    "popular": false,
+    "config": {
+      "mode": "json-format",
+      "defaultAction": "minify",
+      "defaultInput": "{\n  \"event\": \"invoice.paid\",\n  \"id\": \"evt_123\"\n}"
+    },
+    "seo": {
+      "title": "Webhook JSON Body Minifier – ForgeKit",
+      "description": "Webhook JSON Body Minifier running locally in your browser with line and column syntax checking."
+    }
+  },
+  {
+    "id": "base64-encoder",
+    "name": "Base64 Encoder (UTF-8)",
+    "slug": "base64-encoder",
+    "category": "developer",
+    "engine": "codec",
+    "description": "Base64 Encoder (UTF-8) running 100% locally in your browser.",
+    "tags": [
+      "developer",
+      "base64",
+      "encode"
+    ],
+    "aliases": [
+      "base64 encoder (utf-8)"
+    ],
+    "icon": "Binary",
+    "popular": false,
+    "config": {
+      "mode": "base64",
+      "defaultDirection": "encode",
+      "defaultInput": "Hello ForgeKit!"
+    },
+    "seo": {
+      "title": "Base64 Encoder (UTF-8) – ForgeKit",
+      "description": "Base64 Encoder (UTF-8) running 100% locally in your browser."
+    }
+  },
+  {
+    "id": "base64-decoder",
+    "name": "Base64 Decoder (UTF-8)",
+    "slug": "base64-decoder",
+    "category": "developer",
+    "engine": "codec",
+    "description": "Base64 Decoder (UTF-8) running 100% locally in your browser.",
+    "tags": [
+      "developer",
+      "base64",
+      "decode"
+    ],
+    "aliases": [
+      "base64 decoder (utf-8)"
+    ],
+    "icon": "Binary",
+    "popular": false,
+    "config": {
+      "mode": "base64",
+      "defaultDirection": "decode",
+      "defaultInput": "Rm9yZ2VLaXQ="
+    },
+    "seo": {
+      "title": "Base64 Decoder (UTF-8) – ForgeKit",
+      "description": "Base64 Decoder (UTF-8) running 100% locally in your browser."
+    }
+  },
+  {
+    "id": "basic-auth-base64",
+    "name": "Basic Auth Header Base64 Encoder",
+    "slug": "basic-auth-base64",
+    "category": "developer",
+    "engine": "codec",
+    "description": "Basic Auth Header Base64 Encoder running 100% locally in your browser.",
+    "tags": [
+      "developer",
+      "base64",
+      "encode"
+    ],
+    "aliases": [
+      "basic auth header base64 encoder"
+    ],
+    "icon": "Binary",
+    "popular": false,
+    "config": {
+      "mode": "base64",
+      "defaultDirection": "encode",
+      "defaultInput": "username:password"
+    },
+    "seo": {
+      "title": "Basic Auth Header Base64 Encoder – ForgeKit",
+      "description": "Basic Auth Header Base64 Encoder running 100% locally in your browser."
+    }
+  },
+  {
+    "id": "k8s-secret-base64",
+    "name": "Kubernetes Secret Base64 Encoder",
+    "slug": "k8s-secret-base64",
+    "category": "developer",
+    "engine": "codec",
+    "description": "Kubernetes Secret Base64 Encoder running 100% locally in your browser.",
+    "tags": [
+      "developer",
+      "base64",
+      "encode"
+    ],
+    "aliases": [
+      "kubernetes secret base64 encoder"
+    ],
+    "icon": "Binary",
+    "popular": false,
+    "config": {
+      "mode": "base64",
+      "defaultDirection": "encode",
+      "defaultInput": "super-secret-api-key"
+    },
+    "seo": {
+      "title": "Kubernetes Secret Base64 Encoder – ForgeKit",
+      "description": "Kubernetes Secret Base64 Encoder running 100% locally in your browser."
+    }
+  },
+  {
+    "id": "url-encoder",
+    "name": "URL Encoder (encodeURIComponent)",
+    "slug": "url-encoder",
+    "category": "developer",
+    "engine": "codec",
+    "description": "URL Encoder (encodeURIComponent) running 100% locally in your browser.",
+    "tags": [
+      "developer",
+      "url-codec",
+      "encode"
+    ],
+    "aliases": [
+      "url encoder (encodeuricomponent)"
+    ],
+    "icon": "Binary",
+    "popular": false,
+    "config": {
+      "mode": "url-codec",
+      "defaultDirection": "encode",
+      "defaultInput": "https://forgekit.dev/?q=liquid glass&phase=5"
+    },
+    "seo": {
+      "title": "URL Encoder (encodeURIComponent) – ForgeKit",
+      "description": "URL Encoder (encodeURIComponent) running 100% locally in your browser."
+    }
+  },
+  {
+    "id": "url-decoder",
+    "name": "URL Decoder (decodeURIComponent)",
+    "slug": "url-decoder",
+    "category": "developer",
+    "engine": "codec",
+    "description": "URL Decoder (decodeURIComponent) running 100% locally in your browser.",
+    "tags": [
+      "developer",
+      "url-codec",
+      "decode"
+    ],
+    "aliases": [
+      "url decoder (decodeuricomponent)"
+    ],
+    "icon": "Binary",
+    "popular": false,
+    "config": {
+      "mode": "url-codec",
+      "defaultDirection": "decode",
+      "defaultInput": "https%3A%2F%2Fforgekit.dev%2F%3Fq%3Dliquid%20glass"
+    },
+    "seo": {
+      "title": "URL Decoder (decodeURIComponent) – ForgeKit",
+      "description": "URL Decoder (decodeURIComponent) running 100% locally in your browser."
+    }
+  },
+  {
+    "id": "oauth-redirect-decoder",
+    "name": "OAuth Redirect URI Decoder",
+    "slug": "oauth-redirect-decoder",
+    "category": "developer",
+    "engine": "codec",
+    "description": "OAuth Redirect URI Decoder running 100% locally in your browser.",
+    "tags": [
+      "developer",
+      "url-codec",
+      "decode"
+    ],
+    "aliases": [
+      "oauth redirect uri decoder"
+    ],
+    "icon": "Binary",
+    "popular": false,
+    "config": {
+      "mode": "url-codec",
+      "defaultDirection": "decode",
+      "defaultInput": "https%3A%2F%2Fapp.example.com%2Fcallback%3Fcode%3Dxyz"
+    },
+    "seo": {
+      "title": "OAuth Redirect URI Decoder – ForgeKit",
+      "description": "OAuth Redirect URI Decoder running 100% locally in your browser."
+    }
+  },
+  {
+    "id": "html-escape-encoder",
+    "name": "HTML Entity Encoder (Escape)",
+    "slug": "html-escape-encoder",
+    "category": "developer",
+    "engine": "codec",
+    "description": "HTML Entity Encoder (Escape) running 100% locally in your browser.",
+    "tags": [
+      "developer",
+      "html-escape",
+      "encode"
+    ],
+    "aliases": [
+      "html entity encoder (escape)"
+    ],
+    "icon": "Binary",
+    "popular": false,
+    "config": {
+      "mode": "html-escape",
+      "defaultDirection": "encode",
+      "defaultInput": "<script>alert(\"ForgeKit & Co.\")</script>"
+    },
+    "seo": {
+      "title": "HTML Entity Encoder (Escape) – ForgeKit",
+      "description": "HTML Entity Encoder (Escape) running 100% locally in your browser."
+    }
+  },
+  {
+    "id": "html-unescape-decoder",
+    "name": "HTML Entity Decoder (Unescape)",
+    "slug": "html-unescape-decoder",
+    "category": "developer",
+    "engine": "codec",
+    "description": "HTML Entity Decoder (Unescape) running 100% locally in your browser.",
+    "tags": [
+      "developer",
+      "html-escape",
+      "decode"
+    ],
+    "aliases": [
+      "html entity decoder (unescape)"
+    ],
+    "icon": "Binary",
+    "popular": false,
+    "config": {
+      "mode": "html-escape",
+      "defaultDirection": "decode",
+      "defaultInput": "&lt;div class=&quot;glass&quot;&gt;ForgeKit &amp; UI&lt;/div&gt;"
+    },
+    "seo": {
+      "title": "HTML Entity Decoder (Unescape) – ForgeKit",
+      "description": "HTML Entity Decoder (Unescape) running 100% locally in your browser."
+    }
+  },
+  {
+    "id": "xml-entity-escaper",
+    "name": "XML Special Character Escaper",
+    "slug": "xml-entity-escaper",
+    "category": "developer",
+    "engine": "codec",
+    "description": "XML Special Character Escaper running 100% locally in your browser.",
+    "tags": [
+      "developer",
+      "html-escape",
+      "encode"
+    ],
+    "aliases": [
+      "xml special character escaper"
+    ],
+    "icon": "Binary",
+    "popular": false,
+    "config": {
+      "mode": "html-escape",
+      "defaultDirection": "encode",
+      "defaultInput": "<item name=\"A & B\" />"
+    },
+    "seo": {
+      "title": "XML Special Character Escaper – ForgeKit",
+      "description": "XML Special Character Escaper running 100% locally in your browser."
+    }
+  },
+  {
+    "id": "csv-to-json-converter",
+    "name": "CSV to JSON Converter",
+    "slug": "csv-to-json-converter",
+    "category": "developer",
+    "engine": "codec",
+    "description": "CSV to JSON Converter running 100% locally in your browser.",
+    "tags": [
+      "developer",
+      "csv-json",
+      "encode"
+    ],
+    "aliases": [
+      "csv to json converter"
+    ],
+    "icon": "Binary",
+    "popular": false,
+    "config": {
+      "mode": "csv-json",
+      "defaultDirection": "encode",
+      "defaultInput": "name,category,status\nLength Converter,converters,live\nEMI Calculator,calculators,live"
+    },
+    "seo": {
+      "title": "CSV to JSON Converter – ForgeKit",
+      "description": "CSV to JSON Converter running 100% locally in your browser."
+    }
+  },
+  {
+    "id": "json-to-csv-converter",
+    "name": "JSON Array to CSV Converter",
+    "slug": "json-to-csv-converter",
+    "category": "developer",
+    "engine": "codec",
+    "description": "JSON Array to CSV Converter running 100% locally in your browser.",
+    "tags": [
+      "developer",
+      "csv-json",
+      "decode"
+    ],
+    "aliases": [
+      "json array to csv converter"
+    ],
+    "icon": "Binary",
+    "popular": false,
+    "config": {
+      "mode": "csv-json",
+      "defaultDirection": "decode",
+      "defaultInput": "[{\"name\":\"Length Converter\",\"status\":\"live\"},{\"name\":\"EMI Calculator\",\"status\":\"live\"}]"
+    },
+    "seo": {
+      "title": "JSON Array to CSV Converter – ForgeKit",
+      "description": "JSON Array to CSV Converter running 100% locally in your browser."
+    }
+  },
+  {
+    "id": "email-regex-tester",
+    "name": "Email Regex Tester",
+    "slug": "email-regex-tester",
+    "category": "developer",
+    "engine": "codec",
+    "description": "Pre-configured Email Regex Tester with live match highlighting and capture group details.",
+    "tags": [
+      "regex",
+      "pattern",
+      "developer"
+    ],
+    "aliases": [
+      "email regex tester"
+    ],
+    "icon": "Regex",
+    "popular": false,
+    "config": {
+      "mode": "regex-tester",
+      "defaultPattern": "[a-zA-Z0-9._%+-]+@[a-zA-Z0-9.-]+\\.[a-zA-Z]{2,}",
+      "defaultFlags": "g",
+      "defaultInput": "Emails: dev@forgekit.dev, invalid@test, team@example.org"
+    },
+    "seo": {
+      "title": "Email Regex Tester – ForgeKit",
+      "description": "Pre-configured Email Regex Tester with live match highlighting and capture group details."
+    }
+  },
+  {
+    "id": "url-regex-tester",
+    "name": "URL Regex Tester",
+    "slug": "url-regex-tester",
+    "category": "developer",
+    "engine": "codec",
+    "description": "Pre-configured URL Regex Tester with live match highlighting and capture group details.",
+    "tags": [
+      "regex",
+      "pattern",
+      "developer"
+    ],
+    "aliases": [
+      "url regex tester"
+    ],
+    "icon": "Regex",
+    "popular": false,
+    "config": {
+      "mode": "regex-tester",
+      "defaultPattern": "https?:\\/\\/[^\\s]+",
+      "defaultFlags": "g",
+      "defaultInput": "Links: https://forgekit.dev and http://localhost:5173"
+    },
+    "seo": {
+      "title": "URL Regex Tester – ForgeKit",
+      "description": "Pre-configured URL Regex Tester with live match highlighting and capture group details."
+    }
+  },
+  {
+    "id": "phone-regex-tester",
+    "name": "Phone Number Regex Tester",
+    "slug": "phone-regex-tester",
+    "category": "developer",
+    "engine": "codec",
+    "description": "Pre-configured Phone Number Regex Tester with live match highlighting and capture group details.",
+    "tags": [
+      "regex",
+      "pattern",
+      "developer"
+    ],
+    "aliases": [
+      "phone number regex tester"
+    ],
+    "icon": "Regex",
+    "popular": false,
+    "config": {
+      "mode": "regex-tester",
+      "defaultPattern": "\\+?\\d{1,3}[-.\\s]?\\(?\\d{3}\\)?[-.\\s]?\\d{3}[-.\\s]?\\d{4}",
+      "defaultFlags": "g",
+      "defaultInput": "Call +1-415-555-0199 or 987-654-3210"
+    },
+    "seo": {
+      "title": "Phone Number Regex Tester – ForgeKit",
+      "description": "Pre-configured Phone Number Regex Tester with live match highlighting and capture group details."
+    }
+  },
+  {
+    "id": "ipv4-regex-tester",
+    "name": "IPv4 Address Regex Tester",
+    "slug": "ipv4-regex-tester",
+    "category": "developer",
+    "engine": "codec",
+    "description": "Pre-configured IPv4 Address Regex Tester with live match highlighting and capture group details.",
+    "tags": [
+      "regex",
+      "pattern",
+      "developer"
+    ],
+    "aliases": [
+      "ipv4 address regex tester"
+    ],
+    "icon": "Regex",
+    "popular": false,
+    "config": {
+      "mode": "regex-tester",
+      "defaultPattern": "\\b(?:\\d{1,3}\\.){3}\\d{1,3}\\b",
+      "defaultFlags": "g",
+      "defaultInput": "Hosts: 192.168.1.1, 10.0.0.42, and 127.0.0.1"
+    },
+    "seo": {
+      "title": "IPv4 Address Regex Tester – ForgeKit",
+      "description": "Pre-configured IPv4 Address Regex Tester with live match highlighting and capture group details."
+    }
+  },
+  {
+    "id": "hex-color-regex-tester",
+    "name": "Hex Color Regex Tester",
+    "slug": "hex-color-regex-tester",
+    "category": "developer",
+    "engine": "codec",
+    "description": "Pre-configured Hex Color Regex Tester with live match highlighting and capture group details.",
+    "tags": [
+      "regex",
+      "pattern",
+      "developer"
+    ],
+    "aliases": [
+      "hex color regex tester"
+    ],
+    "icon": "Regex",
+    "popular": false,
+    "config": {
+      "mode": "regex-tester",
+      "defaultPattern": "#(?:[0-9a-fA-F]{3}){1,2}\\b",
+      "defaultFlags": "g",
+      "defaultInput": "Colors: #38bdf8, #a855f7, #f472b6, #fff"
+    },
+    "seo": {
+      "title": "Hex Color Regex Tester – ForgeKit",
+      "description": "Pre-configured Hex Color Regex Tester with live match highlighting and capture group details."
+    }
+  },
+  {
+    "id": "semver-regex-tester",
+    "name": "Semver Regex Tester",
+    "slug": "semver-regex-tester",
+    "category": "developer",
+    "engine": "codec",
+    "description": "Pre-configured Semver Regex Tester with live match highlighting and capture group details.",
+    "tags": [
+      "regex",
+      "pattern",
+      "developer"
+    ],
+    "aliases": [
+      "semver regex tester"
+    ],
+    "icon": "Regex",
+    "popular": false,
+    "config": {
+      "mode": "regex-tester",
+      "defaultPattern": "\\bv?\\d+\\.\\d+\\.\\d+(?:-[0-9A-Za-z.-]+)?\\b",
+      "defaultFlags": "g",
+      "defaultInput": "Versions: v1.0.0, 2.4.1-beta.1, 18.3.1"
+    },
+    "seo": {
+      "title": "Semver Regex Tester – ForgeKit",
+      "description": "Pre-configured Semver Regex Tester with live match highlighting and capture group details."
+    }
+  },
+  {
+    "id": "uuid-regex-tester",
+    "name": "UUID Regex Tester",
+    "slug": "uuid-regex-tester",
+    "category": "developer",
+    "engine": "codec",
+    "description": "Pre-configured UUID Regex Tester with live match highlighting and capture group details.",
+    "tags": [
+      "regex",
+      "pattern",
+      "developer"
+    ],
+    "aliases": [
+      "uuid regex tester"
+    ],
+    "icon": "Regex",
+    "popular": false,
+    "config": {
+      "mode": "regex-tester",
+      "defaultPattern": "[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}",
+      "defaultFlags": "gi",
+      "defaultInput": "ID: 550e8400-e29b-41d4-a716-446655440000"
+    },
+    "seo": {
+      "title": "UUID Regex Tester – ForgeKit",
+      "description": "Pre-configured UUID Regex Tester with live match highlighting and capture group details."
+    }
+  },
+  {
+    "id": "iso-date-regex-tester",
+    "name": "ISO Date (YYYY-MM-DD) Regex Tester",
+    "slug": "iso-date-regex-tester",
+    "category": "developer",
+    "engine": "codec",
+    "description": "Pre-configured ISO Date (YYYY-MM-DD) Regex Tester with live match highlighting and capture group details.",
+    "tags": [
+      "regex",
+      "pattern",
+      "developer"
+    ],
+    "aliases": [
+      "iso date (yyyy-mm-dd) regex tester"
+    ],
+    "icon": "Regex",
+    "popular": false,
+    "config": {
+      "mode": "regex-tester",
+      "defaultPattern": "\\b\\d{4}-\\d{2}-\\d{2}\\b",
+      "defaultFlags": "g",
+      "defaultInput": "Dates: 2026-12-12, 2027-01-01"
+    },
+    "seo": {
+      "title": "ISO Date (YYYY-MM-DD) Regex Tester – ForgeKit",
+      "description": "Pre-configured ISO Date (YYYY-MM-DD) Regex Tester with live match highlighting and capture group details."
+    }
+  },
+  {
+    "id": "slug-regex-tester",
+    "name": "Slug Regex Tester",
+    "slug": "slug-regex-tester",
+    "category": "developer",
+    "engine": "codec",
+    "description": "Pre-configured Slug Regex Tester with live match highlighting and capture group details.",
+    "tags": [
+      "regex",
+      "pattern",
+      "developer"
+    ],
+    "aliases": [
+      "slug regex tester"
+    ],
+    "icon": "Regex",
+    "popular": false,
+    "config": {
+      "mode": "regex-tester",
+      "defaultPattern": "^[a-z0-9]+(?:-[a-z0-9]+)*$",
+      "defaultFlags": "gm",
+      "defaultInput": "length-converter\nemi-calculator\nInvalid_Slug"
+    },
+    "seo": {
+      "title": "Slug Regex Tester – ForgeKit",
+      "description": "Pre-configured Slug Regex Tester with live match highlighting and capture group details."
+    }
+  },
+  {
+    "id": "jwt-regex-tester",
+    "name": "JWT Format Regex Tester",
+    "slug": "jwt-regex-tester",
+    "category": "developer",
+    "engine": "codec",
+    "description": "Pre-configured JWT Format Regex Tester with live match highlighting and capture group details.",
+    "tags": [
+      "regex",
+      "pattern",
+      "developer"
+    ],
+    "aliases": [
+      "jwt format regex tester"
+    ],
+    "icon": "Regex",
+    "popular": false,
+    "config": {
+      "mode": "regex-tester",
+      "defaultPattern": "[A-Za-z0-9-_]+\\.[A-Za-z0-9-_]+\\.[A-Za-z0-9-_]+",
+      "defaultFlags": "g",
+      "defaultInput": "Token: eyJhbGciOiJIUzI1NiJ9.eyJzdWIiOiIxIn0.abc123"
+    },
+    "seo": {
+      "title": "JWT Format Regex Tester – ForgeKit",
+      "description": "Pre-configured JWT Format Regex Tester with live match highlighting and capture group details."
+    }
+  },
+  {
+    "id": "html-tag-regex-tester",
+    "name": "HTML Tag Regex Matcher",
+    "slug": "html-tag-regex-tester",
+    "category": "developer",
+    "engine": "codec",
+    "description": "Pre-configured HTML Tag Regex Matcher with live match highlighting and capture group details.",
+    "tags": [
+      "regex",
+      "pattern",
+      "developer"
+    ],
+    "aliases": [
+      "html tag regex matcher"
+    ],
+    "icon": "Regex",
+    "popular": false,
+    "config": {
+      "mode": "regex-tester",
+      "defaultPattern": "<([a-zA-Z][a-zA-Z0-9]*)\\b[^>]*>",
+      "defaultFlags": "g",
+      "defaultInput": "<div class=\"glass\"><span>Hello</span></div>"
+    },
+    "seo": {
+      "title": "HTML Tag Regex Matcher – ForgeKit",
+      "description": "Pre-configured HTML Tag Regex Matcher with live match highlighting and capture group details."
+    }
+  },
+  {
+    "id": "hashtag-regex-tester",
+    "name": "Hashtag Regex Extractor",
+    "slug": "hashtag-regex-tester",
+    "category": "developer",
+    "engine": "codec",
+    "description": "Pre-configured Hashtag Regex Extractor with live match highlighting and capture group details.",
+    "tags": [
+      "regex",
+      "pattern",
+      "developer"
+    ],
+    "aliases": [
+      "hashtag regex extractor"
+    ],
+    "icon": "Regex",
+    "popular": false,
+    "config": {
+      "mode": "regex-tester",
+      "defaultPattern": "#[A-Za-z0-9_]+",
+      "defaultFlags": "g",
+      "defaultInput": "Tags: #ForgeKit #LiquidGlass #TypeScript"
+    },
+    "seo": {
+      "title": "Hashtag Regex Extractor – ForgeKit",
+      "description": "Pre-configured Hashtag Regex Extractor with live match highlighting and capture group details."
+    }
+  },
+  {
+    "id": "ipv6-regex-tester",
+    "name": "IPv6 Regex Matcher",
+    "slug": "ipv6-regex-tester",
+    "category": "developer",
+    "engine": "codec",
+    "description": "Pre-configured IPv6 Regex Matcher with live match highlighting and capture group details.",
+    "tags": [
+      "regex",
+      "pattern",
+      "developer"
+    ],
+    "aliases": [
+      "ipv6 regex matcher"
+    ],
+    "icon": "Regex",
+    "popular": false,
+    "config": {
+      "mode": "regex-tester",
+      "defaultPattern": "([0-9a-fA-F]{1,4}:){7}[0-9a-fA-F]{1,4}",
+      "defaultFlags": "g",
+      "defaultInput": "IP: 2001:0db8:85a3:0000:0000:8a2e:0370:7334"
+    },
+    "seo": {
+      "title": "IPv6 Regex Matcher – ForgeKit",
+      "description": "Pre-configured IPv6 Regex Matcher with live match highlighting and capture group details."
+    }
+  },
+  {
+    "id": "digit-regex-tester",
+    "name": "Digit Sequence Regex Tester",
+    "slug": "digit-regex-tester",
+    "category": "developer",
+    "engine": "codec",
+    "description": "Pre-configured Digit Sequence Regex Tester with live match highlighting and capture group details.",
+    "tags": [
+      "regex",
+      "pattern",
+      "developer"
+    ],
+    "aliases": [
+      "digit sequence regex tester"
+    ],
+    "icon": "Regex",
+    "popular": false,
+    "config": {
+      "mode": "regex-tester",
+      "defaultPattern": "\\b\\d+\\b",
+      "defaultFlags": "g",
+      "defaultInput": "Ports: 80, 443, 5173, 8080"
+    },
+    "seo": {
+      "title": "Digit Sequence Regex Tester – ForgeKit",
+      "description": "Pre-configured Digit Sequence Regex Tester with live match highlighting and capture group details."
+    }
+  },
+  {
+    "id": "batch-uuid-generator",
+    "name": "Batch UUID v4 Generator (20×)",
+    "slug": "batch-uuid-generator",
+    "category": "developer",
+    "engine": "codec",
+    "description": "Batch UUID v4 Generator (20×) running 100% locally in your browser.",
+    "tags": [
+      "developer",
+      "uuid-generator",
+      "codec"
+    ],
+    "aliases": [
+      "batch uuid v4 generator (20×)"
+    ],
+    "icon": "Fingerprint",
+    "popular": false,
+    "config": {
+      "mode": "uuid-generator",
+      "defaultCount": 20
+    },
+    "seo": {
+      "title": "Batch UUID v4 Generator (20×) – ForgeKit",
+      "description": "Batch UUID v4 Generator (20×) running 100% locally in your browser."
+    }
+  },
+  {
+    "id": "single-uuid-generator",
+    "name": "Single UUID v4 Generator",
+    "slug": "single-uuid-generator",
+    "category": "developer",
+    "engine": "codec",
+    "description": "Single UUID v4 Generator running 100% locally in your browser.",
+    "tags": [
+      "developer",
+      "uuid-generator",
+      "codec"
+    ],
+    "aliases": [
+      "single uuid v4 generator"
+    ],
+    "icon": "Fingerprint",
+    "popular": false,
+    "config": {
+      "mode": "uuid-generator",
+      "defaultCount": 1
+    },
+    "seo": {
+      "title": "Single UUID v4 Generator – ForgeKit",
+      "description": "Single UUID v4 Generator running 100% locally in your browser."
+    }
+  },
+  {
+    "id": "guid-generator",
+    "name": "GUID Generator (10×)",
+    "slug": "guid-generator",
+    "category": "developer",
+    "engine": "codec",
+    "description": "GUID Generator (10×) running 100% locally in your browser.",
+    "tags": [
+      "developer",
+      "uuid-generator",
+      "codec"
+    ],
+    "aliases": [
+      "guid generator (10×)"
+    ],
+    "icon": "Fingerprint",
+    "popular": false,
+    "config": {
+      "mode": "uuid-generator",
+      "defaultCount": 10
+    },
+    "seo": {
+      "title": "GUID Generator (10×) – ForgeKit",
+      "description": "GUID Generator (10×) running 100% locally in your browser."
+    }
+  },
+  {
+    "id": "sha256-hash-generator",
+    "name": "SHA-256 Hash Generator",
+    "slug": "sha256-hash-generator",
+    "category": "developer",
+    "engine": "codec",
+    "description": "SHA-256 Hash Generator running 100% locally in your browser.",
+    "tags": [
+      "developer",
+      "hash-generator",
+      "codec"
+    ],
+    "aliases": [
+      "sha-256 hash generator"
+    ],
+    "icon": "Hash",
+    "popular": false,
+    "config": {
+      "mode": "hash-generator",
+      "defaultAlgo": "SHA-256",
+      "defaultInput": "ForgeKit"
+    },
+    "seo": {
+      "title": "SHA-256 Hash Generator – ForgeKit",
+      "description": "SHA-256 Hash Generator running 100% locally in your browser."
+    }
+  },
+  {
+    "id": "sha512-hash-generator",
+    "name": "SHA-512 Hash Generator",
+    "slug": "sha512-hash-generator",
+    "category": "developer",
+    "engine": "codec",
+    "description": "SHA-512 Hash Generator running 100% locally in your browser.",
+    "tags": [
+      "developer",
+      "hash-generator",
+      "codec"
+    ],
+    "aliases": [
+      "sha-512 hash generator"
+    ],
+    "icon": "Hash",
+    "popular": false,
+    "config": {
+      "mode": "hash-generator",
+      "defaultAlgo": "SHA-512",
+      "defaultInput": "ForgeKit"
+    },
+    "seo": {
+      "title": "SHA-512 Hash Generator – ForgeKit",
+      "description": "SHA-512 Hash Generator running 100% locally in your browser."
+    }
+  },
+  {
+    "id": "sha1-hash-generator",
+    "name": "SHA-1 Checksum Generator",
+    "slug": "sha1-hash-generator",
+    "category": "developer",
+    "engine": "codec",
+    "description": "SHA-1 Checksum Generator running 100% locally in your browser.",
+    "tags": [
+      "developer",
+      "hash-generator",
+      "codec"
+    ],
+    "aliases": [
+      "sha-1 checksum generator"
+    ],
+    "icon": "Hash",
+    "popular": false,
+    "config": {
+      "mode": "hash-generator",
+      "defaultAlgo": "SHA-1",
+      "defaultInput": "ForgeKit"
+    },
+    "seo": {
+      "title": "SHA-1 Checksum Generator – ForgeKit",
+      "description": "SHA-1 Checksum Generator running 100% locally in your browser."
+    }
+  },
+  {
+    "id": "sri-payload-sha256",
+    "name": "SRI Payload SHA-256 Hasher",
+    "slug": "sri-payload-sha256",
+    "category": "developer",
+    "engine": "codec",
+    "description": "SRI Payload SHA-256 Hasher running 100% locally in your browser.",
+    "tags": [
+      "developer",
+      "hash-generator",
+      "codec"
+    ],
+    "aliases": [
+      "sri payload sha-256 hasher"
+    ],
+    "icon": "Hash",
+    "popular": false,
+    "config": {
+      "mode": "hash-generator",
+      "defaultAlgo": "SHA-256",
+      "defaultInput": "console.log(\"ForgeKit\");"
+    },
+    "seo": {
+      "title": "SRI Payload SHA-256 Hasher – ForgeKit",
+      "description": "SRI Payload SHA-256 Hasher running 100% locally in your browser."
+    }
+  },
+  {
+    "id": "webhook-sha256-hasher",
+    "name": "API Webhook Payload SHA-256",
+    "slug": "webhook-sha256-hasher",
+    "category": "developer",
+    "engine": "codec",
+    "description": "API Webhook Payload SHA-256 running 100% locally in your browser.",
+    "tags": [
+      "developer",
+      "hash-generator",
+      "codec"
+    ],
+    "aliases": [
+      "api webhook payload sha-256"
+    ],
+    "icon": "Hash",
+    "popular": false,
+    "config": {
+      "mode": "hash-generator",
+      "defaultAlgo": "SHA-256",
+      "defaultInput": "{\"event\":\"ping\"}"
+    },
+    "seo": {
+      "title": "API Webhook Payload SHA-256 – ForgeKit",
+      "description": "API Webhook Payload SHA-256 running 100% locally in your browser."
+    }
+  },
+  {
+    "id": "unix-timestamp-converter",
+    "name": "Unix Timestamp Converter",
+    "slug": "unix-timestamp-converter",
+    "category": "developer",
+    "engine": "codec",
+    "description": "Unix Timestamp Converter running 100% locally in your browser.",
+    "tags": [
+      "developer",
+      "unix-timestamp",
+      "codec"
+    ],
+    "aliases": [
+      "unix timestamp converter"
+    ],
+    "icon": "CalendarClock",
+    "popular": false,
+    "config": {
+      "mode": "unix-timestamp",
+      "defaultInput": "1700000000"
+    },
+    "seo": {
+      "title": "Unix Timestamp Converter – ForgeKit",
+      "description": "Unix Timestamp Converter running 100% locally in your browser."
+    }
+  },
+  {
+    "id": "epoch-to-iso-date",
+    "name": "Epoch Seconds to ISO Date",
+    "slug": "epoch-to-iso-date",
+    "category": "developer",
+    "engine": "codec",
+    "description": "Epoch Seconds to ISO Date running 100% locally in your browser.",
+    "tags": [
+      "developer",
+      "unix-timestamp",
+      "codec"
+    ],
+    "aliases": [
+      "epoch seconds to iso date"
+    ],
+    "icon": "CalendarClock",
+    "popular": false,
+    "config": {
+      "mode": "unix-timestamp",
+      "defaultInput": "1765500000"
+    },
+    "seo": {
+      "title": "Epoch Seconds to ISO Date – ForgeKit",
+      "description": "Epoch Seconds to ISO Date running 100% locally in your browser."
+    }
+  },
+  {
+    "id": "iso-date-to-epoch",
+    "name": "ISO Date to Unix Epoch",
+    "slug": "iso-date-to-epoch",
+    "category": "developer",
+    "engine": "codec",
+    "description": "ISO Date to Unix Epoch running 100% locally in your browser.",
+    "tags": [
+      "developer",
+      "unix-timestamp",
+      "codec"
+    ],
+    "aliases": [
+      "iso date to unix epoch"
+    ],
+    "icon": "CalendarClock",
+    "popular": false,
+    "config": {
+      "mode": "unix-timestamp",
+      "defaultInput": "2026-12-12T00:00:00Z"
+    },
+    "seo": {
+      "title": "ISO Date to Unix Epoch – ForgeKit",
+      "description": "ISO Date to Unix Epoch running 100% locally in your browser."
+    }
+  },
+  {
+    "id": "milliseconds-timestamp-converter",
+    "name": "Milliseconds Timestamp Converter",
+    "slug": "milliseconds-timestamp-converter",
+    "category": "developer",
+    "engine": "codec",
+    "description": "Milliseconds Timestamp Converter running 100% locally in your browser.",
+    "tags": [
+      "developer",
+      "unix-timestamp",
+      "codec"
+    ],
+    "aliases": [
+      "milliseconds timestamp converter"
+    ],
+    "icon": "CalendarClock",
+    "popular": false,
+    "config": {
+      "mode": "unix-timestamp",
+      "defaultInput": "1765500000000"
+    },
+    "seo": {
+      "title": "Milliseconds Timestamp Converter – ForgeKit",
+      "description": "Milliseconds Timestamp Converter running 100% locally in your browser."
+    }
+  },
+  {
+    "id": "log-timestamp-decoder",
+    "name": "Log Timestamp Decoder",
+    "slug": "log-timestamp-decoder",
+    "category": "developer",
+    "engine": "codec",
+    "description": "Log Timestamp Decoder running 100% locally in your browser.",
+    "tags": [
+      "developer",
+      "unix-timestamp",
+      "codec"
+    ],
+    "aliases": [
+      "log timestamp decoder"
+    ],
+    "icon": "CalendarClock",
+    "popular": false,
+    "config": {
+      "mode": "unix-timestamp",
+      "defaultInput": "1735689600"
+    },
+    "seo": {
+      "title": "Log Timestamp Decoder – ForgeKit",
+      "description": "Log Timestamp Decoder running 100% locally in your browser."
+    }
+  },
+  {
+    "id": "chmod-calculator",
+    "name": "Chmod Permission Calculator",
+    "slug": "chmod-calculator",
+    "category": "developer",
+    "engine": "codec",
+    "description": "Chmod Permission Calculator running 100% locally in your browser.",
+    "tags": [
+      "developer",
+      "chmod-calculator",
+      "codec"
+    ],
+    "aliases": [
+      "chmod permission calculator"
+    ],
+    "icon": "Code2",
+    "popular": false,
+    "config": {
+      "mode": "chmod-calculator",
+      "defaultInput": "755"
+    },
+    "seo": {
+      "title": "Chmod Permission Calculator – ForgeKit",
+      "description": "Chmod Permission Calculator running 100% locally in your browser."
+    }
+  },
+  {
+    "id": "chmod-755-helper",
+    "name": "Chmod 755 Reference",
+    "slug": "chmod-755-helper",
+    "category": "developer",
+    "engine": "codec",
+    "description": "Chmod 755 Reference running 100% locally in your browser.",
+    "tags": [
+      "developer",
+      "chmod-calculator",
+      "codec"
+    ],
+    "aliases": [
+      "chmod 755 reference"
+    ],
+    "icon": "Code2",
+    "popular": false,
+    "config": {
+      "mode": "chmod-calculator",
+      "defaultInput": "755"
+    },
+    "seo": {
+      "title": "Chmod 755 Reference – ForgeKit",
+      "description": "Chmod 755 Reference running 100% locally in your browser."
+    }
+  },
+  {
+    "id": "chmod-644-helper",
+    "name": "Chmod 644 Reference",
+    "slug": "chmod-644-helper",
+    "category": "developer",
+    "engine": "codec",
+    "description": "Chmod 644 Reference running 100% locally in your browser.",
+    "tags": [
+      "developer",
+      "chmod-calculator",
+      "codec"
+    ],
+    "aliases": [
+      "chmod 644 reference"
+    ],
+    "icon": "Code2",
+    "popular": false,
+    "config": {
+      "mode": "chmod-calculator",
+      "defaultInput": "644"
+    },
+    "seo": {
+      "title": "Chmod 644 Reference – ForgeKit",
+      "description": "Chmod 644 Reference running 100% locally in your browser."
+    }
+  },
+  {
+    "id": "chmod-600-helper",
+    "name": "Chmod 600 Private Key Helper",
+    "slug": "chmod-600-helper",
+    "category": "developer",
+    "engine": "codec",
+    "description": "Chmod 600 Private Key Helper running 100% locally in your browser.",
+    "tags": [
+      "developer",
+      "chmod-calculator",
+      "codec"
+    ],
+    "aliases": [
+      "chmod 600 private key helper"
+    ],
+    "icon": "Code2",
+    "popular": false,
+    "config": {
+      "mode": "chmod-calculator",
+      "defaultInput": "600"
+    },
+    "seo": {
+      "title": "Chmod 600 Private Key Helper – ForgeKit",
+      "description": "Chmod 600 Private Key Helper running 100% locally in your browser."
+    }
+  },
+  {
+    "id": "query-string-parser",
+    "name": "URL Query String Parser (to JSON)",
+    "slug": "query-string-parser",
+    "category": "developer",
+    "engine": "codec",
+    "description": "URL Query String Parser (to JSON) running 100% locally in your browser.",
+    "tags": [
+      "developer",
+      "query-string",
+      "codec"
+    ],
+    "aliases": [
+      "url query string parser (to json)"
+    ],
+    "icon": "Link2",
+    "popular": false,
+    "config": {
+      "mode": "query-string",
+      "defaultInput": "?utm_source=forgekit&utm_medium=web&page=1&tag=ui&tag=glass"
+    },
+    "seo": {
+      "title": "URL Query String Parser (to JSON) – ForgeKit",
+      "description": "URL Query String Parser (to JSON) running 100% locally in your browser."
+    }
+  },
+  {
+    "id": "utm-parameter-inspector",
+    "name": "UTM Campaign Parameter Inspector",
+    "slug": "utm-parameter-inspector",
+    "category": "developer",
+    "engine": "codec",
+    "description": "UTM Campaign Parameter Inspector running 100% locally in your browser.",
+    "tags": [
+      "developer",
+      "query-string",
+      "codec"
+    ],
+    "aliases": [
+      "utm campaign parameter inspector"
+    ],
+    "icon": "Link2",
+    "popular": false,
+    "config": {
+      "mode": "query-string",
+      "defaultInput": "https://forgekit.dev/?utm_source=producthunt&utm_campaign=launch"
+    },
+    "seo": {
+      "title": "UTM Campaign Parameter Inspector – ForgeKit",
+      "description": "UTM Campaign Parameter Inspector running 100% locally in your browser."
+    }
+  },
+  {
+    "id": "env-to-json-converter",
+    "name": ".env to JSON Converter",
+    "slug": "env-to-json-converter",
+    "category": "developer",
+    "engine": "codec",
+    "description": ".env to JSON Converter running 100% locally in your browser.",
+    "tags": [
+      "developer",
+      "env-to-json",
+      "codec"
+    ],
+    "aliases": [
+      ".env to json converter"
+    ],
+    "icon": "FileCode2",
+    "popular": false,
+    "config": {
+      "mode": "env-to-json",
+      "defaultInput": "PORT=5173\nVITE_APP_NAME=\"ForgeKit\"\n# Comment line\nENABLE_PWA=true"
+    },
+    "seo": {
+      "title": ".env to JSON Converter – ForgeKit",
+      "description": ".env to JSON Converter running 100% locally in your browser."
+    }
+  },
+  {
+    "id": "docker-env-parser",
+    "name": "Docker .env Variables Parser",
+    "slug": "docker-env-parser",
+    "category": "developer",
+    "engine": "codec",
+    "description": "Docker .env Variables Parser running 100% locally in your browser.",
+    "tags": [
+      "developer",
+      "env-to-json",
+      "codec"
+    ],
+    "aliases": [
+      "docker .env variables parser"
+    ],
+    "icon": "FileCode2",
+    "popular": false,
+    "config": {
+      "mode": "env-to-json",
+      "defaultInput": "POSTGRES_USER=admin\nPOSTGRES_DB=forgekit\nNODE_ENV=production"
+    },
+    "seo": {
+      "title": "Docker .env Variables Parser – ForgeKit",
+      "description": "Docker .env Variables Parser running 100% locally in your browser."
+    }
+  },
+  {
+    "id": "cron-expression-explainer",
+    "name": "Cron Expression Explainer",
+    "slug": "cron-expression-explainer",
+    "category": "developer",
+    "engine": "codec",
+    "description": "Cron Expression Explainer running 100% locally in your browser.",
+    "tags": [
+      "developer",
+      "cron-explainer",
+      "codec"
+    ],
+    "aliases": [
+      "cron expression explainer"
+    ],
+    "icon": "CalendarClock",
+    "popular": false,
+    "config": {
+      "mode": "cron-explainer",
+      "defaultInput": "0 9 * * 1-5"
+    },
+    "seo": {
+      "title": "Cron Expression Explainer – ForgeKit",
+      "description": "Cron Expression Explainer running 100% locally in your browser."
+    }
+  },
+  {
+    "id": "cron-every-5-minutes",
+    "name": "Every-5-Minutes Cron Inspector",
+    "slug": "cron-every-5-minutes",
+    "category": "developer",
+    "engine": "codec",
+    "description": "Every-5-Minutes Cron Inspector running 100% locally in your browser.",
+    "tags": [
+      "developer",
+      "cron-explainer",
+      "codec"
+    ],
+    "aliases": [
+      "every-5-minutes cron inspector"
+    ],
+    "icon": "CalendarClock",
+    "popular": false,
+    "config": {
+      "mode": "cron-explainer",
+      "defaultInput": "*/5 * * * *"
+    },
+    "seo": {
+      "title": "Every-5-Minutes Cron Inspector – ForgeKit",
+      "description": "Every-5-Minutes Cron Inspector running 100% locally in your browser."
+    }
+  },
+  {
+    "id": "cron-midnight-daily",
+    "name": "Midnight Daily Cron Explainer",
+    "slug": "cron-midnight-daily",
+    "category": "developer",
+    "engine": "codec",
+    "description": "Midnight Daily Cron Explainer running 100% locally in your browser.",
+    "tags": [
+      "developer",
+      "cron-explainer",
+      "codec"
+    ],
+    "aliases": [
+      "midnight daily cron explainer"
+    ],
+    "icon": "CalendarClock",
+    "popular": false,
+    "config": {
+      "mode": "cron-explainer",
+      "defaultInput": "0 0 * * *"
+    },
+    "seo": {
+      "title": "Midnight Daily Cron Explainer – ForgeKit",
+      "description": "Midnight Daily Cron Explainer running 100% locally in your browser."
+    }
+  },
+  {
+    "id": "http-status-code-reference",
+    "name": "HTTP Status Code Reference",
+    "slug": "http-status-code-reference",
+    "category": "developer",
+    "engine": "codec",
+    "description": "HTTP Status Code Reference running 100% locally in your browser.",
+    "tags": [
+      "developer",
+      "http-status",
+      "codec"
+    ],
+    "aliases": [
+      "http status code reference"
+    ],
+    "icon": "Code2",
+    "popular": false,
+    "config": {
+      "mode": "http-status",
+      "defaultInput": ""
+    },
+    "seo": {
+      "title": "HTTP Status Code Reference – ForgeKit",
+      "description": "HTTP Status Code Reference running 100% locally in your browser."
+    }
+  },
+  {
+    "id": "http-4xx-lookup",
+    "name": "HTTP 4xx Client Error Lookup",
+    "slug": "http-4xx-lookup",
+    "category": "developer",
+    "engine": "codec",
+    "description": "HTTP 4xx Client Error Lookup running 100% locally in your browser.",
+    "tags": [
+      "developer",
+      "http-status",
+      "codec"
+    ],
+    "aliases": [
+      "http 4xx client error lookup"
+    ],
+    "icon": "Code2",
+    "popular": false,
+    "config": {
+      "mode": "http-status",
+      "defaultInput": "4"
+    },
+    "seo": {
+      "title": "HTTP 4xx Client Error Lookup – ForgeKit",
+      "description": "HTTP 4xx Client Error Lookup running 100% locally in your browser."
+    }
+  },
+  {
+    "id": "http-5xx-lookup",
+    "name": "HTTP 5xx Server Error Lookup",
+    "slug": "http-5xx-lookup",
+    "category": "developer",
+    "engine": "codec",
+    "description": "HTTP 5xx Server Error Lookup running 100% locally in your browser.",
+    "tags": [
+      "developer",
+      "http-status",
+      "codec"
+    ],
+    "aliases": [
+      "http 5xx server error lookup"
+    ],
+    "icon": "Code2",
+    "popular": false,
+    "config": {
+      "mode": "http-status",
+      "defaultInput": "5"
+    },
+    "seo": {
+      "title": "HTTP 5xx Server Error Lookup – ForgeKit",
+      "description": "HTTP 5xx Server Error Lookup running 100% locally in your browser."
+    }
+  },
+  {
+    "id": "mime-type-lookup",
+    "name": "MIME Type Lookup",
+    "slug": "mime-type-lookup",
+    "category": "developer",
+    "engine": "codec",
+    "description": "MIME Type Lookup running 100% locally in your browser.",
+    "tags": [
+      "developer",
+      "mime-types",
+      "codec"
+    ],
+    "aliases": [
+      "mime type lookup"
+    ],
+    "icon": "Code2",
+    "popular": false,
+    "config": {
+      "mode": "mime-types",
+      "defaultInput": ""
+    },
+    "seo": {
+      "title": "MIME Type Lookup – ForgeKit",
+      "description": "MIME Type Lookup running 100% locally in your browser."
+    }
+  },
+  {
+    "id": "image-mime-types",
+    "name": "Image MIME Types Reference",
+    "slug": "image-mime-types",
+    "category": "developer",
+    "engine": "codec",
+    "description": "Image MIME Types Reference running 100% locally in your browser.",
+    "tags": [
+      "developer",
+      "mime-types",
+      "codec"
+    ],
+    "aliases": [
+      "image mime types reference"
+    ],
+    "icon": "Code2",
+    "popular": false,
+    "config": {
+      "mode": "mime-types",
+      "defaultInput": "image"
+    },
+    "seo": {
+      "title": "Image MIME Types Reference – ForgeKit",
+      "description": "Image MIME Types Reference running 100% locally in your browser."
+    }
+  },
+  {
+    "id": "semver-comparator",
+    "name": "Semver Version Comparator",
+    "slug": "semver-comparator",
+    "category": "developer",
+    "engine": "codec",
+    "description": "Semver Version Comparator running 100% locally in your browser.",
+    "tags": [
+      "developer",
+      "semver-compare",
+      "codec"
+    ],
+    "aliases": [
+      "semver version comparator"
+    ],
+    "icon": "Code2",
+    "popular": false,
+    "config": {
+      "mode": "semver-compare",
+      "defaultInput": "1.4.2",
+      "defaultSecondaryInput": "1.5.0"
+    },
+    "seo": {
+      "title": "Semver Version Comparator – ForgeKit",
+      "description": "Semver Version Comparator running 100% locally in your browser."
+    }
+  },
+  {
+    "id": "npm-semver-checker",
+    "name": "npm Package Semver Checker",
+    "slug": "npm-semver-checker",
+    "category": "developer",
+    "engine": "codec",
+    "description": "npm Package Semver Checker running 100% locally in your browser.",
+    "tags": [
+      "developer",
+      "semver-compare",
+      "codec"
+    ],
+    "aliases": [
+      "npm package semver checker"
+    ],
+    "icon": "Code2",
+    "popular": false,
+    "config": {
+      "mode": "semver-compare",
+      "defaultInput": "18.3.1",
+      "defaultSecondaryInput": "18.2.0"
+    },
+    "seo": {
+      "title": "npm Package Semver Checker – ForgeKit",
+      "description": "npm Package Semver Checker running 100% locally in your browser."
+    }
+  },
+  {
+    "id": "jwt-expiry-checker",
+    "name": "JWT Expiry Status Checker",
+    "slug": "jwt-expiry-checker",
+    "category": "developer",
+    "engine": "codec",
+    "description": "JWT Expiry Status Checker running 100% locally in your browser.",
+    "tags": [
+      "developer",
+      "jwt-decode",
+      "codec"
+    ],
+    "aliases": [
+      "jwt expiry status checker"
+    ],
+    "icon": "KeyRound",
+    "popular": false,
+    "config": {
+      "mode": "jwt-decode",
+      "defaultInput": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzdWIiOiIxMjM0NTY3ODkwIiwiaWF0IjoxNTE2MjM5MDIyLCJleHAiOjE5MDAwMDAwMDB9.sig"
+    },
+    "seo": {
+      "title": "JWT Expiry Status Checker – ForgeKit",
+      "description": "JWT Expiry Status Checker running 100% locally in your browser."
+    }
+  },
+  {
+    "id": "jwt-claims-inspector",
+    "name": "JWT Claims & Header Inspector",
+    "slug": "jwt-claims-inspector",
+    "category": "developer",
+    "engine": "codec",
+    "description": "JWT Claims & Header Inspector running 100% locally in your browser.",
+    "tags": [
+      "developer",
+      "jwt-decode",
+      "codec"
+    ],
+    "aliases": [
+      "jwt claims & header inspector"
+    ],
+    "icon": "KeyRound",
+    "popular": false,
+    "config": {
+      "mode": "jwt-decode",
+      "defaultInput": "eyJhbGciOiJSUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJmb3JnZWtpdCIsInJvbGUiOiJhZG1pbiIsImV4cCI6MjEwMDAwMDAwMH0.sig"
+    },
+    "seo": {
+      "title": "JWT Claims & Header Inspector – ForgeKit",
+      "description": "JWT Claims & Header Inspector running 100% locally in your browser."
+    }
+  },
+  {
+    "id": "graphql-variables-formatter",
+    "name": "GraphQL Variables JSON Formatter",
+    "slug": "graphql-variables-formatter",
+    "category": "developer",
+    "engine": "codec",
+    "description": "GraphQL Variables JSON Formatter running 100% locally in your browser.",
+    "tags": [
+      "developer",
+      "json-format",
+      "codec"
+    ],
+    "aliases": [
+      "graphql variables json formatter"
+    ],
+    "icon": "Braces",
+    "popular": false,
+    "config": {
+      "mode": "json-format",
+      "defaultAction": "pretty",
+      "defaultInput": "{\"limit\":20,\"offset\":0,\"filter\":{\"active\":true}}"
+    },
+    "seo": {
+      "title": "GraphQL Variables JSON Formatter – ForgeKit",
+      "description": "GraphQL Variables JSON Formatter running 100% locally in your browser."
+    }
+  },
+  {
+    "id": "curl-json-minifier",
+    "name": "cURL JSON Body Minifier",
+    "slug": "curl-json-minifier",
+    "category": "developer",
+    "engine": "codec",
+    "description": "cURL JSON Body Minifier running 100% locally in your browser.",
+    "tags": [
+      "developer",
+      "json-format",
+      "codec"
+    ],
+    "aliases": [
+      "curl json body minifier"
+    ],
+    "icon": "Braces",
+    "popular": false,
+    "config": {
+      "mode": "json-format",
+      "defaultAction": "minify",
+      "defaultInput": "{\n  \"grant_type\": \"client_credentials\",\n  \"scope\": \"read\"\n}"
+    },
+    "seo": {
+      "title": "cURL JSON Body Minifier – ForgeKit",
+      "description": "cURL JSON Body Minifier running 100% locally in your browser."
+    }
+  },
+  {
+    "id": "prettier-json-formatter",
+    "name": "ESLint / Prettier Config Formatter",
+    "slug": "prettier-json-formatter",
+    "category": "developer",
+    "engine": "codec",
+    "description": "ESLint / Prettier Config Formatter running 100% locally in your browser.",
+    "tags": [
+      "developer",
+      "json-format",
+      "codec"
+    ],
+    "aliases": [
+      "eslint / prettier config formatter"
+    ],
+    "icon": "Braces",
+    "popular": false,
+    "config": {
+      "mode": "json-format",
+      "defaultAction": "pretty",
+      "defaultInput": "{\"semi\":true,\"singleQuote\":true,\"tabWidth\":2}"
+    },
+    "seo": {
+      "title": "ESLint / Prettier Config Formatter – ForgeKit",
+      "description": "ESLint / Prettier Config Formatter running 100% locally in your browser."
+    }
+  },
+  {
+    "id": "bearer-base64-decoder",
+    "name": "Bearer Token Base64 Inspector",
+    "slug": "bearer-base64-decoder",
+    "category": "developer",
+    "engine": "codec",
+    "description": "Bearer Token Base64 Inspector running 100% locally in your browser.",
+    "tags": [
+      "developer",
+      "base64",
+      "codec"
+    ],
+    "aliases": [
+      "bearer token base64 inspector"
+    ],
+    "icon": "Binary",
+    "popular": false,
+    "config": {
+      "mode": "base64",
+      "defaultDirection": "decode",
+      "defaultInput": "Rm9yZ2VLaXQtQVBJLVRva2Vu"
+    },
+    "seo": {
+      "title": "Bearer Token Base64 Inspector – ForgeKit",
+      "description": "Bearer Token Base64 Inspector running 100% locally in your browser."
+    }
+  },
+  {
+    "id": "text-to-base64-encoder",
+    "name": "Data URI Text Base64 Encoder",
+    "slug": "text-to-base64-encoder",
+    "category": "developer",
+    "engine": "codec",
+    "description": "Data URI Text Base64 Encoder running 100% locally in your browser.",
+    "tags": [
+      "developer",
+      "base64",
+      "codec"
+    ],
+    "aliases": [
+      "data uri text base64 encoder"
+    ],
+    "icon": "Binary",
+    "popular": false,
+    "config": {
+      "mode": "base64",
+      "defaultDirection": "encode",
+      "defaultInput": "<h1>Hello</h1>"
+    },
+    "seo": {
+      "title": "Data URI Text Base64 Encoder – ForgeKit",
+      "description": "Data URI Text Base64 Encoder running 100% locally in your browser."
+    }
+  },
+  {
+    "id": "form-urlencoded-parser",
+    "name": "Form URL-Encoded Query Parser",
+    "slug": "form-urlencoded-parser",
+    "category": "developer",
+    "engine": "codec",
+    "description": "Form URL-Encoded Query Parser running 100% locally in your browser.",
+    "tags": [
+      "developer",
+      "query-string",
+      "codec"
+    ],
+    "aliases": [
+      "form url-encoded query parser"
+    ],
+    "icon": "Link2",
+    "popular": false,
+    "config": {
+      "mode": "query-string",
+      "defaultInput": "email=dev%40forgekit.dev&plan=free&newsletter=true"
+    },
+    "seo": {
+      "title": "Form URL-Encoded Query Parser – ForgeKit",
+      "description": "Form URL-Encoded Query Parser running 100% locally in your browser."
+    }
+  },
+  {
+    "id": "http-2xx-lookup",
+    "name": "REST API 2xx Success Status Guide",
+    "slug": "http-2xx-lookup",
+    "category": "developer",
+    "engine": "codec",
+    "description": "REST API 2xx Success Status Guide running 100% locally in your browser.",
+    "tags": [
+      "developer",
+      "http-status",
+      "codec"
+    ],
+    "aliases": [
+      "rest api 2xx success status guide"
+    ],
+    "icon": "Code2",
+    "popular": false,
+    "config": {
+      "mode": "http-status",
+      "defaultInput": "20"
+    },
+    "seo": {
+      "title": "REST API 2xx Success Status Guide – ForgeKit",
+      "description": "REST API 2xx Success Status Guide running 100% locally in your browser."
+    }
+  },
+  {
+    "id": "font-mime-types",
+    "name": "Web Font & Asset MIME Reference",
+    "slug": "font-mime-types",
+    "category": "developer",
+    "engine": "codec",
+    "description": "Web Font & Asset MIME Reference running 100% locally in your browser.",
+    "tags": [
+      "developer",
+      "mime-types",
+      "codec"
+    ],
+    "aliases": [
+      "web font & asset mime reference"
+    ],
+    "icon": "Code2",
+    "popular": false,
+    "config": {
+      "mode": "mime-types",
+      "defaultInput": "woff"
+    },
+    "seo": {
+      "title": "Web Font & Asset MIME Reference – ForgeKit",
+      "description": "Web Font & Asset MIME Reference running 100% locally in your browser."
+    }
+  },
+  {
+    "id": "git-tag-semver-comparator",
+    "name": "Git Tag Semver Comparator",
+    "slug": "git-tag-semver-comparator",
+    "category": "developer",
+    "engine": "codec",
+    "description": "Git Tag Semver Comparator running 100% locally in your browser.",
+    "tags": [
+      "developer",
+      "semver-compare",
+      "codec"
+    ],
+    "aliases": [
+      "git tag semver comparator"
+    ],
+    "icon": "Code2",
+    "popular": false,
+    "config": {
+      "mode": "semver-compare",
+      "defaultInput": "v2.1.0",
+      "defaultSecondaryInput": "v2.0.9"
+    },
+    "seo": {
+      "title": "Git Tag Semver Comparator – ForgeKit",
+      "description": "Git Tag Semver Comparator running 100% locally in your browser."
+    }
+  },
+  {
+    "id": "json-array-validator",
+    "name": "JSON Array Validator",
+    "slug": "json-array-validator",
+    "category": "developer",
+    "engine": "codec",
+    "description": "JSON Array Validator running 100% locally in your browser.",
+    "tags": [
+      "developer",
+      "json-format",
+      "codec"
+    ],
+    "aliases": [
+      "json array validator"
+    ],
+    "icon": "Braces",
+    "popular": false,
+    "config": {
+      "mode": "json-format",
+      "defaultAction": "validate",
+      "defaultInput": "[{\"id\":1},{\"id\":2}]"
+    },
+    "seo": {
+      "title": "JSON Array Validator – ForgeKit",
+      "description": "JSON Array Validator running 100% locally in your browser."
+    }
+  }
+]

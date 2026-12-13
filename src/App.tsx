@@ -1,0 +1,93 @@
+import { useCallback } from 'react';
+import { BrowserRouter, Route, Routes } from 'react-router-dom';
+import { useTheme } from '@/hooks/useTheme';
+import { useToolPreferences } from '@/hooks/useToolPreferences';
+import type { ToolDefinition } from '@/types/tool';
+import { CommandPaletteProvider } from '@/context/CommandPaletteContext';
+import { ToastProvider, useToast } from '@/components/Toast';
+import { AppLayout } from '@/components/AppLayout';
+import { HomePage } from '@/pages/HomePage';
+import { CategoryPage } from '@/pages/CategoryPage';
+import { ToolPage } from '@/pages/ToolPage';
+import { NotFoundPage } from '@/pages/NotFoundPage';
+
+function AppRoutes() {
+  const { theme, toggleTheme } = useTheme();
+  const {
+    favoriteTools,
+    recentTools,
+    isFavorite,
+    toggleFavorite,
+    recordRecent,
+    clearRecents
+  } = useToolPreferences();
+  const { showToast } = useToast();
+
+  const handleToggleFavorite = useCallback(
+    (tool: ToolDefinition) => {
+      const added = toggleFavorite(tool.id);
+      showToast(
+        added ? `Pinned ${tool.name} to favorites` : `Removed ${tool.name} from favorites`,
+        added ? 'success' : 'info'
+      );
+    },
+    [toggleFavorite, showToast]
+  );
+
+  return (
+    <AppLayout
+      theme={theme}
+      onToggleTheme={toggleTheme}
+      favoriteCount={favoriteTools.length}
+    >
+      <Routes>
+        <Route
+          path="/"
+          element={
+            <HomePage
+              favoriteTools={favoriteTools}
+              recentTools={recentTools}
+              isFavorite={isFavorite}
+              onToggleFavorite={handleToggleFavorite}
+              onClearRecents={clearRecents}
+            />
+          }
+        />
+        <Route
+          path="/category/:categoryId"
+          element={
+            <CategoryPage
+              isFavorite={isFavorite}
+              onToggleFavorite={handleToggleFavorite}
+            />
+          }
+        />
+        <Route
+          path="/tool/:slug"
+          element={
+            <ToolPage
+              isFavorite={isFavorite}
+              onToggleFavorite={handleToggleFavorite}
+              onRecordRecent={recordRecent}
+            />
+          }
+        />
+        <Route path="*" element={<NotFoundPage />} />
+      </Routes>
+    </AppLayout>
+  );
+}
+
+export function App() {
+  return (
+    <BrowserRouter>
+      <ToastProvider>
+        <CommandPaletteProvider>
+          <AppRoutes />
+        </CommandPaletteProvider>
+      </ToastProvider>
+    </BrowserRouter>
+  );
+}
+
+export default App;

@@ -1,0 +1,2514 @@
+[
+  {
+    "id": "word-character-counter",
+    "name": "Word & Character Counter",
+    "slug": "word-character-counter",
+    "category": "text",
+    "engine": "text",
+    "description": "Count words, characters, characters without spaces, sentences, paragraphs, and estimated reading time in real time.",
+    "tags": [
+      "word counter",
+      "character count",
+      "reading time",
+      "writing",
+      "text stats"
+    ],
+    "aliases": [
+      "letter counter",
+      "word count",
+      "char counter",
+      "essay counter"
+    ],
+    "icon": "FileText",
+    "popular": true,
+    "config": {
+      "mode": "word-counter",
+      "defaultInput": "ForgeKit runs 100% in your browser.\n\nPaste any draft, article, or snippet here to see live word, character, sentence, and reading time metrics."
+    },
+    "seo": {
+      "title": "Word & Character Counter – ForgeKit",
+      "description": "Count words, characters, characters without spaces, sentences, paragraphs, and estimated reading time in real time."
+    }
+  },
+  {
+    "id": "case-converter",
+    "name": "Case Converter",
+    "slug": "case-converter",
+    "category": "text",
+    "engine": "text",
+    "description": "Convert text cleanly between camelCase, PascalCase, snake_case, kebab-case, Title Case, Sentence case, UPPERCASE, and lowercase.",
+    "tags": [
+      "case",
+      "camelcase",
+      "snakecase",
+      "kebabcase",
+      "uppercase",
+      "lowercase",
+      "title case"
+    ],
+    "aliases": [
+      "text case",
+      "camel to snake",
+      "title case converter",
+      "caps converter"
+    ],
+    "icon": "CaseSensitive",
+    "popular": false,
+    "config": {
+      "mode": "case-converter",
+      "defaultCase": "camel",
+      "defaultInput": "forge_kit_liquid_glass_design_system"
+    },
+    "seo": {
+      "title": "Case Converter – ForgeKit",
+      "description": "Convert text cleanly between camelCase, PascalCase, snake_case, kebab-case, Title Case, Sentence case, UPPERCASE, and lowercase."
+    }
+  },
+  {
+    "id": "text-diff-checker",
+    "name": "Text Diff Checker",
+    "slug": "text-diff-checker",
+    "category": "text",
+    "engine": "text",
+    "description": "Compare two blocks of text or code line-by-line with color-coded added, removed, and unchanged highlights.",
+    "tags": [
+      "diff",
+      "compare",
+      "text diff",
+      "merge",
+      "changes",
+      "line diff"
+    ],
+    "aliases": [
+      "compare text",
+      "diff tool",
+      "string diff",
+      "file diff"
+    ],
+    "icon": "GitCompare",
+    "popular": false,
+    "config": {
+      "mode": "text-diff",
+      "defaultInput": "ForgeKit Phase 1\nLiquid Glass UI\n2 Starter Tools\nClient-side PWA",
+      "defaultSecondaryInput": "ForgeKit Phase 5\nLiquid Glass UI\n525+ Browser Tools\nClient-side PWA\nZero Backend"
+    },
+    "seo": {
+      "title": "Text Diff Checker – ForgeKit",
+      "description": "Compare two blocks of text or code line-by-line with color-coded added, removed, and unchanged highlights."
+    }
+  },
+  {
+    "id": "duplicate-line-remover",
+    "name": "Duplicate Line Remover & Sorter",
+    "slug": "duplicate-line-remover",
+    "category": "text",
+    "engine": "text",
+    "description": "Remove duplicate lines, trim whitespace, skip empty lines, and sort lists alphabetically (A–Z or Z–A).",
+    "tags": [
+      "dedupe",
+      "duplicate",
+      "sort lines",
+      "unique lines",
+      "list cleaner",
+      "alphabetize"
+    ],
+    "aliases": [
+      "remove duplicates",
+      "line sorter",
+      "unique lines",
+      "sort A-Z"
+    ],
+    "icon": "ListFilter",
+    "popular": false,
+    "config": {
+      "mode": "dedupe-sort",
+      "defaultInput": "banana\napple\nbanana\ncherry\n  apple  \n\ndate"
+    },
+    "seo": {
+      "title": "Duplicate Line Remover & Sorter – ForgeKit",
+      "description": "Remove duplicate lines, trim whitespace, skip empty lines, and sort lists alphabetically (A–Z or Z–A)."
+    }
+  },
+  {
+    "id": "slug-generator",
+    "name": "Slug Generator (Slugify)",
+    "slug": "slug-generator",
+    "category": "text",
+    "engine": "text",
+    "description": "Turn any headline, title, or accented phrase into a clean URL-safe slug with customizable hyphen or underscore separators.",
+    "tags": [
+      "slug",
+      "slugify",
+      "url",
+      "seo",
+      "permalink",
+      "kebab"
+    ],
+    "aliases": [
+      "url slug",
+      "permalink generator",
+      "seo slug",
+      "slugify text"
+    ],
+    "icon": "Link2",
+    "popular": false,
+    "config": {
+      "mode": "slugify",
+      "defaultSeparator": "-",
+      "defaultInput": "Café & Crème: 500+ Browser Tools in ForgeKit!"
+    },
+    "seo": {
+      "title": "Slug Generator (Slugify) – ForgeKit",
+      "description": "Turn any headline, title, or accented phrase into a clean URL-safe slug with customizable hyphen or underscore separators."
+    }
+  },
+  {
+    "id": "uppercase-converter",
+    "name": "UPPERCASE Text Converter",
+    "slug": "uppercase-converter",
+    "category": "text",
+    "engine": "text",
+    "description": "Transform strings into upper format instantaneously in your browser.",
+    "tags": [
+      "case converter",
+      "upper",
+      "text transform"
+    ],
+    "aliases": [
+      "uppercase text converter"
+    ],
+    "icon": "CaseSensitive",
+    "popular": false,
+    "config": {
+      "mode": "case-converter",
+      "defaultCase": "upper",
+      "defaultInput": "convert this text to uppercase"
+    },
+    "seo": {
+      "title": "UPPERCASE Text Converter – ForgeKit",
+      "description": "Transform strings into upper format instantaneously in your browser."
+    }
+  },
+  {
+    "id": "lowercase-converter",
+    "name": "lowercase Text Converter",
+    "slug": "lowercase-converter",
+    "category": "text",
+    "engine": "text",
+    "description": "Transform strings into lower format instantaneously in your browser.",
+    "tags": [
+      "case converter",
+      "lower",
+      "text transform"
+    ],
+    "aliases": [
+      "lowercase text converter"
+    ],
+    "icon": "CaseSensitive",
+    "popular": false,
+    "config": {
+      "mode": "case-converter",
+      "defaultCase": "lower",
+      "defaultInput": "CONVERT THIS TEXT TO LOWERCASE"
+    },
+    "seo": {
+      "title": "lowercase Text Converter – ForgeKit",
+      "description": "Transform strings into lower format instantaneously in your browser."
+    }
+  },
+  {
+    "id": "title-case-converter",
+    "name": "Title Case Converter",
+    "slug": "title-case-converter",
+    "category": "text",
+    "engine": "text",
+    "description": "Transform strings into title format instantaneously in your browser.",
+    "tags": [
+      "case converter",
+      "title",
+      "text transform"
+    ],
+    "aliases": [
+      "title case converter"
+    ],
+    "icon": "CaseSensitive",
+    "popular": false,
+    "config": {
+      "mode": "case-converter",
+      "defaultCase": "title",
+      "defaultInput": "the quick brown fox jumps over the lazy dog"
+    },
+    "seo": {
+      "title": "Title Case Converter – ForgeKit",
+      "description": "Transform strings into title format instantaneously in your browser."
+    }
+  },
+  {
+    "id": "sentence-case-converter",
+    "name": "Sentence case Converter",
+    "slug": "sentence-case-converter",
+    "category": "text",
+    "engine": "text",
+    "description": "Transform strings into sentence format instantaneously in your browser.",
+    "tags": [
+      "case converter",
+      "sentence",
+      "text transform"
+    ],
+    "aliases": [
+      "sentence case converter"
+    ],
+    "icon": "CaseSensitive",
+    "popular": false,
+    "config": {
+      "mode": "case-converter",
+      "defaultCase": "sentence",
+      "defaultInput": "FIRST SENTENCE HERE. SECOND SENTENCE HERE!"
+    },
+    "seo": {
+      "title": "Sentence case Converter – ForgeKit",
+      "description": "Transform strings into sentence format instantaneously in your browser."
+    }
+  },
+  {
+    "id": "camel-case-converter",
+    "name": "camelCase Converter",
+    "slug": "camel-case-converter",
+    "category": "text",
+    "engine": "text",
+    "description": "Transform strings into camel format instantaneously in your browser.",
+    "tags": [
+      "case converter",
+      "camel",
+      "text transform"
+    ],
+    "aliases": [
+      "camelcase converter"
+    ],
+    "icon": "CaseSensitive",
+    "popular": false,
+    "config": {
+      "mode": "case-converter",
+      "defaultCase": "camel",
+      "defaultInput": "user_profile_settings_modal"
+    },
+    "seo": {
+      "title": "camelCase Converter – ForgeKit",
+      "description": "Transform strings into camel format instantaneously in your browser."
+    }
+  },
+  {
+    "id": "pascal-case-converter",
+    "name": "PascalCase Converter",
+    "slug": "pascal-case-converter",
+    "category": "text",
+    "engine": "text",
+    "description": "Transform strings into pascal format instantaneously in your browser.",
+    "tags": [
+      "case converter",
+      "pascal",
+      "text transform"
+    ],
+    "aliases": [
+      "pascalcase converter"
+    ],
+    "icon": "CaseSensitive",
+    "popular": false,
+    "config": {
+      "mode": "case-converter",
+      "defaultCase": "pascal",
+      "defaultInput": "user_profile_settings_modal"
+    },
+    "seo": {
+      "title": "PascalCase Converter – ForgeKit",
+      "description": "Transform strings into pascal format instantaneously in your browser."
+    }
+  },
+  {
+    "id": "snake-case-converter",
+    "name": "snake_case Converter",
+    "slug": "snake-case-converter",
+    "category": "text",
+    "engine": "text",
+    "description": "Transform strings into snake format instantaneously in your browser.",
+    "tags": [
+      "case converter",
+      "snake",
+      "text transform"
+    ],
+    "aliases": [
+      "snake_case converter"
+    ],
+    "icon": "CaseSensitive",
+    "popular": false,
+    "config": {
+      "mode": "case-converter",
+      "defaultCase": "snake",
+      "defaultInput": "userProfileSettingsModal"
+    },
+    "seo": {
+      "title": "snake_case Converter – ForgeKit",
+      "description": "Transform strings into snake format instantaneously in your browser."
+    }
+  },
+  {
+    "id": "kebab-case-converter",
+    "name": "kebab-case Converter",
+    "slug": "kebab-case-converter",
+    "category": "text",
+    "engine": "text",
+    "description": "Transform strings into kebab format instantaneously in your browser.",
+    "tags": [
+      "case converter",
+      "kebab",
+      "text transform"
+    ],
+    "aliases": [
+      "kebab-case converter"
+    ],
+    "icon": "CaseSensitive",
+    "popular": false,
+    "config": {
+      "mode": "case-converter",
+      "defaultCase": "kebab",
+      "defaultInput": "User Profile Settings Modal"
+    },
+    "seo": {
+      "title": "kebab-case Converter – ForgeKit",
+      "description": "Transform strings into kebab format instantaneously in your browser."
+    }
+  },
+  {
+    "id": "reading-time-calculator",
+    "name": "Reading Time Calculator",
+    "slug": "reading-time-calculator",
+    "category": "text",
+    "engine": "text",
+    "description": "Estimate reading time at 200 WPM along with word and paragraph counts.",
+    "tags": [
+      "word counter",
+      "character count",
+      "writing",
+      "seo"
+    ],
+    "aliases": [
+      "reading time calculator"
+    ],
+    "icon": "FileText",
+    "popular": false,
+    "config": {
+      "mode": "word-counter",
+      "defaultInput": "Craft concise, readable copy right in your browser with ForgeKit."
+    },
+    "seo": {
+      "title": "Reading Time Calculator – ForgeKit",
+      "description": "Estimate reading time at 200 WPM along with word and paragraph counts."
+    }
+  },
+  {
+    "id": "speaking-time-estimator",
+    "name": "Speaking Time Estimator",
+    "slug": "speaking-time-estimator",
+    "category": "text",
+    "engine": "text",
+    "description": "Check speech length, sentence count, and word count for presentations.",
+    "tags": [
+      "word counter",
+      "character count",
+      "writing",
+      "seo"
+    ],
+    "aliases": [
+      "speaking time estimator"
+    ],
+    "icon": "FileText",
+    "popular": false,
+    "config": {
+      "mode": "word-counter",
+      "defaultInput": "Craft concise, readable copy right in your browser with ForgeKit."
+    },
+    "seo": {
+      "title": "Speaking Time Estimator – ForgeKit",
+      "description": "Check speech length, sentence count, and word count for presentations."
+    }
+  },
+  {
+    "id": "sentence-counter",
+    "name": "Sentence Counter",
+    "slug": "sentence-counter",
+    "category": "text",
+    "engine": "text",
+    "description": "Count sentences, paragraphs, and words in essays or articles.",
+    "tags": [
+      "word counter",
+      "character count",
+      "writing",
+      "seo"
+    ],
+    "aliases": [
+      "sentence counter"
+    ],
+    "icon": "FileText",
+    "popular": false,
+    "config": {
+      "mode": "word-counter",
+      "defaultInput": "Craft concise, readable copy right in your browser with ForgeKit."
+    },
+    "seo": {
+      "title": "Sentence Counter – ForgeKit",
+      "description": "Count sentences, paragraphs, and words in essays or articles."
+    }
+  },
+  {
+    "id": "paragraph-counter",
+    "name": "Paragraph Counter",
+    "slug": "paragraph-counter",
+    "category": "text",
+    "engine": "text",
+    "description": "Analyze paragraph count, word density, and line count.",
+    "tags": [
+      "word counter",
+      "character count",
+      "writing",
+      "seo"
+    ],
+    "aliases": [
+      "paragraph counter"
+    ],
+    "icon": "FileText",
+    "popular": false,
+    "config": {
+      "mode": "word-counter",
+      "defaultInput": "Craft concise, readable copy right in your browser with ForgeKit."
+    },
+    "seo": {
+      "title": "Paragraph Counter – ForgeKit",
+      "description": "Analyze paragraph count, word density, and line count."
+    }
+  },
+  {
+    "id": "character-counter-no-spaces",
+    "name": "Character Counter (No Spaces)",
+    "slug": "character-counter-no-spaces",
+    "category": "text",
+    "engine": "text",
+    "description": "Measure exact characters with and without whitespace.",
+    "tags": [
+      "word counter",
+      "character count",
+      "writing",
+      "seo"
+    ],
+    "aliases": [
+      "character counter (no spaces)"
+    ],
+    "icon": "FileText",
+    "popular": false,
+    "config": {
+      "mode": "word-counter",
+      "defaultInput": "Craft concise, readable copy right in your browser with ForgeKit."
+    },
+    "seo": {
+      "title": "Character Counter (No Spaces) – ForgeKit",
+      "description": "Measure exact characters with and without whitespace."
+    }
+  },
+  {
+    "id": "twitter-character-counter",
+    "name": "X / Twitter Post Character Counter",
+    "slug": "twitter-character-counter",
+    "category": "text",
+    "engine": "text",
+    "description": "Check character limits for X (Twitter) posts and threads.",
+    "tags": [
+      "word counter",
+      "character count",
+      "writing",
+      "seo"
+    ],
+    "aliases": [
+      "x / twitter post character counter"
+    ],
+    "icon": "FileText",
+    "popular": false,
+    "config": {
+      "mode": "word-counter",
+      "defaultInput": "Craft concise, readable copy right in your browser with ForgeKit."
+    },
+    "seo": {
+      "title": "X / Twitter Post Character Counter – ForgeKit",
+      "description": "Check character limits for X (Twitter) posts and threads."
+    }
+  },
+  {
+    "id": "instagram-caption-counter",
+    "name": "Instagram Bio & Caption Counter",
+    "slug": "instagram-caption-counter",
+    "category": "text",
+    "engine": "text",
+    "description": "Measure character count and line breaks for Instagram captions.",
+    "tags": [
+      "word counter",
+      "character count",
+      "writing",
+      "seo"
+    ],
+    "aliases": [
+      "instagram bio & caption counter"
+    ],
+    "icon": "FileText",
+    "popular": false,
+    "config": {
+      "mode": "word-counter",
+      "defaultInput": "Craft concise, readable copy right in your browser with ForgeKit."
+    },
+    "seo": {
+      "title": "Instagram Bio & Caption Counter – ForgeKit",
+      "description": "Measure character count and line breaks for Instagram captions."
+    }
+  },
+  {
+    "id": "meta-description-length-checker",
+    "name": "SEO Meta Description Length Checker",
+    "slug": "meta-description-length-checker",
+    "category": "text",
+    "engine": "text",
+    "description": "Validate 150–160 character SEO meta descriptions in real time.",
+    "tags": [
+      "word counter",
+      "character count",
+      "writing",
+      "seo"
+    ],
+    "aliases": [
+      "seo meta description length checker"
+    ],
+    "icon": "FileText",
+    "popular": false,
+    "config": {
+      "mode": "word-counter",
+      "defaultInput": "Craft concise, readable copy right in your browser with ForgeKit."
+    },
+    "seo": {
+      "title": "SEO Meta Description Length Checker – ForgeKit",
+      "description": "Validate 150–160 character SEO meta descriptions in real time."
+    }
+  },
+  {
+    "id": "seo-title-length-checker",
+    "name": "SEO Title Tag Length Checker",
+    "slug": "seo-title-length-checker",
+    "category": "text",
+    "engine": "text",
+    "description": "Check 50–60 character SEO title tags and word count.",
+    "tags": [
+      "word counter",
+      "character count",
+      "writing",
+      "seo"
+    ],
+    "aliases": [
+      "seo title tag length checker"
+    ],
+    "icon": "FileText",
+    "popular": false,
+    "config": {
+      "mode": "word-counter",
+      "defaultInput": "Craft concise, readable copy right in your browser with ForgeKit."
+    },
+    "seo": {
+      "title": "SEO Title Tag Length Checker – ForgeKit",
+      "description": "Check 50–60 character SEO title tags and word count."
+    }
+  },
+  {
+    "id": "essay-word-counter",
+    "name": "Essay & Blog Word Counter",
+    "slug": "essay-word-counter",
+    "category": "text",
+    "engine": "text",
+    "description": "Track essay word counts, sentences, and reading time privately.",
+    "tags": [
+      "word counter",
+      "character count",
+      "writing",
+      "seo"
+    ],
+    "aliases": [
+      "essay & blog word counter"
+    ],
+    "icon": "FileText",
+    "popular": false,
+    "config": {
+      "mode": "word-counter",
+      "defaultInput": "Craft concise, readable copy right in your browser with ForgeKit."
+    },
+    "seo": {
+      "title": "Essay & Blog Word Counter – ForgeKit",
+      "description": "Track essay word counts, sentences, and reading time privately."
+    }
+  },
+  {
+    "id": "linkedin-post-counter",
+    "name": "LinkedIn Post Character Counter",
+    "slug": "linkedin-post-counter",
+    "category": "text",
+    "engine": "text",
+    "description": "Track LinkedIn post length, paragraphs, and readability stats.",
+    "tags": [
+      "word counter",
+      "character count",
+      "writing",
+      "seo"
+    ],
+    "aliases": [
+      "linkedin post character counter"
+    ],
+    "icon": "FileText",
+    "popular": false,
+    "config": {
+      "mode": "word-counter",
+      "defaultInput": "Craft concise, readable copy right in your browser with ForgeKit."
+    },
+    "seo": {
+      "title": "LinkedIn Post Character Counter – ForgeKit",
+      "description": "Track LinkedIn post length, paragraphs, and readability stats."
+    }
+  },
+  {
+    "id": "youtube-description-counter",
+    "name": "YouTube Description Counter",
+    "slug": "youtube-description-counter",
+    "category": "text",
+    "engine": "text",
+    "description": "Verify character and word counts for YouTube video descriptions.",
+    "tags": [
+      "word counter",
+      "character count",
+      "writing",
+      "seo"
+    ],
+    "aliases": [
+      "youtube description counter"
+    ],
+    "icon": "FileText",
+    "popular": false,
+    "config": {
+      "mode": "word-counter",
+      "defaultInput": "Craft concise, readable copy right in your browser with ForgeKit."
+    },
+    "seo": {
+      "title": "YouTube Description Counter – ForgeKit",
+      "description": "Verify character and word counts for YouTube video descriptions."
+    }
+  },
+  {
+    "id": "sms-character-counter",
+    "name": "SMS Segment Character Counter",
+    "slug": "sms-character-counter",
+    "category": "text",
+    "engine": "text",
+    "description": "Check 160-character SMS message lengths without spaces or line breaks.",
+    "tags": [
+      "word counter",
+      "character count",
+      "writing",
+      "seo"
+    ],
+    "aliases": [
+      "sms segment character counter"
+    ],
+    "icon": "FileText",
+    "popular": false,
+    "config": {
+      "mode": "word-counter",
+      "defaultInput": "Craft concise, readable copy right in your browser with ForgeKit."
+    },
+    "seo": {
+      "title": "SMS Segment Character Counter – ForgeKit",
+      "description": "Check 160-character SMS message lengths without spaces or line breaks."
+    }
+  },
+  {
+    "id": "sort-lines-az",
+    "name": "Sort Lines Alphabetically (A–Z)",
+    "slug": "sort-lines-az",
+    "category": "text",
+    "engine": "text",
+    "description": "Sort Lines Alphabetically (A–Z) cleanly in your browser with customizable trim and empty-line rules.",
+    "tags": [
+      "sort",
+      "dedupe",
+      "lines",
+      "list"
+    ],
+    "aliases": [
+      "sort lines alphabetically (a–z)"
+    ],
+    "icon": "ListFilter",
+    "popular": false,
+    "config": {
+      "mode": "dedupe-sort",
+      "defaultDedupe": false,
+      "defaultSort": "asc",
+      "defaultTrim": true,
+      "defaultRemoveEmpty": true,
+      "defaultInput": "zeta\nalpha\n\nbeta\nalpha\ngamma"
+    },
+    "seo": {
+      "title": "Sort Lines Alphabetically (A–Z) – ForgeKit",
+      "description": "Sort Lines Alphabetically (A–Z) cleanly in your browser with customizable trim and empty-line rules."
+    }
+  },
+  {
+    "id": "sort-lines-za",
+    "name": "Sort Lines Reverse (Z–A)",
+    "slug": "sort-lines-za",
+    "category": "text",
+    "engine": "text",
+    "description": "Sort Lines Reverse (Z–A) cleanly in your browser with customizable trim and empty-line rules.",
+    "tags": [
+      "sort",
+      "dedupe",
+      "lines",
+      "list"
+    ],
+    "aliases": [
+      "sort lines reverse (z–a)"
+    ],
+    "icon": "ListFilter",
+    "popular": false,
+    "config": {
+      "mode": "dedupe-sort",
+      "defaultDedupe": false,
+      "defaultSort": "desc",
+      "defaultTrim": true,
+      "defaultRemoveEmpty": true,
+      "defaultInput": "zeta\nalpha\n\nbeta\nalpha\ngamma"
+    },
+    "seo": {
+      "title": "Sort Lines Reverse (Z–A) – ForgeKit",
+      "description": "Sort Lines Reverse (Z–A) cleanly in your browser with customizable trim and empty-line rules."
+    }
+  },
+  {
+    "id": "remove-empty-lines",
+    "name": "Remove Empty Lines",
+    "slug": "remove-empty-lines",
+    "category": "text",
+    "engine": "text",
+    "description": "Remove Empty Lines cleanly in your browser with customizable trim and empty-line rules.",
+    "tags": [
+      "sort",
+      "dedupe",
+      "lines",
+      "list"
+    ],
+    "aliases": [
+      "remove empty lines"
+    ],
+    "icon": "ListFilter",
+    "popular": false,
+    "config": {
+      "mode": "dedupe-sort",
+      "defaultDedupe": false,
+      "defaultSort": "none",
+      "defaultTrim": true,
+      "defaultRemoveEmpty": true,
+      "defaultInput": "zeta\nalpha\n\nbeta\nalpha\ngamma"
+    },
+    "seo": {
+      "title": "Remove Empty Lines – ForgeKit",
+      "description": "Remove Empty Lines cleanly in your browser with customizable trim and empty-line rules."
+    }
+  },
+  {
+    "id": "trim-lines-tool",
+    "name": "Trim Leading & Trailing Whitespace",
+    "slug": "trim-lines-tool",
+    "category": "text",
+    "engine": "text",
+    "description": "Trim Leading & Trailing Whitespace cleanly in your browser with customizable trim and empty-line rules.",
+    "tags": [
+      "sort",
+      "dedupe",
+      "lines",
+      "list"
+    ],
+    "aliases": [
+      "trim leading & trailing whitespace"
+    ],
+    "icon": "ListFilter",
+    "popular": false,
+    "config": {
+      "mode": "dedupe-sort",
+      "defaultDedupe": false,
+      "defaultSort": "none",
+      "defaultTrim": true,
+      "defaultRemoveEmpty": false,
+      "defaultInput": "zeta\nalpha\n\nbeta\nalpha\ngamma"
+    },
+    "seo": {
+      "title": "Trim Leading & Trailing Whitespace – ForgeKit",
+      "description": "Trim Leading & Trailing Whitespace cleanly in your browser with customizable trim and empty-line rules."
+    }
+  },
+  {
+    "id": "dedupe-preserve-order",
+    "name": "Deduplicate Lines (Preserve Order)",
+    "slug": "dedupe-preserve-order",
+    "category": "text",
+    "engine": "text",
+    "description": "Deduplicate Lines (Preserve Order) cleanly in your browser with customizable trim and empty-line rules.",
+    "tags": [
+      "sort",
+      "dedupe",
+      "lines",
+      "list"
+    ],
+    "aliases": [
+      "deduplicate lines (preserve order)"
+    ],
+    "icon": "ListFilter",
+    "popular": false,
+    "config": {
+      "mode": "dedupe-sort",
+      "defaultDedupe": true,
+      "defaultSort": "none",
+      "defaultTrim": true,
+      "defaultRemoveEmpty": true,
+      "defaultInput": "zeta\nalpha\n\nbeta\nalpha\ngamma"
+    },
+    "seo": {
+      "title": "Deduplicate Lines (Preserve Order) – ForgeKit",
+      "description": "Deduplicate Lines (Preserve Order) cleanly in your browser with customizable trim and empty-line rules."
+    }
+  },
+  {
+    "id": "unique-email-list-cleaner",
+    "name": "Unique Email List Cleaner",
+    "slug": "unique-email-list-cleaner",
+    "category": "text",
+    "engine": "text",
+    "description": "Unique Email List Cleaner cleanly in your browser with customizable trim and empty-line rules.",
+    "tags": [
+      "sort",
+      "dedupe",
+      "lines",
+      "list"
+    ],
+    "aliases": [
+      "unique email list cleaner"
+    ],
+    "icon": "ListFilter",
+    "popular": false,
+    "config": {
+      "mode": "dedupe-sort",
+      "defaultDedupe": true,
+      "defaultSort": "asc",
+      "defaultTrim": true,
+      "defaultRemoveEmpty": true,
+      "defaultInput": "zeta\nalpha\n\nbeta\nalpha\ngamma"
+    },
+    "seo": {
+      "title": "Unique Email List Cleaner – ForgeKit",
+      "description": "Unique Email List Cleaner cleanly in your browser with customizable trim and empty-line rules."
+    }
+  },
+  {
+    "id": "unique-keyword-sorter",
+    "name": "Unique Keyword & Tag Sorter",
+    "slug": "unique-keyword-sorter",
+    "category": "text",
+    "engine": "text",
+    "description": "Unique Keyword & Tag Sorter cleanly in your browser with customizable trim and empty-line rules.",
+    "tags": [
+      "sort",
+      "dedupe",
+      "lines",
+      "list"
+    ],
+    "aliases": [
+      "unique keyword & tag sorter"
+    ],
+    "icon": "ListFilter",
+    "popular": false,
+    "config": {
+      "mode": "dedupe-sort",
+      "defaultDedupe": true,
+      "defaultSort": "asc",
+      "defaultTrim": true,
+      "defaultRemoveEmpty": true,
+      "defaultInput": "zeta\nalpha\n\nbeta\nalpha\ngamma"
+    },
+    "seo": {
+      "title": "Unique Keyword & Tag Sorter – ForgeKit",
+      "description": "Unique Keyword & Tag Sorter cleanly in your browser with customizable trim and empty-line rules."
+    }
+  },
+  {
+    "id": "sort-imports-az",
+    "name": "Sort Import Statements A–Z",
+    "slug": "sort-imports-az",
+    "category": "text",
+    "engine": "text",
+    "description": "Sort Import Statements A–Z cleanly in your browser with customizable trim and empty-line rules.",
+    "tags": [
+      "sort",
+      "dedupe",
+      "lines",
+      "list"
+    ],
+    "aliases": [
+      "sort import statements a–z"
+    ],
+    "icon": "ListFilter",
+    "popular": false,
+    "config": {
+      "mode": "dedupe-sort",
+      "defaultDedupe": true,
+      "defaultSort": "asc",
+      "defaultTrim": true,
+      "defaultRemoveEmpty": true,
+      "defaultInput": "zeta\nalpha\n\nbeta\nalpha\ngamma"
+    },
+    "seo": {
+      "title": "Sort Import Statements A–Z – ForgeKit",
+      "description": "Sort Import Statements A–Z cleanly in your browser with customizable trim and empty-line rules."
+    }
+  },
+  {
+    "id": "unique-url-deduplicator",
+    "name": "Unique URL List Deduplicator",
+    "slug": "unique-url-deduplicator",
+    "category": "text",
+    "engine": "text",
+    "description": "Unique URL List Deduplicator cleanly in your browser with customizable trim and empty-line rules.",
+    "tags": [
+      "sort",
+      "dedupe",
+      "lines",
+      "list"
+    ],
+    "aliases": [
+      "unique url list deduplicator"
+    ],
+    "icon": "ListFilter",
+    "popular": false,
+    "config": {
+      "mode": "dedupe-sort",
+      "defaultDedupe": true,
+      "defaultSort": "asc",
+      "defaultTrim": true,
+      "defaultRemoveEmpty": true,
+      "defaultInput": "zeta\nalpha\n\nbeta\nalpha\ngamma"
+    },
+    "seo": {
+      "title": "Unique URL List Deduplicator – ForgeKit",
+      "description": "Unique URL List Deduplicator cleanly in your browser with customizable trim and empty-line rules."
+    }
+  },
+  {
+    "id": "dedupe-csv-lines",
+    "name": "Dedupe & Sort CSV Lines",
+    "slug": "dedupe-csv-lines",
+    "category": "text",
+    "engine": "text",
+    "description": "Dedupe & Sort CSV Lines cleanly in your browser with customizable trim and empty-line rules.",
+    "tags": [
+      "sort",
+      "dedupe",
+      "lines",
+      "list"
+    ],
+    "aliases": [
+      "dedupe & sort csv lines"
+    ],
+    "icon": "ListFilter",
+    "popular": false,
+    "config": {
+      "mode": "dedupe-sort",
+      "defaultDedupe": true,
+      "defaultSort": "asc",
+      "defaultTrim": true,
+      "defaultRemoveEmpty": true,
+      "defaultInput": "zeta\nalpha\n\nbeta\nalpha\ngamma"
+    },
+    "seo": {
+      "title": "Dedupe & Sort CSV Lines – ForgeKit",
+      "description": "Dedupe & Sort CSV Lines cleanly in your browser with customizable trim and empty-line rules."
+    }
+  },
+  {
+    "id": "compare-code-snippets",
+    "name": "Compare Code Snippets (Diff)",
+    "slug": "compare-code-snippets",
+    "category": "text",
+    "engine": "text",
+    "description": "Compare Code Snippets (Diff) line-by-line with added, removed, and unchanged highlights.",
+    "tags": [
+      "diff",
+      "compare",
+      "text diff"
+    ],
+    "aliases": [
+      "compare code snippets (diff)"
+    ],
+    "icon": "GitCompare",
+    "popular": false,
+    "config": {
+      "mode": "text-diff",
+      "defaultInput": "PORT=3000\nNODE_ENV=development\nDEBUG=true",
+      "defaultSecondaryInput": "PORT=8080\nNODE_ENV=production\nLOG_LEVEL=info"
+    },
+    "seo": {
+      "title": "Compare Code Snippets (Diff) – ForgeKit",
+      "description": "Compare Code Snippets (Diff) line-by-line with added, removed, and unchanged highlights."
+    }
+  },
+  {
+    "id": "compare-json-configs",
+    "name": "Compare JSON Configs (Diff)",
+    "slug": "compare-json-configs",
+    "category": "text",
+    "engine": "text",
+    "description": "Compare JSON Configs (Diff) line-by-line with added, removed, and unchanged highlights.",
+    "tags": [
+      "diff",
+      "compare",
+      "text diff"
+    ],
+    "aliases": [
+      "compare json configs (diff)"
+    ],
+    "icon": "GitCompare",
+    "popular": false,
+    "config": {
+      "mode": "text-diff",
+      "defaultInput": "PORT=3000\nNODE_ENV=development\nDEBUG=true",
+      "defaultSecondaryInput": "PORT=8080\nNODE_ENV=production\nLOG_LEVEL=info"
+    },
+    "seo": {
+      "title": "Compare JSON Configs (Diff) – ForgeKit",
+      "description": "Compare JSON Configs (Diff) line-by-line with added, removed, and unchanged highlights."
+    }
+  },
+  {
+    "id": "compare-env-files",
+    "name": "Compare .env Files (Diff)",
+    "slug": "compare-env-files",
+    "category": "text",
+    "engine": "text",
+    "description": "Compare .env Files (Diff) line-by-line with added, removed, and unchanged highlights.",
+    "tags": [
+      "diff",
+      "compare",
+      "text diff"
+    ],
+    "aliases": [
+      "compare .env files (diff)"
+    ],
+    "icon": "GitCompare",
+    "popular": false,
+    "config": {
+      "mode": "text-diff",
+      "defaultInput": "PORT=3000\nNODE_ENV=development\nDEBUG=true",
+      "defaultSecondaryInput": "PORT=8080\nNODE_ENV=production\nLOG_LEVEL=info"
+    },
+    "seo": {
+      "title": "Compare .env Files (Diff) – ForgeKit",
+      "description": "Compare .env Files (Diff) line-by-line with added, removed, and unchanged highlights."
+    }
+  },
+  {
+    "id": "compare-article-drafts",
+    "name": "Compare Article Drafts (Diff)",
+    "slug": "compare-article-drafts",
+    "category": "text",
+    "engine": "text",
+    "description": "Compare Article Drafts (Diff) line-by-line with added, removed, and unchanged highlights.",
+    "tags": [
+      "diff",
+      "compare",
+      "text diff"
+    ],
+    "aliases": [
+      "compare article drafts (diff)"
+    ],
+    "icon": "GitCompare",
+    "popular": false,
+    "config": {
+      "mode": "text-diff",
+      "defaultInput": "PORT=3000\nNODE_ENV=development\nDEBUG=true",
+      "defaultSecondaryInput": "PORT=8080\nNODE_ENV=production\nLOG_LEVEL=info"
+    },
+    "seo": {
+      "title": "Compare Article Drafts (Diff) – ForgeKit",
+      "description": "Compare Article Drafts (Diff) line-by-line with added, removed, and unchanged highlights."
+    }
+  },
+  {
+    "id": "compare-prompt-versions",
+    "name": "Compare Prompt Versions (Diff)",
+    "slug": "compare-prompt-versions",
+    "category": "text",
+    "engine": "text",
+    "description": "Compare Prompt Versions (Diff) line-by-line with added, removed, and unchanged highlights.",
+    "tags": [
+      "diff",
+      "compare",
+      "text diff"
+    ],
+    "aliases": [
+      "compare prompt versions (diff)"
+    ],
+    "icon": "GitCompare",
+    "popular": false,
+    "config": {
+      "mode": "text-diff",
+      "defaultInput": "PORT=3000\nNODE_ENV=development\nDEBUG=true",
+      "defaultSecondaryInput": "PORT=8080\nNODE_ENV=production\nLOG_LEVEL=info"
+    },
+    "seo": {
+      "title": "Compare Prompt Versions (Diff) – ForgeKit",
+      "description": "Compare Prompt Versions (Diff) line-by-line with added, removed, and unchanged highlights."
+    }
+  },
+  {
+    "id": "compare-csv-lists",
+    "name": "Compare CSV Lists (Diff)",
+    "slug": "compare-csv-lists",
+    "category": "text",
+    "engine": "text",
+    "description": "Compare CSV Lists (Diff) line-by-line with added, removed, and unchanged highlights.",
+    "tags": [
+      "diff",
+      "compare",
+      "text diff"
+    ],
+    "aliases": [
+      "compare csv lists (diff)"
+    ],
+    "icon": "GitCompare",
+    "popular": false,
+    "config": {
+      "mode": "text-diff",
+      "defaultInput": "PORT=3000\nNODE_ENV=development\nDEBUG=true",
+      "defaultSecondaryInput": "PORT=8080\nNODE_ENV=production\nLOG_LEVEL=info"
+    },
+    "seo": {
+      "title": "Compare CSV Lists (Diff) – ForgeKit",
+      "description": "Compare CSV Lists (Diff) line-by-line with added, removed, and unchanged highlights."
+    }
+  },
+  {
+    "id": "find-and-replace-text",
+    "name": "Find & Replace Text",
+    "slug": "find-and-replace-text",
+    "category": "text",
+    "engine": "text",
+    "description": "Find & Replace Text instantaneously using literal or regular expression matching.",
+    "tags": [
+      "find replace",
+      "regex",
+      "text transform"
+    ],
+    "aliases": [
+      "find & replace text"
+    ],
+    "icon": "Type",
+    "popular": false,
+    "config": {
+      "mode": "find-replace",
+      "defaultFind": "",
+      "defaultReplace": "",
+      "defaultUseRegex": false,
+      "defaultCaseInsensitive": false,
+      "defaultInput": "alpha, beta, gamma\n123 test Foo bar"
+    },
+    "seo": {
+      "title": "Find & Replace Text – ForgeKit",
+      "description": "Find & Replace Text instantaneously using literal or regular expression matching."
+    }
+  },
+  {
+    "id": "regex-find-and-replace",
+    "name": "Regex Find & Replace",
+    "slug": "regex-find-and-replace",
+    "category": "text",
+    "engine": "text",
+    "description": "Regex Find & Replace instantaneously using literal or regular expression matching.",
+    "tags": [
+      "find replace",
+      "regex",
+      "text transform"
+    ],
+    "aliases": [
+      "regex find & replace"
+    ],
+    "icon": "Type",
+    "popular": false,
+    "config": {
+      "mode": "find-replace",
+      "defaultFind": "\\d+",
+      "defaultReplace": "#",
+      "defaultUseRegex": true,
+      "defaultCaseInsensitive": false,
+      "defaultInput": "alpha, beta, gamma\n123 test Foo bar"
+    },
+    "seo": {
+      "title": "Regex Find & Replace – ForgeKit",
+      "description": "Regex Find & Replace instantaneously using literal or regular expression matching."
+    }
+  },
+  {
+    "id": "case-insensitive-find-replace",
+    "name": "Case-Insensitive Find & Replace",
+    "slug": "case-insensitive-find-replace",
+    "category": "text",
+    "engine": "text",
+    "description": "Case-Insensitive Find & Replace instantaneously using literal or regular expression matching.",
+    "tags": [
+      "find replace",
+      "regex",
+      "text transform"
+    ],
+    "aliases": [
+      "case-insensitive find & replace"
+    ],
+    "icon": "Type",
+    "popular": false,
+    "config": {
+      "mode": "find-replace",
+      "defaultFind": "foo",
+      "defaultReplace": "bar",
+      "defaultUseRegex": false,
+      "defaultCaseInsensitive": true,
+      "defaultInput": "alpha, beta, gamma\n123 test Foo bar"
+    },
+    "seo": {
+      "title": "Case-Insensitive Find & Replace – ForgeKit",
+      "description": "Case-Insensitive Find & Replace instantaneously using literal or regular expression matching."
+    }
+  },
+  {
+    "id": "comma-to-newline-converter",
+    "name": "Comma to Newline Converter",
+    "slug": "comma-to-newline-converter",
+    "category": "text",
+    "engine": "text",
+    "description": "Comma to Newline Converter instantaneously using literal or regular expression matching.",
+    "tags": [
+      "find replace",
+      "regex",
+      "text transform"
+    ],
+    "aliases": [
+      "comma to newline converter"
+    ],
+    "icon": "Type",
+    "popular": false,
+    "config": {
+      "mode": "find-replace",
+      "defaultFind": ",\\s*",
+      "defaultReplace": "\n",
+      "defaultUseRegex": true,
+      "defaultCaseInsensitive": false,
+      "defaultInput": "alpha, beta, gamma\n123 test Foo bar"
+    },
+    "seo": {
+      "title": "Comma to Newline Converter – ForgeKit",
+      "description": "Comma to Newline Converter instantaneously using literal or regular expression matching."
+    }
+  },
+  {
+    "id": "newline-to-comma-converter",
+    "name": "Newline to Comma Converter",
+    "slug": "newline-to-comma-converter",
+    "category": "text",
+    "engine": "text",
+    "description": "Newline to Comma Converter instantaneously using literal or regular expression matching.",
+    "tags": [
+      "find replace",
+      "regex",
+      "text transform"
+    ],
+    "aliases": [
+      "newline to comma converter"
+    ],
+    "icon": "Type",
+    "popular": false,
+    "config": {
+      "mode": "find-replace",
+      "defaultFind": "\\r?\\n+",
+      "defaultReplace": ", ",
+      "defaultUseRegex": true,
+      "defaultCaseInsensitive": false,
+      "defaultInput": "alpha, beta, gamma\n123 test Foo bar"
+    },
+    "seo": {
+      "title": "Newline to Comma Converter – ForgeKit",
+      "description": "Newline to Comma Converter instantaneously using literal or regular expression matching."
+    }
+  },
+  {
+    "id": "space-to-underscore-replacer",
+    "name": "Space to Underscore Replacer",
+    "slug": "space-to-underscore-replacer",
+    "category": "text",
+    "engine": "text",
+    "description": "Space to Underscore Replacer instantaneously using literal or regular expression matching.",
+    "tags": [
+      "find replace",
+      "regex",
+      "text transform"
+    ],
+    "aliases": [
+      "space to underscore replacer"
+    ],
+    "icon": "Type",
+    "popular": false,
+    "config": {
+      "mode": "find-replace",
+      "defaultFind": " ",
+      "defaultReplace": "_",
+      "defaultUseRegex": false,
+      "defaultCaseInsensitive": false,
+      "defaultInput": "alpha, beta, gamma\n123 test Foo bar"
+    },
+    "seo": {
+      "title": "Space to Underscore Replacer – ForgeKit",
+      "description": "Space to Underscore Replacer instantaneously using literal or regular expression matching."
+    }
+  },
+  {
+    "id": "tab-to-spaces-converter",
+    "name": "Tab to 2 Spaces Converter",
+    "slug": "tab-to-spaces-converter",
+    "category": "text",
+    "engine": "text",
+    "description": "Tab to 2 Spaces Converter instantaneously using literal or regular expression matching.",
+    "tags": [
+      "find replace",
+      "regex",
+      "text transform"
+    ],
+    "aliases": [
+      "tab to 2 spaces converter"
+    ],
+    "icon": "Type",
+    "popular": false,
+    "config": {
+      "mode": "find-replace",
+      "defaultFind": "\\t",
+      "defaultReplace": "  ",
+      "defaultUseRegex": true,
+      "defaultCaseInsensitive": false,
+      "defaultInput": "alpha, beta, gamma\n123 test Foo bar"
+    },
+    "seo": {
+      "title": "Tab to 2 Spaces Converter – ForgeKit",
+      "description": "Tab to 2 Spaces Converter instantaneously using literal or regular expression matching."
+    }
+  },
+  {
+    "id": "strip-digits-from-text",
+    "name": "Strip All Digits from Text",
+    "slug": "strip-digits-from-text",
+    "category": "text",
+    "engine": "text",
+    "description": "Strip All Digits from Text instantaneously using literal or regular expression matching.",
+    "tags": [
+      "find replace",
+      "regex",
+      "text transform"
+    ],
+    "aliases": [
+      "strip all digits from text"
+    ],
+    "icon": "Type",
+    "popular": false,
+    "config": {
+      "mode": "find-replace",
+      "defaultFind": "\\d+",
+      "defaultReplace": "",
+      "defaultUseRegex": true,
+      "defaultCaseInsensitive": false,
+      "defaultInput": "alpha, beta, gamma\n123 test Foo bar"
+    },
+    "seo": {
+      "title": "Strip All Digits from Text – ForgeKit",
+      "description": "Strip All Digits from Text instantaneously using literal or regular expression matching."
+    }
+  },
+  {
+    "id": "strip-punctuation-from-text",
+    "name": "Strip Punctuation from Text",
+    "slug": "strip-punctuation-from-text",
+    "category": "text",
+    "engine": "text",
+    "description": "Strip Punctuation from Text instantaneously using literal or regular expression matching.",
+    "tags": [
+      "find replace",
+      "regex",
+      "text transform"
+    ],
+    "aliases": [
+      "strip punctuation from text"
+    ],
+    "icon": "Type",
+    "popular": false,
+    "config": {
+      "mode": "find-replace",
+      "defaultFind": "[.,!?;:\"'()\\[\\]{}]",
+      "defaultReplace": "",
+      "defaultUseRegex": true,
+      "defaultCaseInsensitive": false,
+      "defaultInput": "alpha, beta, gamma\n123 test Foo bar"
+    },
+    "seo": {
+      "title": "Strip Punctuation from Text – ForgeKit",
+      "description": "Strip Punctuation from Text instantaneously using literal or regular expression matching."
+    }
+  },
+  {
+    "id": "newlines-to-spaces-converter",
+    "name": "Normalize Line Breaks to Spaces",
+    "slug": "newlines-to-spaces-converter",
+    "category": "text",
+    "engine": "text",
+    "description": "Normalize Line Breaks to Spaces instantaneously using literal or regular expression matching.",
+    "tags": [
+      "find replace",
+      "regex",
+      "text transform"
+    ],
+    "aliases": [
+      "normalize line breaks to spaces"
+    ],
+    "icon": "Type",
+    "popular": false,
+    "config": {
+      "mode": "find-replace",
+      "defaultFind": "\\r?\\n+",
+      "defaultReplace": " ",
+      "defaultUseRegex": true,
+      "defaultCaseInsensitive": false,
+      "defaultInput": "alpha, beta, gamma\n123 test Foo bar"
+    },
+    "seo": {
+      "title": "Normalize Line Breaks to Spaces – ForgeKit",
+      "description": "Normalize Line Breaks to Spaces instantaneously using literal or regular expression matching."
+    }
+  },
+  {
+    "id": "line-numbering-tool",
+    "name": "Add Line Numbers to Text",
+    "slug": "line-numbering-tool",
+    "category": "text",
+    "engine": "text",
+    "description": "Add Line Numbers to Text 100% privately in your browser with live stats and one-click copy.",
+    "tags": [
+      "text",
+      "line-numbers",
+      "writing"
+    ],
+    "aliases": [
+      "add line numbers to text"
+    ],
+    "icon": "Type",
+    "popular": false,
+    "config": {
+      "mode": "line-numbers",
+      "defaultInput": "First line\nSecond line\nThird line"
+    },
+    "seo": {
+      "title": "Add Line Numbers to Text – ForgeKit",
+      "description": "Add Line Numbers to Text 100% privately in your browser with live stats and one-click copy."
+    }
+  },
+  {
+    "id": "remove-extra-spaces",
+    "name": "Remove Extra Spaces & Blank Lines",
+    "slug": "remove-extra-spaces",
+    "category": "text",
+    "engine": "text",
+    "description": "Remove Extra Spaces & Blank Lines 100% privately in your browser with live stats and one-click copy.",
+    "tags": [
+      "text",
+      "whitespace-clean",
+      "writing"
+    ],
+    "aliases": [
+      "remove extra spaces & blank lines"
+    ],
+    "icon": "Type",
+    "popular": false,
+    "config": {
+      "mode": "whitespace-clean",
+      "defaultInput": "Too    many    spaces   here.\n\n\n\nClean   output!"
+    },
+    "seo": {
+      "title": "Remove Extra Spaces & Blank Lines – ForgeKit",
+      "description": "Remove Extra Spaces & Blank Lines 100% privately in your browser with live stats and one-click copy."
+    }
+  },
+  {
+    "id": "invisible-character-remover",
+    "name": "Invisible & Zero-Width Character Remover",
+    "slug": "invisible-character-remover",
+    "category": "text",
+    "engine": "text",
+    "description": "Invisible & Zero-Width Character Remover 100% privately in your browser with live stats and one-click copy.",
+    "tags": [
+      "text",
+      "invisible-clean",
+      "writing"
+    ],
+    "aliases": [
+      "invisible & zero-width character remover"
+    ],
+    "icon": "Type",
+    "popular": false,
+    "config": {
+      "mode": "invisible-clean",
+      "defaultInput": "Hello​World﻿!"
+    },
+    "seo": {
+      "title": "Invisible & Zero-Width Character Remover – ForgeKit",
+      "description": "Invisible & Zero-Width Character Remover 100% privately in your browser with live stats and one-click copy."
+    }
+  },
+  {
+    "id": "zero-width-space-cleaner",
+    "name": "Zero-Width Space Detector & Cleaner",
+    "slug": "zero-width-space-cleaner",
+    "category": "text",
+    "engine": "text",
+    "description": "Zero-Width Space Detector & Cleaner 100% privately in your browser with live stats and one-click copy.",
+    "tags": [
+      "text",
+      "invisible-clean",
+      "writing"
+    ],
+    "aliases": [
+      "zero-width space detector & cleaner"
+    ],
+    "icon": "Type",
+    "popular": false,
+    "config": {
+      "mode": "invisible-clean",
+      "defaultInput": "Paste​text‍here"
+    },
+    "seo": {
+      "title": "Zero-Width Space Detector & Cleaner – ForgeKit",
+      "description": "Zero-Width Space Detector & Cleaner 100% privately in your browser with live stats and one-click copy."
+    }
+  },
+  {
+    "id": "text-repeater",
+    "name": "Text Repeater (Repeat N Times)",
+    "slug": "text-repeater",
+    "category": "text",
+    "engine": "text",
+    "description": "Text Repeater (Repeat N Times) 100% privately in your browser with live stats and one-click copy.",
+    "tags": [
+      "text",
+      "text-repeat",
+      "writing"
+    ],
+    "aliases": [
+      "text repeater (repeat n times)"
+    ],
+    "icon": "Type",
+    "popular": false,
+    "config": {
+      "mode": "text-repeat",
+      "defaultRepeatCount": 5,
+      "defaultInput": "ForgeKit!"
+    },
+    "seo": {
+      "title": "Text Repeater (Repeat N Times) – ForgeKit",
+      "description": "Text Repeater (Repeat N Times) 100% privately in your browser with live stats and one-click copy."
+    }
+  },
+  {
+    "id": "repeat-string-10x",
+    "name": "String Multiplier (10× Repeater)",
+    "slug": "repeat-string-10x",
+    "category": "text",
+    "engine": "text",
+    "description": "String Multiplier (10× Repeater) 100% privately in your browser with live stats and one-click copy.",
+    "tags": [
+      "text",
+      "text-repeat",
+      "writing"
+    ],
+    "aliases": [
+      "string multiplier (10× repeater)"
+    ],
+    "icon": "Type",
+    "popular": false,
+    "config": {
+      "mode": "text-repeat",
+      "defaultRepeatCount": 10,
+      "defaultInput": "Sample line"
+    },
+    "seo": {
+      "title": "String Multiplier (10× Repeater) – ForgeKit",
+      "description": "String Multiplier (10× Repeater) 100% privately in your browser with live stats and one-click copy."
+    }
+  },
+  {
+    "id": "csv-to-markdown-table",
+    "name": "CSV to Markdown Table Converter",
+    "slug": "csv-to-markdown-table",
+    "category": "text",
+    "engine": "text",
+    "description": "CSV to Markdown Table Converter 100% privately in your browser with live stats and one-click copy.",
+    "tags": [
+      "text",
+      "csv-to-markdown",
+      "writing"
+    ],
+    "aliases": [
+      "csv to markdown table converter"
+    ],
+    "icon": "Type",
+    "popular": false,
+    "config": {
+      "mode": "csv-to-markdown",
+      "defaultInput": "Tool,Category,Status\nLength Converter,Converters,Live\nEMI Calculator,Calculators,Live"
+    },
+    "seo": {
+      "title": "CSV to Markdown Table Converter – ForgeKit",
+      "description": "CSV to Markdown Table Converter 100% privately in your browser with live stats and one-click copy."
+    }
+  },
+  {
+    "id": "markdown-to-html",
+    "name": "Markdown to HTML Converter",
+    "slug": "markdown-to-html",
+    "category": "text",
+    "engine": "text",
+    "description": "Markdown to HTML Converter 100% privately in your browser with live stats and one-click copy.",
+    "tags": [
+      "text",
+      "markdown-html",
+      "writing"
+    ],
+    "aliases": [
+      "markdown to html converter"
+    ],
+    "icon": "Type",
+    "popular": false,
+    "config": {
+      "mode": "markdown-html",
+      "defaultInput": "# ForgeKit\n\nBuild **fast** utilities in `TypeScript`.\n\n- Zero backend\n- Liquid Glass UI"
+    },
+    "seo": {
+      "title": "Markdown to HTML Converter – ForgeKit",
+      "description": "Markdown to HTML Converter 100% privately in your browser with live stats and one-click copy."
+    }
+  },
+  {
+    "id": "strip-html-tags",
+    "name": "Strip HTML Tags (HTML to Plain Text)",
+    "slug": "strip-html-tags",
+    "category": "text",
+    "engine": "text",
+    "description": "Strip HTML Tags (HTML to Plain Text) 100% privately in your browser with live stats and one-click copy.",
+    "tags": [
+      "text",
+      "strip-html",
+      "writing"
+    ],
+    "aliases": [
+      "strip html tags (html to plain text)"
+    ],
+    "icon": "Type",
+    "popular": false,
+    "config": {
+      "mode": "strip-html",
+      "defaultInput": "<h1>Hello</h1><p>Welcome to <strong>ForgeKit</strong> &amp; browser tools.</p>"
+    },
+    "seo": {
+      "title": "Strip HTML Tags (HTML to Plain Text) – ForgeKit",
+      "description": "Strip HTML Tags (HTML to Plain Text) 100% privately in your browser with live stats and one-click copy."
+    }
+  },
+  {
+    "id": "extract-emails-from-text",
+    "name": "Extract Email Addresses from Text",
+    "slug": "extract-emails-from-text",
+    "category": "text",
+    "engine": "text",
+    "description": "Extract Email Addresses from Text 100% privately in your browser with live stats and one-click copy.",
+    "tags": [
+      "text",
+      "extract",
+      "writing"
+    ],
+    "aliases": [
+      "extract email addresses from text"
+    ],
+    "icon": "Type",
+    "popular": false,
+    "config": {
+      "mode": "extract",
+      "defaultExtractKind": "emails",
+      "defaultInput": "Contact hello@forgekit.dev or support@example.org for info."
+    },
+    "seo": {
+      "title": "Extract Email Addresses from Text – ForgeKit",
+      "description": "Extract Email Addresses from Text 100% privately in your browser with live stats and one-click copy."
+    }
+  },
+  {
+    "id": "extract-urls-from-text",
+    "name": "Extract URLs / Links from Text",
+    "slug": "extract-urls-from-text",
+    "category": "text",
+    "engine": "text",
+    "description": "Extract URLs / Links from Text 100% privately in your browser with live stats and one-click copy.",
+    "tags": [
+      "text",
+      "extract",
+      "writing"
+    ],
+    "aliases": [
+      "extract urls / links from text"
+    ],
+    "icon": "Type",
+    "popular": false,
+    "config": {
+      "mode": "extract",
+      "defaultExtractKind": "urls",
+      "defaultInput": "Visit https://forgekit.dev and https://vercel.com for docs."
+    },
+    "seo": {
+      "title": "Extract URLs / Links from Text – ForgeKit",
+      "description": "Extract URLs / Links from Text 100% privately in your browser with live stats and one-click copy."
+    }
+  },
+  {
+    "id": "extract-numbers-from-text",
+    "name": "Extract Numbers from Text",
+    "slug": "extract-numbers-from-text",
+    "category": "text",
+    "engine": "text",
+    "description": "Extract Numbers from Text 100% privately in your browser with live stats and one-click copy.",
+    "tags": [
+      "text",
+      "extract",
+      "writing"
+    ],
+    "aliases": [
+      "extract numbers from text"
+    ],
+    "icon": "Type",
+    "popular": false,
+    "config": {
+      "mode": "extract",
+      "defaultExtractKind": "numbers",
+      "defaultInput": "Order #4021 total $129.50 with 3 items and -5 discount."
+    },
+    "seo": {
+      "title": "Extract Numbers from Text – ForgeKit",
+      "description": "Extract Numbers from Text 100% privately in your browser with live stats and one-click copy."
+    }
+  },
+  {
+    "id": "reverse-text-characters",
+    "name": "Reverse Text (Characters)",
+    "slug": "reverse-text-characters",
+    "category": "text",
+    "engine": "text",
+    "description": "Reverse Text (Characters) 100% privately in your browser with live stats and one-click copy.",
+    "tags": [
+      "text",
+      "reverse",
+      "writing"
+    ],
+    "aliases": [
+      "reverse text (characters)"
+    ],
+    "icon": "Type",
+    "popular": false,
+    "config": {
+      "mode": "reverse",
+      "defaultReverseBy": "chars",
+      "defaultInput": "ForgeKit"
+    },
+    "seo": {
+      "title": "Reverse Text (Characters) – ForgeKit",
+      "description": "Reverse Text (Characters) 100% privately in your browser with live stats and one-click copy."
+    }
+  },
+  {
+    "id": "reverse-word-order",
+    "name": "Reverse Word Order",
+    "slug": "reverse-word-order",
+    "category": "text",
+    "engine": "text",
+    "description": "Reverse Word Order 100% privately in your browser with live stats and one-click copy.",
+    "tags": [
+      "text",
+      "reverse",
+      "writing"
+    ],
+    "aliases": [
+      "reverse word order"
+    ],
+    "icon": "Type",
+    "popular": false,
+    "config": {
+      "mode": "reverse",
+      "defaultReverseBy": "words",
+      "defaultInput": "forged in your browser"
+    },
+    "seo": {
+      "title": "Reverse Word Order – ForgeKit",
+      "description": "Reverse Word Order 100% privately in your browser with live stats and one-click copy."
+    }
+  },
+  {
+    "id": "reverse-lines-order",
+    "name": "Reverse Line Order",
+    "slug": "reverse-lines-order",
+    "category": "text",
+    "engine": "text",
+    "description": "Reverse Line Order 100% privately in your browser with live stats and one-click copy.",
+    "tags": [
+      "text",
+      "reverse",
+      "writing"
+    ],
+    "aliases": [
+      "reverse line order"
+    ],
+    "icon": "Type",
+    "popular": false,
+    "config": {
+      "mode": "reverse",
+      "defaultReverseBy": "lines",
+      "defaultInput": "Line 1\nLine 2\nLine 3"
+    },
+    "seo": {
+      "title": "Reverse Line Order – ForgeKit",
+      "description": "Reverse Line Order 100% privately in your browser with live stats and one-click copy."
+    }
+  },
+  {
+    "id": "palindrome-checker",
+    "name": "Palindrome Checker",
+    "slug": "palindrome-checker",
+    "category": "text",
+    "engine": "text",
+    "description": "Palindrome Checker 100% privately in your browser with live stats and one-click copy.",
+    "tags": [
+      "text",
+      "palindrome",
+      "writing"
+    ],
+    "aliases": [
+      "palindrome checker"
+    ],
+    "icon": "Type",
+    "popular": false,
+    "config": {
+      "mode": "palindrome",
+      "defaultInput": "A man, a plan, a canal: Panama!"
+    },
+    "seo": {
+      "title": "Palindrome Checker – ForgeKit",
+      "description": "Palindrome Checker 100% privately in your browser with live stats and one-click copy."
+    }
+  },
+  {
+    "id": "lorem-ipsum-paragraphs",
+    "name": "Lorem Ipsum Generator (Paragraphs)",
+    "slug": "lorem-ipsum-paragraphs",
+    "category": "text",
+    "engine": "text",
+    "description": "Lorem Ipsum Generator (Paragraphs) 100% privately in your browser with live stats and one-click copy.",
+    "tags": [
+      "text",
+      "lorem-ipsum",
+      "writing"
+    ],
+    "aliases": [
+      "lorem ipsum generator (paragraphs)"
+    ],
+    "icon": "Type",
+    "popular": false,
+    "config": {
+      "mode": "lorem-ipsum",
+      "defaultLoremUnit": "paragraphs",
+      "defaultLoremCount": 3
+    },
+    "seo": {
+      "title": "Lorem Ipsum Generator (Paragraphs) – ForgeKit",
+      "description": "Lorem Ipsum Generator (Paragraphs) 100% privately in your browser with live stats and one-click copy."
+    }
+  },
+  {
+    "id": "lorem-ipsum-words",
+    "name": "Lorem Ipsum Generator (Words)",
+    "slug": "lorem-ipsum-words",
+    "category": "text",
+    "engine": "text",
+    "description": "Lorem Ipsum Generator (Words) 100% privately in your browser with live stats and one-click copy.",
+    "tags": [
+      "text",
+      "lorem-ipsum",
+      "writing"
+    ],
+    "aliases": [
+      "lorem ipsum generator (words)"
+    ],
+    "icon": "Type",
+    "popular": false,
+    "config": {
+      "mode": "lorem-ipsum",
+      "defaultLoremUnit": "words",
+      "defaultLoremCount": 50
+    },
+    "seo": {
+      "title": "Lorem Ipsum Generator (Words) – ForgeKit",
+      "description": "Lorem Ipsum Generator (Words) 100% privately in your browser with live stats and one-click copy."
+    }
+  },
+  {
+    "id": "lorem-ipsum-sentences",
+    "name": "Lorem Ipsum Generator (Sentences)",
+    "slug": "lorem-ipsum-sentences",
+    "category": "text",
+    "engine": "text",
+    "description": "Lorem Ipsum Generator (Sentences) 100% privately in your browser with live stats and one-click copy.",
+    "tags": [
+      "text",
+      "lorem-ipsum",
+      "writing"
+    ],
+    "aliases": [
+      "lorem ipsum generator (sentences)"
+    ],
+    "icon": "Type",
+    "popular": false,
+    "config": {
+      "mode": "lorem-ipsum",
+      "defaultLoremUnit": "sentences",
+      "defaultLoremCount": 5
+    },
+    "seo": {
+      "title": "Lorem Ipsum Generator (Sentences) – ForgeKit",
+      "description": "Lorem Ipsum Generator (Sentences) 100% privately in your browser with live stats and one-click copy."
+    }
+  },
+  {
+    "id": "underscore-slug-generator",
+    "name": "Underscore Slug Generator",
+    "slug": "underscore-slug-generator",
+    "category": "text",
+    "engine": "text",
+    "description": "Underscore Slug Generator 100% privately in your browser with live stats and one-click copy.",
+    "tags": [
+      "text",
+      "slugify",
+      "writing"
+    ],
+    "aliases": [
+      "underscore slug generator"
+    ],
+    "icon": "Type",
+    "popular": false,
+    "config": {
+      "mode": "slugify",
+      "defaultSeparator": "_",
+      "defaultInput": "My Python Module Name"
+    },
+    "seo": {
+      "title": "Underscore Slug Generator – ForgeKit",
+      "description": "Underscore Slug Generator 100% privately in your browser with live stats and one-click copy."
+    }
+  },
+  {
+    "id": "url-permalink-slugifier",
+    "name": "URL Permalink Slugifier",
+    "slug": "url-permalink-slugifier",
+    "category": "text",
+    "engine": "text",
+    "description": "URL Permalink Slugifier 100% privately in your browser with live stats and one-click copy.",
+    "tags": [
+      "text",
+      "slugify",
+      "writing"
+    ],
+    "aliases": [
+      "url permalink slugifier"
+    ],
+    "icon": "Type",
+    "popular": false,
+    "config": {
+      "mode": "slugify",
+      "defaultSeparator": "-",
+      "defaultInput": "10 Tips for Faster Web Apps in 2026"
+    },
+    "seo": {
+      "title": "URL Permalink Slugifier – ForgeKit",
+      "description": "URL Permalink Slugifier 100% privately in your browser with live stats and one-click copy."
+    }
+  },
+  {
+    "id": "clean-pasted-pdf-text",
+    "name": "Clean Pasted PDF Text Whitespace",
+    "slug": "clean-pasted-pdf-text",
+    "category": "text",
+    "engine": "text",
+    "description": "Clean Pasted PDF Text Whitespace 100% privately in your browser with live stats and one-click copy.",
+    "tags": [
+      "text",
+      "whitespace-clean",
+      "writing"
+    ],
+    "aliases": [
+      "clean pasted pdf text whitespace"
+    ],
+    "icon": "Type",
+    "popular": false,
+    "config": {
+      "mode": "whitespace-clean",
+      "defaultInput": "Line   with   extra   spaces\n\n\n\nand gaps."
+    },
+    "seo": {
+      "title": "Clean Pasted PDF Text Whitespace – ForgeKit",
+      "description": "Clean Pasted PDF Text Whitespace 100% privately in your browser with live stats and one-click copy."
+    }
+  },
+  {
+    "id": "number-prompt-steps",
+    "name": "Prefix Numbers to Prompt Steps",
+    "slug": "number-prompt-steps",
+    "category": "text",
+    "engine": "text",
+    "description": "Prefix Numbers to Prompt Steps 100% privately in your browser with live stats and one-click copy.",
+    "tags": [
+      "text",
+      "line-numbers",
+      "writing"
+    ],
+    "aliases": [
+      "prefix numbers to prompt steps"
+    ],
+    "icon": "Type",
+    "popular": false,
+    "config": {
+      "mode": "line-numbers",
+      "defaultInput": "Analyze requirements\nImplement logic\nRun Vitest suite"
+    },
+    "seo": {
+      "title": "Prefix Numbers to Prompt Steps – ForgeKit",
+      "description": "Prefix Numbers to Prompt Steps 100% privately in your browser with live stats and one-click copy."
+    }
+  },
+  {
+    "id": "markdown-list-to-html",
+    "name": "Markdown List to HTML Converter",
+    "slug": "markdown-list-to-html",
+    "category": "text",
+    "engine": "text",
+    "description": "Markdown List to HTML Converter 100% privately in your browser with live stats and one-click copy.",
+    "tags": [
+      "text",
+      "markdown-html",
+      "writing"
+    ],
+    "aliases": [
+      "markdown list to html converter"
+    ],
+    "icon": "Type",
+    "popular": false,
+    "config": {
+      "mode": "markdown-html",
+      "defaultInput": "- Item One\n- Item Two\n- Item Three"
+    },
+    "seo": {
+      "title": "Markdown List to HTML Converter – ForgeKit",
+      "description": "Markdown List to HTML Converter 100% privately in your browser with live stats and one-click copy."
+    }
+  },
+  {
+    "id": "clean-ai-invisible-chars",
+    "name": "Clean AI Chat Invisible Characters",
+    "slug": "clean-ai-invisible-chars",
+    "category": "text",
+    "engine": "text",
+    "description": "Clean AI Chat Invisible Characters 100% privately in your browser with live stats and one-click copy.",
+    "tags": [
+      "text",
+      "invisible-clean",
+      "writing"
+    ],
+    "aliases": [
+      "clean ai chat invisible characters"
+    ],
+    "icon": "Type",
+    "popular": false,
+    "config": {
+      "mode": "invisible-clean",
+      "defaultInput": "Copy​paste‌text"
+    },
+    "seo": {
+      "title": "Clean AI Chat Invisible Characters – ForgeKit",
+      "description": "Clean AI Chat Invisible Characters 100% privately in your browser with live stats and one-click copy."
+    }
+  },
+  {
+    "id": "github-markdown-table-generator",
+    "name": "TSV/CSV Table to GitHub Markdown",
+    "slug": "github-markdown-table-generator",
+    "category": "text",
+    "engine": "text",
+    "description": "TSV/CSV Table to GitHub Markdown 100% privately in your browser with live stats and one-click copy.",
+    "tags": [
+      "text",
+      "csv-to-markdown",
+      "writing"
+    ],
+    "aliases": [
+      "tsv/csv table to github markdown"
+    ],
+    "icon": "Type",
+    "popular": false,
+    "config": {
+      "mode": "csv-to-markdown",
+      "defaultInput": "Name,Role,Type\nConversion,Engine,Lazy\nFormula,Engine,Lazy"
+    },
+    "seo": {
+      "title": "TSV/CSV Table to GitHub Markdown – ForgeKit",
+      "description": "TSV/CSV Table to GitHub Markdown 100% privately in your browser with live stats and one-click copy."
+    }
+  },
+  {
+    "id": "extract-numeric-ids",
+    "name": "Extract Phone & Numeric IDs",
+    "slug": "extract-numeric-ids",
+    "category": "text",
+    "engine": "text",
+    "description": "Extract Phone & Numeric IDs 100% privately in your browser with live stats and one-click copy.",
+    "tags": [
+      "text",
+      "extract",
+      "writing"
+    ],
+    "aliases": [
+      "extract phone & numeric ids"
+    ],
+    "icon": "Type",
+    "popular": false,
+    "config": {
+      "mode": "extract",
+      "defaultExtractKind": "numbers",
+      "defaultInput": "IDs: 1001, 1042, 2099"
+    },
+    "seo": {
+      "title": "Extract Phone & Numeric IDs – ForgeKit",
+      "description": "Extract Phone & Numeric IDs 100% privately in your browser with live stats and one-click copy."
+    }
+  },
+  {
+    "id": "blog-post-slug-converter",
+    "name": "Blog Post Slug Converter",
+    "slug": "blog-post-slug-converter",
+    "category": "text",
+    "engine": "text",
+    "description": "Blog Post Slug Converter 100% privately in your browser with live stats and one-click copy.",
+    "tags": [
+      "text",
+      "slugify",
+      "writing"
+    ],
+    "aliases": [
+      "blog post slug converter"
+    ],
+    "icon": "Type",
+    "popular": false,
+    "config": {
+      "mode": "slugify",
+      "defaultSeparator": "-",
+      "defaultInput": "Getting Started with Liquid Glass CSS"
+    },
+    "seo": {
+      "title": "Blog Post Slug Converter – ForgeKit",
+      "description": "Blog Post Slug Converter 100% privately in your browser with live stats and one-click copy."
+    }
+  },
+  {
+    "id": "sql-result-to-markdown",
+    "name": "SQL Table Header to Markdown",
+    "slug": "sql-result-to-markdown",
+    "category": "text",
+    "engine": "text",
+    "description": "SQL Table Header to Markdown 100% privately in your browser with live stats and one-click copy.",
+    "tags": [
+      "text",
+      "csv-to-markdown",
+      "writing"
+    ],
+    "aliases": [
+      "sql table header to markdown"
+    ],
+    "icon": "Type",
+    "popular": false,
+    "config": {
+      "mode": "csv-to-markdown",
+      "defaultInput": "id,username,plan\n1,asha,pro\n2,dev,free"
+    },
+    "seo": {
+      "title": "SQL Table Header to Markdown – ForgeKit",
+      "description": "SQL Table Header to Markdown 100% privately in your browser with live stats and one-click copy."
+    }
+  },
+  {
+    "id": "html-to-plain-text",
+    "name": "HTML Email Body to Plain Text",
+    "slug": "html-to-plain-text",
+    "category": "text",
+    "engine": "text",
+    "description": "HTML Email Body to Plain Text 100% privately in your browser with live stats and one-click copy.",
+    "tags": [
+      "text",
+      "strip-html",
+      "writing"
+    ],
+    "aliases": [
+      "html email body to plain text"
+    ],
+    "icon": "Type",
+    "popular": false,
+    "config": {
+      "mode": "strip-html",
+      "defaultInput": "<div>Hi there, <a href=\"#\">click here</a>!</div>"
+    },
+    "seo": {
+      "title": "HTML Email Body to Plain Text – ForgeKit",
+      "description": "HTML Email Body to Plain Text 100% privately in your browser with live stats and one-click copy."
+    }
+  },
+  {
+    "id": "lorem-ipsum-100-words",
+    "name": "Generate 100 Lorem Ipsum Words",
+    "slug": "lorem-ipsum-100-words",
+    "category": "text",
+    "engine": "text",
+    "description": "Generate 100 Lorem Ipsum Words 100% privately in your browser with live stats and one-click copy.",
+    "tags": [
+      "text",
+      "lorem-ipsum",
+      "writing"
+    ],
+    "aliases": [
+      "generate 100 lorem ipsum words"
+    ],
+    "icon": "Type",
+    "popular": false,
+    "config": {
+      "mode": "lorem-ipsum",
+      "defaultLoremUnit": "words",
+      "defaultLoremCount": 100
+    },
+    "seo": {
+      "title": "Generate 100 Lorem Ipsum Words – ForgeKit",
+      "description": "Generate 100 Lorem Ipsum Words 100% privately in your browser with live stats and one-click copy."
+    }
+  },
+  {
+    "id": "lorem-ipsum-5-paragraphs",
+    "name": "Generate 5 Lorem Ipsum Paragraphs",
+    "slug": "lorem-ipsum-5-paragraphs",
+    "category": "text",
+    "engine": "text",
+    "description": "Generate 5 Lorem Ipsum Paragraphs 100% privately in your browser with live stats and one-click copy.",
+    "tags": [
+      "text",
+      "lorem-ipsum",
+      "writing"
+    ],
+    "aliases": [
+      "generate 5 lorem ipsum paragraphs"
+    ],
+    "icon": "Type",
+    "popular": false,
+    "config": {
+      "mode": "lorem-ipsum",
+      "defaultLoremUnit": "paragraphs",
+      "defaultLoremCount": 5
+    },
+    "seo": {
+      "title": "Generate 5 Lorem Ipsum Paragraphs – ForgeKit",
+      "description": "Generate 5 Lorem Ipsum Paragraphs 100% privately in your browser with live stats and one-click copy."
+    }
+  },
+  {
+    "id": "mirror-string-backwards",
+    "name": "Mirror String Backwards",
+    "slug": "mirror-string-backwards",
+    "category": "text",
+    "engine": "text",
+    "description": "Mirror String Backwards 100% privately in your browser with live stats and one-click copy.",
+    "tags": [
+      "text",
+      "reverse",
+      "writing"
+    ],
+    "aliases": [
+      "mirror string backwards"
+    ],
+    "icon": "Type",
+    "popular": false,
+    "config": {
+      "mode": "reverse",
+      "defaultReverseBy": "chars",
+      "defaultInput": "mirror text"
+    },
+    "seo": {
+      "title": "Mirror String Backwards – ForgeKit",
+      "description": "Mirror String Backwards 100% privately in your browser with live stats and one-click copy."
+    }
+  },
+  {
+    "id": "sort-shopping-list",
+    "name": "Sort Shopping List Alphabetically",
+    "slug": "sort-shopping-list",
+    "category": "text",
+    "engine": "text",
+    "description": "Sort Shopping List Alphabetically 100% privately in your browser with live stats and one-click copy.",
+    "tags": [
+      "text",
+      "dedupe-sort",
+      "writing"
+    ],
+    "aliases": [
+      "sort shopping list alphabetically"
+    ],
+    "icon": "Type",
+    "popular": false,
+    "config": {
+      "mode": "dedupe-sort",
+      "defaultDedupe": true,
+      "defaultSort": "asc",
+      "defaultInput": "milk\neggs\nbread\nmilk\napples"
+    },
+    "seo": {
+      "title": "Sort Shopping List Alphabetically – ForgeKit",
+      "description": "Sort Shopping List Alphabetically 100% privately in your browser with live stats and one-click copy."
+    }
+  },
+  {
+    "id": "normalize-log-whitespace",
+    "name": "Normalize Whitespace in JSON/Logs",
+    "slug": "normalize-log-whitespace",
+    "category": "text",
+    "engine": "text",
+    "description": "Normalize Whitespace in JSON/Logs 100% privately in your browser with live stats and one-click copy.",
+    "tags": [
+      "text",
+      "whitespace-clean",
+      "writing"
+    ],
+    "aliases": [
+      "normalize whitespace in json/logs"
+    ],
+    "icon": "Type",
+    "popular": false,
+    "config": {
+      "mode": "whitespace-clean",
+      "defaultInput": "INFO    2026-12-12    Service   Started"
+    },
+    "seo": {
+      "title": "Normalize Whitespace in JSON/Logs – ForgeKit",
+      "description": "Normalize Whitespace in JSON/Logs 100% privately in your browser with live stats and one-click copy."
+    }
+  },
+  {
+    "id": "repeat-test-payload-20x",
+    "name": "Repeat Test Payload 20x",
+    "slug": "repeat-test-payload-20x",
+    "category": "text",
+    "engine": "text",
+    "description": "Repeat Test Payload 20x 100% privately in your browser with live stats and one-click copy.",
+    "tags": [
+      "text",
+      "text-repeat",
+      "writing"
+    ],
+    "aliases": [
+      "repeat test payload 20x"
+    ],
+    "icon": "Type",
+    "popular": false,
+    "config": {
+      "mode": "text-repeat",
+      "defaultRepeatCount": 20,
+      "defaultInput": "test_payload_row"
+    },
+    "seo": {
+      "title": "Repeat Test Payload 20x – ForgeKit",
+      "description": "Repeat Test Payload 20x 100% privately in your browser with live stats and one-click copy."
+    }
+  },
+  {
+    "id": "extract-web-links",
+    "name": "Extract All Web Links",
+    "slug": "extract-web-links",
+    "category": "text",
+    "engine": "text",
+    "description": "Extract All Web Links 100% privately in your browser with live stats and one-click copy.",
+    "tags": [
+      "text",
+      "extract",
+      "writing"
+    ],
+    "aliases": [
+      "extract all web links"
+    ],
+    "icon": "Type",
+    "popular": false,
+    "config": {
+      "mode": "extract",
+      "defaultExtractKind": "urls",
+      "defaultInput": "Docs: https://vite.dev and https://react.dev"
+    },
+    "seo": {
+      "title": "Extract All Web Links – ForgeKit",
+      "description": "Extract All Web Links 100% privately in your browser with live stats and one-click copy."
+    }
+  },
+  {
+    "id": "number-code-lines",
+    "name": "Number Lines in Code Snippet",
+    "slug": "number-code-lines",
+    "category": "text",
+    "engine": "text",
+    "description": "Number Lines in Code Snippet 100% privately in your browser with live stats and one-click copy.",
+    "tags": [
+      "text",
+      "line-numbers",
+      "writing"
+    ],
+    "aliases": [
+      "number lines in code snippet"
+    ],
+    "icon": "Type",
+    "popular": false,
+    "config": {
+      "mode": "line-numbers",
+      "defaultInput": "const a = 1;\nconst b = 2;\nconsole.log(a + b);"
+    },
+    "seo": {
+      "title": "Number Lines in Code Snippet – ForgeKit",
+      "description": "Number Lines in Code Snippet 100% privately in your browser with live stats and one-click copy."
+    }
+  }
+]
