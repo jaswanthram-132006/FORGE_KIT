@@ -24,10 +24,10 @@ function buildDefaults(fields: FormulaFieldConfig[]): FormulaInputs {
 }
 
 const ACCENT_RING: Record<NonNullable<FormulaMetricCard['accent']>, string> = {
-  cyan: 'text-cyan-700 dark:text-cyan-300',
-  purple: 'text-purple-700 dark:text-purple-300',
-  pink: 'text-pink-700 dark:text-pink-300',
-  emerald: 'text-emerald-700 dark:text-emerald-300',
+  cyan: 'fk-text-accent',
+  purple: 'fk-text-primary',
+  pink: 'fk-text-secondary',
+  emerald: 'text-emerald-700 dark:text-[#39FF14]',
   amber: 'text-amber-700 dark:text-amber-300'
 };
 
@@ -132,11 +132,11 @@ export function FormulaEngine({ tool }: FormulaEngineProps) {
         {/* Top Action Bar */}
         <div className="flex flex-wrap items-center justify-between gap-3">
           <div className="flex flex-wrap items-center gap-2">
-            <span className="glass-pill px-3 py-1 text-xs font-semibold text-purple-700 dark:text-purple-300">
+            <span className="glass-pill fk-active-surface px-3 py-1 text-xs font-semibold">
               FORMULA ENGINE · {config.formula.toUpperCase()}
             </span>
             {result.badgeText && (
-              <span className="glass-pill fk-gradient-border-active px-3 py-1 text-xs font-semibold text-slate-900 dark:text-white">
+              <span className="fk-badge-secondary px-3 py-1 text-xs font-semibold">
                 {result.badgeText}
               </span>
             )}
@@ -146,12 +146,12 @@ export function FormulaEngine({ tool }: FormulaEngineProps) {
             <button
               type="button"
               onClick={handleCopySummary}
-              className="glass-pill px-3 py-1.5 inline-flex items-center gap-1.5 text-xs font-semibold text-slate-800 dark:text-slate-100"
+              className="fk-btn-primary px-3.5 py-1.5 inline-flex items-center gap-1.5 text-xs"
             >
               {copiedSummary ? (
-                <Check className="w-3.5 h-3.5 text-emerald-500" />
+                <Check className="w-3.5 h-3.5" />
               ) : (
-                <Copy className="w-3.5 h-3.5 text-cyan-600 dark:text-cyan-300" />
+                <Copy className="w-3.5 h-3.5" />
               )}
               <span>{copiedSummary ? 'Copied' : 'Copy Summary'}</span>
             </button>
@@ -159,7 +159,7 @@ export function FormulaEngine({ tool }: FormulaEngineProps) {
             <button
               type="button"
               onClick={handleReset}
-              className="glass-pill px-3 py-1.5 inline-flex items-center gap-1.5 text-xs font-medium text-slate-800 dark:text-slate-100"
+              className="glass-pill px-3 py-1.5 inline-flex items-center gap-1.5 text-xs font-medium fk-text-primary"
             >
               <RotateCcw className="w-3.5 h-3.5" />
               <span>Reset</span>
@@ -168,9 +168,9 @@ export function FormulaEngine({ tool }: FormulaEngineProps) {
             <button
               type="button"
               onClick={handleShareUrl}
-              className="glass-pill px-3 py-1.5 inline-flex items-center gap-1.5 text-xs font-semibold text-cyan-700 dark:text-cyan-300"
+              className="glass-pill px-3 py-1.5 inline-flex items-center gap-1.5 text-xs font-semibold fk-text-accent"
             >
-              <Share2 className="w-3.5 h-3.5" />
+              <Share2 className="w-3.5 h-3.5 fk-icon-accent" />
               <span>Share URL</span>
             </button>
           </div>
@@ -187,7 +187,7 @@ export function FormulaEngine({ tool }: FormulaEngineProps) {
               if (field.type === 'toggle' && field.options) {
                 return (
                   <div key={field.id} className="space-y-1.5">
-                    <span className="block text-xs font-semibold uppercase tracking-wider text-slate-600 dark:text-slate-400">
+                    <span className="block text-xs font-semibold uppercase tracking-wider fk-text-muted">
                       {field.label}
                     </span>
                     <div className="glass-pill p-1 grid grid-cols-2 gap-1">
@@ -200,8 +200,8 @@ export function FormulaEngine({ tool }: FormulaEngineProps) {
                             onClick={() => updateField(field.id, opt.value)}
                             className={`px-3 py-2 rounded-full text-xs font-semibold transition-all duration-200 ${
                               active
-                                ? 'fk-gradient-border-active border text-slate-900 dark:text-white'
-                                : 'text-slate-700 dark:text-slate-300 hover:text-slate-900 dark:hover:text-white'
+                                ? 'fk-active-surface border'
+                                : 'fk-text-secondary hover:fk-text-primary'
                             }`}
                           >
                             {opt.label}
@@ -218,7 +218,7 @@ export function FormulaEngine({ tool }: FormulaEngineProps) {
                   <div key={field.id} className="space-y-1.5">
                     <label
                       htmlFor={`fk-field-${field.id}`}
-                      className="block text-xs font-semibold uppercase tracking-wider text-slate-600 dark:text-slate-400"
+                      className="block text-xs font-semibold uppercase tracking-wider fk-text-muted"
                     >
                       {field.label}
                     </label>
@@ -232,7 +232,7 @@ export function FormulaEngine({ tool }: FormulaEngineProps) {
                         <option
                           key={opt.value}
                           value={opt.value}
-                          className="bg-slate-900 text-white"
+                          className="fk-select-option"
                         >
                           {opt.label}
                         </option>
@@ -247,12 +247,12 @@ export function FormulaEngine({ tool }: FormulaEngineProps) {
                   <div className="flex items-center justify-between gap-2">
                     <label
                       htmlFor={`fk-field-${field.id}`}
-                      className="text-xs font-semibold uppercase tracking-wider text-slate-600 dark:text-slate-400"
+                      className="text-xs font-semibold uppercase tracking-wider fk-text-muted"
                     >
                       {field.label}
                     </label>
                     {error && (
-                      <span className="text-[11px] font-medium text-rose-500 dark:text-rose-400">
+                      <span className="text-[11px] font-medium text-rose-600 dark:text-rose-400">
                         {error}
                       </span>
                     )}
@@ -260,7 +260,7 @@ export function FormulaEngine({ tool }: FormulaEngineProps) {
 
                   <div className="glass-input flex items-center gap-2 px-3.5 py-2.5">
                     {field.prefix && (
-                      <span className="text-sm font-semibold text-slate-600 dark:text-slate-300 shrink-0">
+                      <span className="text-sm font-semibold fk-text-secondary shrink-0">
                         {field.prefix}
                       </span>
                     )}
@@ -272,10 +272,10 @@ export function FormulaEngine({ tool }: FormulaEngineProps) {
                       step={field.step ?? 'any'}
                       value={String(value)}
                       onChange={(e) => updateField(field.id, e.target.value)}
-                      className="w-full bg-transparent text-base font-display font-bold text-slate-900 dark:text-white focus:outline-none"
+                      className="w-full bg-transparent text-base font-display font-bold fk-text-primary focus:outline-none"
                     />
                     {field.suffix && (
-                      <span className="glass-pill px-2 py-0.5 text-xs font-semibold text-slate-700 dark:text-slate-300 shrink-0">
+                      <span className="fk-badge-secondary px-2 py-0.5 text-xs font-semibold shrink-0">
                         {field.suffix}
                       </span>
                     )}
@@ -290,13 +290,13 @@ export function FormulaEngine({ tool }: FormulaEngineProps) {
             {/* Primary Cards */}
             <div className="grid grid-cols-1 gap-4">
               {result.primaryCards.map((card) => (
-                <div key={card.id} className="glass fk-gradient-border-active p-5 sm:p-6">
-                  <div className="text-xs font-semibold uppercase tracking-wider text-slate-600 dark:text-slate-300">
+                <div key={card.id} className="glass fk-active-surface p-5 sm:p-6">
+                  <div className="text-xs font-semibold uppercase tracking-wider fk-text-secondary">
                     {card.label}
                   </div>
                   <div
                     className={`mt-1.5 font-display text-3xl sm:text-4xl font-bold ${
-                      card.accent ? ACCENT_RING[card.accent] : 'text-slate-900 dark:text-white'
+                      card.accent ? ACCENT_RING[card.accent] : 'fk-text-primary'
                     }`}
                   >
                     {card.formatted}
@@ -310,14 +310,14 @@ export function FormulaEngine({ tool }: FormulaEngineProps) {
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
                 {result.secondaryMetrics.map((metric) => (
                   <div key={metric.id} className="glass p-4 space-y-1">
-                    <div className="text-xs font-medium text-slate-600 dark:text-slate-400">
+                    <div className="text-xs font-medium fk-text-muted">
                       {metric.label}
                     </div>
                     <div
                       className={`font-display text-lg sm:text-xl font-bold ${
                         metric.accent
                           ? ACCENT_RING[metric.accent]
-                          : 'text-slate-900 dark:text-white'
+                          : 'fk-text-primary'
                       }`}
                     >
                       {metric.formatted}
@@ -330,7 +330,7 @@ export function FormulaEngine({ tool }: FormulaEngineProps) {
             {/* SVG Visual Breakdown Bar */}
             {result.chartBreakdown && result.chartBreakdown.length > 0 && (
               <div className="glass p-4 sm:p-5 space-y-3">
-                <div className="flex items-center justify-between text-xs font-semibold uppercase tracking-wider text-slate-600 dark:text-slate-400">
+                <div className="flex items-center justify-between text-xs font-semibold uppercase tracking-wider fk-text-muted">
                   <span>Visual Breakdown</span>
                   <span>
                     {result.chartBreakdown
@@ -342,16 +342,18 @@ export function FormulaEngine({ tool }: FormulaEngineProps) {
                 <svg
                   viewBox="0 0 100 6"
                   preserveAspectRatio="none"
-                  className="w-full h-3.5 rounded-full overflow-hidden bg-white/10 border border-white/20"
+                  className="w-full h-3.5 rounded-full overflow-hidden bg-black/10 dark:bg-white/10 border fk-divider"
                   role="img"
                   aria-label="Calculation breakdown bar"
                 >
                   {(() => {
                     let offset = 0;
-                    return result.chartBreakdown.map((seg) => {
+                    return result.chartBreakdown.map((seg, idx) => {
                       const width = Math.max(0, Math.min(100 - offset, seg.percentage));
                       const x = offset;
                       offset += width;
+                      const segColor =
+                        idx === 0 ? 'var(--fk-accent)' : 'var(--fk-secondary-accent)';
                       return (
                         <rect
                           key={seg.label}
@@ -359,7 +361,7 @@ export function FormulaEngine({ tool }: FormulaEngineProps) {
                           y={0}
                           width={width}
                           height={6}
-                          fill={seg.color}
+                          fill={segColor}
                         />
                       );
                     });
@@ -367,16 +369,19 @@ export function FormulaEngine({ tool }: FormulaEngineProps) {
                 </svg>
 
                 <div className="flex flex-wrap gap-x-5 gap-y-2 text-xs">
-                  {result.chartBreakdown.map((seg) => (
+                  {result.chartBreakdown.map((seg, idx) => (
                     <div key={seg.label} className="inline-flex items-center gap-2">
                       <span
                         className="w-2.5 h-2.5 rounded-full shrink-0"
-                        style={{ backgroundColor: seg.color }}
+                        style={{
+                          backgroundColor:
+                            idx === 0 ? 'var(--fk-accent)' : 'var(--fk-secondary-accent)'
+                        }}
                       />
-                      <span className="font-medium text-slate-700 dark:text-slate-300">
+                      <span className="font-medium fk-text-secondary">
                         {seg.label}:
                       </span>
-                      <span className="font-semibold text-slate-900 dark:text-white">
+                      <span className="font-semibold fk-text-primary">
                         {seg.formatted}
                       </span>
                     </div>
@@ -398,28 +403,28 @@ export function FormulaEngine({ tool }: FormulaEngineProps) {
             className="w-full flex items-center justify-between gap-3 text-left"
           >
             <span className="inline-flex items-center gap-2.5">
-              <Table2 className="w-5 h-5 text-cyan-600 dark:text-cyan-300" />
-              <span className="font-display font-bold text-base sm:text-lg text-slate-900 dark:text-white">
+              <Table2 className="w-5 h-5 fk-icon-accent" />
+              <span className="font-display font-bold text-base sm:text-lg fk-text-primary">
                 {result.scheduleTable.title}
               </span>
-              <span className="glass-pill px-2.5 py-0.5 text-xs font-medium text-slate-700 dark:text-slate-300">
+              <span className="fk-badge-secondary px-2.5 py-0.5 text-xs font-medium">
                 {result.scheduleTable.rows.length} periods
               </span>
             </span>
-            <span className="glass-pill p-1.5 text-slate-700 dark:text-slate-200">
+            <span className="glass-pill p-1.5 fk-text-secondary">
               {tableOpen ? <ChevronUp className="w-4 h-4" /> : <ChevronDown className="w-4 h-4" />}
             </span>
           </button>
 
           {tableOpen && (
-            <div className="overflow-x-auto max-h-96 rounded-2xl border border-white/15">
+            <div className="overflow-x-auto max-h-96 rounded-2xl border fk-divider">
               <table className="w-full text-sm text-left border-collapse">
-                <thead className="sticky top-0 backdrop-blur-xl bg-white/25 dark:bg-slate-950/60 border-b border-white/15">
+                <thead className="sticky top-0 backdrop-blur-xl bg-[#F2EFE7]/90 dark:bg-[#222222]/90 border-b fk-divider">
                   <tr>
                     {result.scheduleTable.columns.map((col) => (
                       <th
                         key={col.key}
-                        className={`px-4 py-3 text-xs font-semibold uppercase tracking-wider text-slate-700 dark:text-slate-300 ${
+                        className={`px-4 py-3 text-xs font-semibold uppercase tracking-wider fk-text-secondary ${
                           col.align === 'right' ? 'text-right' : 'text-left'
                         }`}
                       >
@@ -428,16 +433,16 @@ export function FormulaEngine({ tool }: FormulaEngineProps) {
                     ))}
                   </tr>
                 </thead>
-                <tbody className="divide-y divide-white/10">
+                <tbody className="divide-y fk-divider">
                   {result.scheduleTable.rows.map((row, idx) => (
                     <tr
                       key={idx}
-                      className="hover:bg-white/10 transition-colors"
+                      className="hover:bg-black/5 dark:hover:bg-white/5 transition-colors"
                     >
                       {result.scheduleTable!.columns.map((col) => (
                         <td
                           key={col.key}
-                          className={`px-4 py-2.5 whitespace-nowrap font-medium text-slate-800 dark:text-slate-200 ${
+                          className={`px-4 py-2.5 whitespace-nowrap font-medium fk-text-primary ${
                             col.align === 'right' ? 'text-right font-mono text-xs sm:text-sm' : ''
                           }`}
                         >

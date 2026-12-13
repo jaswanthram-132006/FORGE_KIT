@@ -373,8 +373,8 @@ export function DateUtilityEngine({ tool }: DateUtilityEngineProps) {
     <div className="space-y-5">
       <section aria-label={`${tool.name} workspace`} className="glass p-5 sm:p-7 space-y-6">
         <div className="flex flex-wrap items-center justify-between gap-3">
-          <span className="glass-pill px-3 py-1 text-xs font-semibold text-cyan-700 dark:text-cyan-300 inline-flex items-center gap-1.5">
-            <Clock className="w-3.5 h-3.5" />
+          <span className="fk-badge-secondary px-3 py-1 rounded-full text-xs font-semibold inline-flex items-center gap-1.5">
+            <Clock className="w-3.5 h-3.5 fk-icon-accent" />
             <span>UTILITY ENGINE · {mode.toUpperCase()}</span>
           </span>
 
@@ -382,9 +382,9 @@ export function DateUtilityEngine({ tool }: DateUtilityEngineProps) {
             <button
               type="button"
               onClick={handleShareUrl}
-              className="glass-pill px-3 py-1.5 inline-flex items-center gap-1.5 text-xs font-semibold text-cyan-700 dark:text-cyan-300"
+              className="glass-pill px-3 py-1.5 inline-flex items-center gap-1.5 text-xs font-semibold fk-text-primary"
             >
-              <Share2 className="w-3.5 h-3.5" />
+              <Share2 className="w-3.5 h-3.5 fk-icon-accent" />
               <span>Share URL</span>
             </button>
           )}
@@ -438,8 +438,8 @@ export function DateUtilityEngine({ tool }: DateUtilityEngineProps) {
                       );
                     }
                   }}
-                  className={`px-3.5 py-1.5 rounded-full text-xs font-semibold ${
-                    pwPreset === p.id ? 'fk-gradient-border-active border' : ''
+                  className={`px-3.5 py-1.5 rounded-full text-xs font-semibold border transition-colors ${
+                    pwPreset === p.id ? 'fk-active-surface' : 'border-transparent fk-text-secondary'
                   }`}
                 >
                   {p.label}
@@ -450,8 +450,8 @@ export function DateUtilityEngine({ tool }: DateUtilityEngineProps) {
             <div className="glass p-4 sm:p-5 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
               <div className="min-w-0 flex-1 space-y-2">
                 <div className="flex flex-wrap items-center gap-2">
-                  <span className="glass-pill fk-gradient-border-active px-3 py-0.5 text-xs font-semibold inline-flex items-center gap-1.5">
-                    <ShieldCheck className="w-3.5 h-3.5 text-emerald-500" />
+                  <span className="glass-pill fk-active-surface px-3 py-0.5 text-xs font-semibold inline-flex items-center gap-1.5">
+                    <ShieldCheck className="w-3.5 h-3.5 fk-icon-accent" />
                     <span>
                       {pwPreset === 'memorable'
                         ? 'Memorable Passphrase'
@@ -459,12 +459,12 @@ export function DateUtilityEngine({ tool }: DateUtilityEngineProps) {
                     </span>
                   </span>
                   {pwPreset !== 'memorable' && (
-                    <span className="glass-pill px-3 py-0.5 text-xs font-medium text-slate-700 dark:text-slate-300">
+                    <span className="fk-badge-secondary px-3 py-0.5 rounded-full text-xs font-medium">
                       {pwResult.entropyBits} bits entropy
                     </span>
                   )}
                 </div>
-                <div className="font-mono text-lg sm:text-2xl font-bold text-slate-900 dark:text-white break-all select-all">
+                <div className="font-mono text-lg sm:text-2xl font-bold fk-text-primary break-all select-all">
                   {pwPreset === 'memorable' ? passphrase : pwResult.password}
                 </div>
               </div>
@@ -473,9 +473,9 @@ export function DateUtilityEngine({ tool }: DateUtilityEngineProps) {
                 <button
                   type="button"
                   onClick={() => regeneratePassword()}
-                  className="glass-pill px-4 py-2.5 inline-flex items-center gap-1.5 text-xs font-semibold"
+                  className="glass-pill px-4 py-2.5 inline-flex items-center gap-1.5 text-xs font-semibold fk-text-primary"
                 >
-                  <RefreshCw className="w-4 h-4 text-purple-600 dark:text-purple-300" />
+                  <RefreshCw className="w-4 h-4 fk-icon-accent" />
                   <span>Regenerate</span>
                 </button>
                 <button
@@ -487,12 +487,12 @@ export function DateUtilityEngine({ tool }: DateUtilityEngineProps) {
                       'Password'
                     )
                   }
-                  className="glass-pill fk-gradient-border-active px-4 py-2.5 inline-flex items-center gap-1.5 text-xs font-semibold text-slate-900 dark:text-white"
+                  className="fk-btn-primary px-4 py-2.5 inline-flex items-center gap-1.5 text-xs font-semibold"
                 >
                   {copiedId === 'pw' ? (
-                    <Check className="w-4 h-4 text-emerald-500" />
+                    <Check className="w-4 h-4" />
                   ) : (
-                    <Copy className="w-4 h-4 text-cyan-600 dark:text-cyan-300" />
+                    <Copy className="w-4 h-4" />
                   )}
                   <span>{copiedId === 'pw' ? 'Copied' : 'Copy'}</span>
                 </button>
@@ -501,8 +501,8 @@ export function DateUtilityEngine({ tool }: DateUtilityEngineProps) {
 
             {pwPreset === 'memorable' ? (
               <div className="glass p-4 flex items-center gap-4">
-                <span className="text-xs font-semibold uppercase tracking-wider">
-                  Words: {pwWordCount}
+                <span className="text-xs font-semibold uppercase tracking-wider fk-text-muted">
+                  Words: <span className="fk-text-primary">{pwWordCount}</span>
                 </span>
                 <input
                   type="range"
@@ -514,7 +514,7 @@ export function DateUtilityEngine({ tool }: DateUtilityEngineProps) {
                     setPwWordCount(next);
                     setPassphrase(generateMemorablePassphrase(next));
                   }}
-                  className="flex-1 max-w-md accent-cyan-400 cursor-pointer"
+                  className="flex-1 max-w-md cursor-pointer"
                 />
               </div>
             ) : (
@@ -522,9 +522,9 @@ export function DateUtilityEngine({ tool }: DateUtilityEngineProps) {
                 <div className="flex items-center justify-between gap-4">
                   <label
                     htmlFor="fk-pw-len"
-                    className="text-xs font-semibold uppercase tracking-wider text-slate-600 dark:text-slate-400"
+                    className="text-xs font-semibold uppercase tracking-wider fk-text-muted"
                   >
-                    Length: <span className="text-slate-900 dark:text-white">{pwLength}</span>
+                    Length: <span className="fk-text-primary">{pwLength}</span>
                   </label>
                   <input
                     id="fk-pw-len"
@@ -537,7 +537,7 @@ export function DateUtilityEngine({ tool }: DateUtilityEngineProps) {
                       setPwLength(next);
                       regeneratePassword({ length: next });
                     }}
-                    className="flex-1 max-w-md accent-cyan-400 cursor-pointer"
+                    className="flex-1 max-w-md cursor-pointer"
                   />
                 </div>
 
@@ -596,8 +596,8 @@ export function DateUtilityEngine({ tool }: DateUtilityEngineProps) {
                       aria-pressed={item.active}
                       className={`glass-pill px-3.5 py-1.5 text-xs font-semibold ${
                         item.active
-                          ? 'fk-gradient-border-active text-slate-900 dark:text-white'
-                          : 'text-slate-700 dark:text-slate-300'
+                          ? 'fk-active-surface'
+                          : 'fk-text-secondary'
                       }`}
                     >
                       {item.label}
@@ -616,7 +616,7 @@ export function DateUtilityEngine({ tool }: DateUtilityEngineProps) {
               <div className="glass p-4 space-y-2">
                 <label
                   htmlFor="fk-dob"
-                  className="block text-xs font-semibold uppercase tracking-wider text-slate-600 dark:text-slate-400"
+                  className="block text-xs font-semibold uppercase tracking-wider fk-text-muted"
                 >
                   Date of Birth
                 </label>
@@ -632,7 +632,7 @@ export function DateUtilityEngine({ tool }: DateUtilityEngineProps) {
               <div className="glass p-4 space-y-2">
                 <label
                   htmlFor="fk-age-ref"
-                  className="block text-xs font-semibold uppercase tracking-wider text-slate-600 dark:text-slate-400"
+                  className="block text-xs font-semibold uppercase tracking-wider fk-text-muted"
                 >
                   Age at Date
                 </label>
@@ -647,22 +647,22 @@ export function DateUtilityEngine({ tool }: DateUtilityEngineProps) {
             </div>
 
             {!ageResult.valid ? (
-              <div className="glass p-4 text-sm text-rose-600 dark:text-rose-300">
+              <div className="glass p-4 text-sm text-rose-600 dark:text-rose-400">
                 {ageResult.error}
               </div>
             ) : (
               <>
-                <div className="glass fk-gradient-border-active p-6 flex flex-wrap items-center justify-between gap-4">
+                <div className="glass fk-active-surface p-6 flex flex-wrap items-center justify-between gap-4">
                   <div className="space-y-1">
-                    <div className="text-xs font-semibold uppercase tracking-wider text-slate-600 dark:text-slate-300">
+                    <div className="text-xs font-semibold uppercase tracking-wider fk-text-muted">
                       Exact Age
                     </div>
-                    <div className="font-display text-2xl sm:text-4xl font-bold text-slate-900 dark:text-white">
+                    <div className="font-display text-2xl sm:text-4xl font-bold fk-text-primary">
                       {ageResult.years} years, {ageResult.months} months, {ageResult.days} days
                     </div>
                   </div>
-                  <div className="glass-pill px-4 py-2 inline-flex items-center gap-2 text-xs font-semibold text-pink-600 dark:text-pink-300">
-                    <Cake className="w-4 h-4" />
+                  <div className="fk-badge-secondary px-4 py-2 rounded-full inline-flex items-center gap-2 text-xs font-semibold">
+                    <Cake className="w-4 h-4 fk-icon-accent" />
                     <span>
                       {ageResult.isBirthdayToday
                         ? 'Happy Birthday Today!'
@@ -673,20 +673,20 @@ export function DateUtilityEngine({ tool }: DateUtilityEngineProps) {
 
                 <div className="grid grid-cols-1 sm:grid-cols-3 gap-3">
                   <div className="glass p-4">
-                    <div className="text-xs text-slate-600 dark:text-slate-400">Total Days</div>
-                    <div className="font-display text-xl font-bold text-cyan-700 dark:text-cyan-300">
+                    <div className="text-xs fk-text-muted">Total Days</div>
+                    <div className="font-display text-xl font-bold fk-text-accent">
                       {ageResult.totalDays.toLocaleString('en-US')}
                     </div>
                   </div>
                   <div className="glass p-4">
-                    <div className="text-xs text-slate-600 dark:text-slate-400">Total Weeks</div>
-                    <div className="font-display text-xl font-bold text-purple-700 dark:text-purple-300">
+                    <div className="text-xs fk-text-muted">Total Weeks</div>
+                    <div className="font-display text-xl font-bold fk-text-primary">
                       {ageResult.totalWeeks.toLocaleString('en-US')}
                     </div>
                   </div>
                   <div className="glass p-4">
-                    <div className="text-xs text-slate-600 dark:text-slate-400">Total Hours</div>
-                    <div className="font-display text-xl font-bold text-pink-700 dark:text-pink-300">
+                    <div className="text-xs fk-text-muted">Total Hours</div>
+                    <div className="font-display text-xl font-bold fk-text-primary">
                       {ageResult.totalHours.toLocaleString('en-US')}
                     </div>
                   </div>
@@ -703,7 +703,7 @@ export function DateUtilityEngine({ tool }: DateUtilityEngineProps) {
               <div className="glass p-4 space-y-2">
                 <label
                   htmlFor="fk-diff-start"
-                  className="block text-xs font-semibold uppercase tracking-wider text-slate-600 dark:text-slate-400"
+                  className="block text-xs font-semibold uppercase tracking-wider fk-text-muted"
                 >
                   Start Date
                 </label>
@@ -725,13 +725,13 @@ export function DateUtilityEngine({ tool }: DateUtilityEngineProps) {
                 aria-label="Swap dates"
                 className="glass-pill w-11 h-11 mx-auto flex items-center justify-center"
               >
-                <ArrowLeftRight className="w-4 h-4 text-cyan-600 dark:text-cyan-300" />
+                <ArrowLeftRight className="w-4 h-4 fk-icon-accent" />
               </button>
 
               <div className="glass p-4 space-y-2">
                 <label
                   htmlFor="fk-diff-end"
-                  className="block text-xs font-semibold uppercase tracking-wider text-slate-600 dark:text-slate-400"
+                  className="block text-xs font-semibold uppercase tracking-wider fk-text-muted"
                 >
                   End Date
                 </label>
@@ -751,7 +751,7 @@ export function DateUtilityEngine({ tool }: DateUtilityEngineProps) {
                 onClick={() => setIncludeEndDate((p) => !p)}
                 aria-pressed={includeEndDate}
                 className={`glass-pill px-3.5 py-1.5 text-xs font-semibold ${
-                  includeEndDate ? 'fk-gradient-border-active' : ''
+                  includeEndDate ? 'fk-active-surface' : 'fk-text-secondary'
                 }`}
               >
                 Include End Date (+1 day): {includeEndDate ? 'On' : 'Off'}
@@ -760,27 +760,27 @@ export function DateUtilityEngine({ tool }: DateUtilityEngineProps) {
 
             {diffResult.valid && (
               <div className="grid grid-cols-2 sm:grid-cols-4 gap-3">
-                <div className="glass fk-gradient-border-active p-4">
-                  <div className="text-xs text-slate-600 dark:text-slate-300">Total Days</div>
-                  <div className="font-display text-2xl font-bold text-cyan-700 dark:text-cyan-300">
+                <div className="glass fk-active-surface p-4">
+                  <div className="text-xs fk-text-muted">Total Days</div>
+                  <div className="font-display text-2xl font-bold fk-text-accent">
                     {diffResult.totalDays.toLocaleString('en-US')}
                   </div>
                 </div>
                 <div className="glass p-4">
-                  <div className="text-xs text-slate-600 dark:text-slate-400">Weeks + Days</div>
-                  <div className="font-display text-2xl font-bold text-purple-700 dark:text-purple-300">
+                  <div className="text-xs fk-text-muted">Weeks + Days</div>
+                  <div className="font-display text-2xl font-bold fk-text-primary">
                     {diffResult.weeks}w {diffResult.remainingDays}d
                   </div>
                 </div>
                 <div className="glass p-4">
-                  <div className="text-xs text-slate-600 dark:text-slate-400">Business Days</div>
-                  <div className="font-display text-2xl font-bold text-emerald-700 dark:text-emerald-300">
+                  <div className="text-xs fk-text-muted">Business Days</div>
+                  <div className="font-display text-2xl font-bold fk-text-primary">
                     {diffResult.businessDays.toLocaleString('en-US')}
                   </div>
                 </div>
                 <div className="glass p-4">
-                  <div className="text-xs text-slate-600 dark:text-slate-400">Weekend Days</div>
-                  <div className="font-display text-2xl font-bold text-pink-700 dark:text-pink-300">
+                  <div className="text-xs fk-text-muted">Weekend Days</div>
+                  <div className="font-display text-2xl font-bold fk-text-primary">
                     {diffResult.weekendDays.toLocaleString('en-US')}
                   </div>
                 </div>
@@ -794,7 +794,7 @@ export function DateUtilityEngine({ tool }: DateUtilityEngineProps) {
           <div className="space-y-5">
             <div className="grid grid-cols-1 sm:grid-cols-4 gap-3">
               <div className="glass p-3.5 space-y-1.5">
-                <span className="text-xs font-semibold uppercase tracking-wider text-slate-600 dark:text-slate-400">
+                <span className="text-xs font-semibold uppercase tracking-wider fk-text-muted">
                   Start Date
                 </span>
                 <input
@@ -806,7 +806,7 @@ export function DateUtilityEngine({ tool }: DateUtilityEngineProps) {
               </div>
 
               <div className="glass p-3.5 space-y-1.5">
-                <span className="text-xs font-semibold uppercase tracking-wider text-slate-600 dark:text-slate-400">
+                <span className="text-xs font-semibold uppercase tracking-wider fk-text-muted">
                   Operation
                 </span>
                 <div className="glass-pill p-1 grid grid-cols-2 gap-1">
@@ -815,8 +815,8 @@ export function DateUtilityEngine({ tool }: DateUtilityEngineProps) {
                       key={op}
                       type="button"
                       onClick={() => setDateOp(op)}
-                      className={`py-1.5 rounded-full text-xs font-semibold capitalize ${
-                        dateOp === op ? 'fk-gradient-border-active border' : ''
+                      className={`py-1.5 rounded-full text-xs font-semibold capitalize border transition-colors ${
+                        dateOp === op ? 'fk-active-surface' : 'border-transparent fk-text-secondary'
                       }`}
                     >
                       {op}
@@ -826,7 +826,7 @@ export function DateUtilityEngine({ tool }: DateUtilityEngineProps) {
               </div>
 
               <div className="glass p-3.5 space-y-1.5">
-                <span className="text-xs font-semibold uppercase tracking-wider text-slate-600 dark:text-slate-400">
+                <span className="text-xs font-semibold uppercase tracking-wider fk-text-muted">
                   Amount
                 </span>
                 <input
@@ -839,7 +839,7 @@ export function DateUtilityEngine({ tool }: DateUtilityEngineProps) {
               </div>
 
               <div className="glass p-3.5 space-y-1.5">
-                <span className="text-xs font-semibold uppercase tracking-wider text-slate-600 dark:text-slate-400">
+                <span className="text-xs font-semibold uppercase tracking-wider fk-text-muted">
                   Unit
                 </span>
                 <select
@@ -849,16 +849,16 @@ export function DateUtilityEngine({ tool }: DateUtilityEngineProps) {
                   }
                   className="glass-input w-full px-3 py-2 text-sm font-semibold cursor-pointer"
                 >
-                  <option value="days" className="bg-slate-900 text-white">
+                  <option value="days" className="fk-select-option">
                     Days
                   </option>
-                  <option value="weeks" className="bg-slate-900 text-white">
+                  <option value="weeks" className="fk-select-option">
                     Weeks
                   </option>
-                  <option value="months" className="bg-slate-900 text-white">
+                  <option value="months" className="fk-select-option">
                     Months
                   </option>
-                  <option value="years" className="bg-slate-900 text-white">
+                  <option value="years" className="fk-select-option">
                     Years
                   </option>
                 </select>
@@ -866,16 +866,16 @@ export function DateUtilityEngine({ tool }: DateUtilityEngineProps) {
             </div>
 
             {dateMathResult.valid && (
-              <div className="glass fk-gradient-border-active p-6 flex flex-wrap items-center justify-between gap-4">
+              <div className="glass fk-active-surface p-6 flex flex-wrap items-center justify-between gap-4">
                 <div>
-                  <div className="text-xs font-semibold uppercase tracking-wider text-slate-600 dark:text-slate-300">
+                  <div className="text-xs font-semibold uppercase tracking-wider fk-text-muted">
                     Resulting Date
                   </div>
-                  <div className="font-display text-2xl sm:text-3xl font-bold text-slate-900 dark:text-white">
+                  <div className="font-display text-2xl sm:text-3xl font-bold fk-text-primary">
                     {dateMathResult.weekday}, {dateMathResult.formatted}
                   </div>
                 </div>
-                <span className="glass-pill px-3.5 py-1.5 font-mono text-sm font-bold">
+                <span className="glass-pill px-3.5 py-1.5 font-mono text-sm font-bold fk-text-primary">
                   {dateMathResult.isoDate}
                 </span>
               </div>
@@ -887,8 +887,8 @@ export function DateUtilityEngine({ tool }: DateUtilityEngineProps) {
         {mode === 'world-clock' && (
           <div className="space-y-4">
             <div className="flex flex-wrap items-center justify-between gap-3">
-              <div className="glass-pill px-3.5 py-1.5 inline-flex items-center gap-2 text-xs font-medium">
-                <CalendarDays className="w-4 h-4 text-cyan-600 dark:text-cyan-300" />
+              <div className="glass-pill px-3.5 py-1.5 inline-flex items-center gap-2 text-xs font-medium fk-text-primary">
+                <CalendarDays className="w-4 h-4 fk-icon-accent" />
                 <span>Local: {now.toLocaleTimeString()}</span>
               </div>
               <input
@@ -917,17 +917,17 @@ export function DateUtilityEngine({ tool }: DateUtilityEngineProps) {
                     className="glass-interactive p-4 text-left space-y-1.5"
                   >
                     <div className="flex items-center justify-between gap-2">
-                      <span className="font-display font-bold text-base text-slate-900 dark:text-white">
+                      <span className="font-display font-bold text-base fk-text-primary">
                         {city.label}
                       </span>
-                      <span className="glass-pill px-2 py-0.5 text-[11px] font-semibold text-cyan-700 dark:text-cyan-300">
+                      <span className="fk-badge-secondary px-2 py-0.5 rounded-full text-[11px] font-semibold">
                         {formatted.tzName}
                       </span>
                     </div>
-                    <div className="font-mono text-2xl font-bold text-slate-900 dark:text-white">
+                    <div className="font-mono text-2xl font-bold fk-text-primary">
                       {formatted.time}
                     </div>
-                    <div className="text-xs text-slate-600 dark:text-slate-400">
+                    <div className="text-xs fk-text-muted">
                       {formatted.weekday}, {formatted.date}
                     </div>
                   </button>
@@ -963,10 +963,10 @@ export function DateUtilityEngine({ tool }: DateUtilityEngineProps) {
                       completedSessions: prev.completedSessions
                     }))
                   }
-                  className={`px-3.5 py-1.5 rounded-full text-xs font-semibold ${
+                  className={`px-3.5 py-1.5 rounded-full text-xs font-semibold border transition-colors ${
                     pomo.phase === item.id
-                      ? 'fk-gradient-border-active border text-slate-900 dark:text-white'
-                      : 'text-slate-700 dark:text-slate-300'
+                      ? 'fk-active-surface'
+                      : 'border-transparent fk-text-secondary'
                   }`}
                 >
                   {item.label}
@@ -981,7 +981,7 @@ export function DateUtilityEngine({ tool }: DateUtilityEngineProps) {
                   cy="60"
                   r="52"
                   fill="none"
-                  stroke="rgba(255,255,255,0.16)"
+                  stroke="var(--fk-divider)"
                   strokeWidth="8"
                 />
                 <circle
@@ -989,7 +989,7 @@ export function DateUtilityEngine({ tool }: DateUtilityEngineProps) {
                   cy="60"
                   r="52"
                   fill="none"
-                  stroke="url(#fk-pomo-grad)"
+                  stroke="var(--fk-accent)"
                   strokeWidth="8"
                   strokeLinecap="round"
                   strokeDasharray={2 * Math.PI * 52}
@@ -997,19 +997,12 @@ export function DateUtilityEngine({ tool }: DateUtilityEngineProps) {
                     2 * Math.PI * 52 * (1 - Math.max(0, Math.min(100, pomoProgress)) / 100)
                   }
                 />
-                <defs>
-                  <linearGradient id="fk-pomo-grad" x1="0" y1="0" x2="120" y2="120">
-                    <stop offset="0%" stopColor="#38bdf8" />
-                    <stop offset="50%" stopColor="#a855f7" />
-                    <stop offset="100%" stopColor="#f472b6" />
-                  </linearGradient>
-                </defs>
               </svg>
               <div className="absolute inset-0 flex flex-col items-center justify-center">
-                <span className="font-mono text-4xl font-bold text-slate-900 dark:text-white">
+                <span className="font-mono text-4xl font-bold fk-text-primary">
                   {formatTimerSeconds(pomo.secondsLeft)}
                 </span>
-                <span className="text-xs font-medium text-slate-600 dark:text-slate-400 mt-1">
+                <span className="text-xs font-medium fk-text-muted mt-1">
                   {pomo.completedSessions} sessions done
                 </span>
               </div>
@@ -1019,7 +1012,7 @@ export function DateUtilityEngine({ tool }: DateUtilityEngineProps) {
               <button
                 type="button"
                 onClick={() => setPomo((prev) => ({ ...prev, running: !prev.running }))}
-                className="glass-pill fk-gradient-border-active px-6 py-2.5 inline-flex items-center gap-2 text-sm font-semibold text-slate-900 dark:text-white"
+                className="fk-btn-primary px-6 py-2.5 inline-flex items-center gap-2 text-sm font-semibold"
               >
                 {pomo.running ? <Pause className="w-4 h-4" /> : <Play className="w-4 h-4" />}
                 <span>{pomo.running ? 'Pause' : 'Start'}</span>
@@ -1033,9 +1026,9 @@ export function DateUtilityEngine({ tool }: DateUtilityEngineProps) {
                     completedSessions: prev.completedSessions
                   }))
                 }
-                className="glass-pill px-5 py-2.5 inline-flex items-center gap-2 text-sm font-medium"
+                className="glass-pill px-5 py-2.5 inline-flex items-center gap-2 text-sm font-medium fk-text-primary"
               >
-                <RotateCcw className="w-4 h-4" />
+                <RotateCcw className="w-4 h-4 fk-text-muted" />
                 <span>Reset</span>
               </button>
             </div>
@@ -1046,7 +1039,7 @@ export function DateUtilityEngine({ tool }: DateUtilityEngineProps) {
         {mode === 'countdown' && (
           <div className="flex flex-col items-center space-y-5 py-2">
             <div className="flex items-center gap-3">
-              <label className="text-xs font-semibold uppercase tracking-wider">Minutes</label>
+              <label className="text-xs font-semibold uppercase tracking-wider fk-text-muted">Minutes</label>
               <input
                 type="number"
                 min={1}
@@ -1062,7 +1055,7 @@ export function DateUtilityEngine({ tool }: DateUtilityEngineProps) {
               />
             </div>
 
-            <div className="glass fk-gradient-border-active px-10 py-8 font-mono text-5xl font-bold text-slate-900 dark:text-white">
+            <div className="glass fk-active-surface px-10 py-8 font-mono text-5xl font-bold fk-text-primary">
               {formatTimerSeconds(countdownSec)}
             </div>
 
@@ -1070,7 +1063,7 @@ export function DateUtilityEngine({ tool }: DateUtilityEngineProps) {
               <button
                 type="button"
                 onClick={() => setCountdownRunning((r) => !r)}
-                className="glass-pill fk-gradient-border-active px-6 py-2.5 inline-flex items-center gap-2 text-sm font-semibold"
+                className="fk-btn-primary px-6 py-2.5 inline-flex items-center gap-2 text-sm font-semibold"
               >
                 {countdownRunning ? <Pause className="w-4 h-4" /> : <Play className="w-4 h-4" />}
                 <span>{countdownRunning ? 'Pause' : 'Start'}</span>
@@ -1081,9 +1074,9 @@ export function DateUtilityEngine({ tool }: DateUtilityEngineProps) {
                   setCountdownRunning(false);
                   setCountdownSec(countdownMins * 60);
                 }}
-                className="glass-pill px-5 py-2.5 inline-flex items-center gap-2 text-sm font-medium"
+                className="glass-pill px-5 py-2.5 inline-flex items-center gap-2 text-sm font-medium fk-text-primary"
               >
-                <RotateCcw className="w-4 h-4" />
+                <RotateCcw className="w-4 h-4 fk-text-muted" />
                 <span>Reset</span>
               </button>
             </div>
@@ -1093,14 +1086,14 @@ export function DateUtilityEngine({ tool }: DateUtilityEngineProps) {
         {/* Stopwatch */}
         {mode === 'stopwatch' && (
           <div className="flex flex-col items-center space-y-5 py-2">
-            <div className="glass fk-gradient-border-active px-10 py-8 font-mono text-4xl sm:text-5xl font-bold text-slate-900 dark:text-white">
+            <div className="glass fk-active-surface px-10 py-8 font-mono text-4xl sm:text-5xl font-bold fk-text-primary">
               {formatStopwatch(swElapsedMs)}
             </div>
             <div className="flex flex-wrap items-center gap-3">
               <button
                 type="button"
                 onClick={() => setSwRunning((r) => !r)}
-                className="glass-pill fk-gradient-border-active px-6 py-2.5 inline-flex items-center gap-2 text-sm font-semibold"
+                className="fk-btn-primary px-6 py-2.5 inline-flex items-center gap-2 text-sm font-semibold"
               >
                 {swRunning ? <Pause className="w-4 h-4" /> : <Play className="w-4 h-4" />}
                 <span>{swRunning ? 'Pause' : 'Start'}</span>
@@ -1109,7 +1102,7 @@ export function DateUtilityEngine({ tool }: DateUtilityEngineProps) {
                 type="button"
                 disabled={swElapsedMs === 0}
                 onClick={() => setSwLaps((prev) => [formatStopwatch(swElapsedMs), ...prev])}
-                className="glass-pill px-5 py-2.5 text-sm font-semibold disabled:opacity-40"
+                className="glass-pill px-5 py-2.5 text-sm font-semibold fk-text-primary disabled:opacity-40"
               >
                 Lap
               </button>
@@ -1120,9 +1113,9 @@ export function DateUtilityEngine({ tool }: DateUtilityEngineProps) {
                   setSwElapsedMs(0);
                   setSwLaps([]);
                 }}
-                className="glass-pill px-5 py-2.5 inline-flex items-center gap-2 text-sm font-medium"
+                className="glass-pill px-5 py-2.5 inline-flex items-center gap-2 text-sm font-medium fk-text-primary"
               >
-                <RotateCcw className="w-4 h-4" />
+                <RotateCcw className="w-4 h-4 fk-text-muted" />
                 <span>Reset</span>
               </button>
             </div>
@@ -1131,9 +1124,9 @@ export function DateUtilityEngine({ tool }: DateUtilityEngineProps) {
                 {swLaps.map((lap, idx) => (
                   <div
                     key={idx}
-                    className="flex justify-between font-mono text-xs sm:text-sm"
+                    className="flex justify-between font-mono text-xs sm:text-sm fk-text-primary"
                   >
-                    <span>Lap #{swLaps.length - idx}</span>
+                    <span className="fk-text-muted">Lap #{swLaps.length - idx}</span>
                     <span className="font-bold">{lap}</span>
                   </div>
                 ))}
@@ -1159,8 +1152,8 @@ export function DateUtilityEngine({ tool }: DateUtilityEngineProps) {
                   key={rm.id}
                   type="button"
                   onClick={() => setRandomMode(rm.id)}
-                  className={`px-3.5 py-1.5 rounded-full text-xs font-semibold ${
-                    randomMode === rm.id ? 'fk-gradient-border-active border' : ''
+                  className={`px-3.5 py-1.5 rounded-full text-xs font-semibold border transition-colors ${
+                    randomMode === rm.id ? 'fk-active-surface' : 'border-transparent fk-text-secondary'
                   }`}
                 >
                   {rm.label}
@@ -1176,7 +1169,7 @@ export function DateUtilityEngine({ tool }: DateUtilityEngineProps) {
                   onChange={(e) => setRandMin(Number(e.target.value))}
                   className="glass-input w-28 px-3 py-2 text-sm font-bold"
                 />
-                <span className="text-sm font-semibold">to</span>
+                <span className="text-sm font-semibold fk-text-secondary">to</span>
                 <input
                   type="number"
                   value={randMax}
@@ -1197,7 +1190,7 @@ export function DateUtilityEngine({ tool }: DateUtilityEngineProps) {
                 />
                 {randomMode === 'teams' && (
                   <div className="flex items-center gap-3">
-                    <span className="text-xs font-semibold uppercase tracking-wider">Teams</span>
+                    <span className="text-xs font-semibold uppercase tracking-wider fk-text-muted">Teams</span>
                     <input
                       type="number"
                       min={2}
@@ -1214,7 +1207,7 @@ export function DateUtilityEngine({ tool }: DateUtilityEngineProps) {
             <button
               type="button"
               onClick={runRandomAction}
-              className="glass-pill fk-gradient-border-active px-6 py-2.5 text-sm font-semibold"
+              className="fk-btn-primary px-6 py-2.5 text-sm font-semibold"
             >
               {randomMode === 'dice'
                 ? 'Roll Dice'
@@ -1227,7 +1220,7 @@ export function DateUtilityEngine({ tool }: DateUtilityEngineProps) {
                       : 'Generate Number'}
             </button>
 
-            <div className="glass p-6 font-display text-3xl font-bold text-cyan-600 dark:text-cyan-300">
+            <div className="glass p-6 font-display text-3xl font-bold fk-text-accent">
               {randVal}
             </div>
 
@@ -1235,10 +1228,10 @@ export function DateUtilityEngine({ tool }: DateUtilityEngineProps) {
               <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3">
                 {teamsResult.map((team, idx) => (
                   <div key={idx} className="glass p-4 space-y-1.5">
-                    <div className="text-xs font-bold uppercase tracking-wider text-purple-600 dark:text-purple-300">
+                    <div className="text-xs font-bold uppercase tracking-wider fk-text-accent">
                       Team {idx + 1}
                     </div>
-                    <div className="text-sm font-medium">{team.join(', ')}</div>
+                    <div className="text-sm font-medium fk-text-primary">{team.join(', ')}</div>
                   </div>
                 ))}
               </div>

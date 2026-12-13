@@ -270,8 +270,8 @@ export function TextEngine({ tool }: TextEngineProps) {
       <section aria-label={`${tool.name} workspace`} className="glass p-5 sm:p-7 space-y-5">
         {/* Top Toolbar */}
         <div className="flex flex-wrap items-center justify-between gap-3">
-          <span className="glass-pill px-3 py-1 text-xs font-semibold text-purple-700 dark:text-purple-300 inline-flex items-center gap-1.5">
-            <Sparkles className="w-3.5 h-3.5" />
+          <span className="fk-badge-secondary px-3 py-1 rounded-full text-xs font-semibold inline-flex items-center gap-1.5">
+            <Sparkles className="w-3.5 h-3.5 fk-icon-accent" />
             <span>TEXT ENGINE · {mode.toUpperCase()}</span>
           </span>
 
@@ -279,12 +279,12 @@ export function TextEngine({ tool }: TextEngineProps) {
             <button
               type="button"
               onClick={handleCopyOutput}
-              className="glass-pill px-3.5 py-1.5 inline-flex items-center gap-1.5 text-xs font-semibold text-slate-800 dark:text-slate-100"
+              className="fk-btn-primary px-3.5 py-1.5 inline-flex items-center gap-1.5 text-xs font-semibold"
             >
               {copied ? (
-                <Check className="w-3.5 h-3.5 text-emerald-500" />
+                <Check className="w-3.5 h-3.5" />
               ) : (
-                <Copy className="w-3.5 h-3.5 text-cyan-600 dark:text-cyan-300" />
+                <Copy className="w-3.5 h-3.5" />
               )}
               <span>{copied ? 'Copied' : mode === 'word-counter' ? 'Copy Stats' : 'Copy Output'}</span>
             </button>
@@ -292,18 +292,18 @@ export function TextEngine({ tool }: TextEngineProps) {
             <button
               type="button"
               onClick={handleReset}
-              className="glass-pill px-3 py-1.5 inline-flex items-center gap-1.5 text-xs font-medium text-slate-800 dark:text-slate-100"
+              className="glass-pill px-3 py-1.5 inline-flex items-center gap-1.5 text-xs font-medium fk-text-primary"
             >
-              <RotateCcw className="w-3.5 h-3.5" />
+              <RotateCcw className="w-3.5 h-3.5 fk-text-muted" />
               <span>Clear / Reset</span>
             </button>
 
             <button
               type="button"
               onClick={handleShareUrl}
-              className="glass-pill px-3 py-1.5 inline-flex items-center gap-1.5 text-xs font-semibold text-cyan-700 dark:text-cyan-300"
+              className="glass-pill px-3 py-1.5 inline-flex items-center gap-1.5 text-xs font-semibold fk-text-primary"
             >
-              <Share2 className="w-3.5 h-3.5" />
+              <Share2 className="w-3.5 h-3.5 fk-icon-accent" />
               <span>Share URL</span>
             </button>
           </div>
@@ -321,10 +321,10 @@ export function TextEngine({ tool }: TextEngineProps) {
           ].map((stat) => (
             <span
               key={stat.label}
-              className="glass-pill px-3 py-1 text-xs font-medium text-slate-700 dark:text-slate-300"
+              className="glass-pill px-3 py-1 text-xs font-medium fk-text-secondary"
             >
               <span className="opacity-75">{stat.label}:</span>{' '}
-              <span className="font-bold text-slate-900 dark:text-white">{stat.value}</span>
+              <span className="font-bold fk-text-primary">{stat.value}</span>
             </span>
           ))}
         </div>
@@ -339,8 +339,8 @@ export function TextEngine({ tool }: TextEngineProps) {
                 onClick={() => setCaseStyle(opt.id)}
                 className={`glass-pill px-3.5 py-1.5 text-xs font-semibold ${
                   caseStyle === opt.id
-                    ? 'fk-gradient-border-active text-slate-900 dark:text-white'
-                    : 'text-slate-700 dark:text-slate-300'
+                    ? 'fk-active-surface'
+                    : 'fk-text-secondary'
                 }`}
               >
                 {opt.label}
@@ -360,10 +360,10 @@ export function TextEngine({ tool }: TextEngineProps) {
                   key={sep.value}
                   type="button"
                   onClick={() => setSlugSep(sep.value)}
-                  className={`px-3 py-1 rounded-full text-xs font-semibold ${
+                  className={`px-3 py-1 rounded-full text-xs font-semibold border transition-colors ${
                     slugSep === sep.value
-                      ? 'fk-gradient-border-active border text-slate-900 dark:text-white'
-                      : 'text-slate-700 dark:text-slate-300'
+                      ? 'fk-active-surface'
+                      : 'border-transparent fk-text-secondary'
                   }`}
                 >
                   {sep.label}
@@ -377,8 +377,8 @@ export function TextEngine({ tool }: TextEngineProps) {
               aria-pressed={slugLower}
               className={`glass-pill px-3.5 py-1.5 text-xs font-semibold ${
                 slugLower
-                  ? 'fk-gradient-border-active text-slate-900 dark:text-white'
-                  : 'text-slate-700 dark:text-slate-300'
+                  ? 'fk-active-surface'
+                  : 'fk-text-secondary'
               }`}
             >
               Lowercase: {slugLower ? 'On' : 'Off'}
@@ -393,8 +393,8 @@ export function TextEngine({ tool }: TextEngineProps) {
               onClick={() => setDedupeEnabled((p) => !p)}
               className={`glass-pill px-3.5 py-1.5 text-xs font-semibold ${
                 dedupeEnabled
-                  ? 'fk-gradient-border-active text-slate-900 dark:text-white'
-                  : 'text-slate-700 dark:text-slate-300'
+                  ? 'fk-active-surface'
+                  : 'fk-text-secondary'
               }`}
             >
               Deduplicate: {dedupeEnabled ? 'On' : 'Off'}
@@ -412,10 +412,10 @@ export function TextEngine({ tool }: TextEngineProps) {
                   key={s.id}
                   type="button"
                   onClick={() => setSortOrder(s.id)}
-                  className={`px-3 py-1 rounded-full text-xs font-semibold ${
+                  className={`px-3 py-1 rounded-full text-xs font-semibold border transition-colors ${
                     sortOrder === s.id
-                      ? 'fk-gradient-border-active border text-slate-900 dark:text-white'
-                      : 'text-slate-700 dark:text-slate-300'
+                      ? 'fk-active-surface'
+                      : 'border-transparent fk-text-secondary'
                   }`}
                 >
                   {s.label}
@@ -428,8 +428,8 @@ export function TextEngine({ tool }: TextEngineProps) {
               onClick={() => setTrimLines((p) => !p)}
               className={`glass-pill px-3.5 py-1.5 text-xs font-semibold ${
                 trimLines
-                  ? 'fk-gradient-border-active text-slate-900 dark:text-white'
-                  : 'text-slate-700 dark:text-slate-300'
+                  ? 'fk-active-surface'
+                  : 'fk-text-secondary'
               }`}
             >
               Trim Lines: {trimLines ? 'On' : 'Off'}
@@ -440,15 +440,15 @@ export function TextEngine({ tool }: TextEngineProps) {
               onClick={() => setRemoveEmpty((p) => !p)}
               className={`glass-pill px-3.5 py-1.5 text-xs font-semibold ${
                 removeEmpty
-                  ? 'fk-gradient-border-active text-slate-900 dark:text-white'
-                  : 'text-slate-700 dark:text-slate-300'
+                  ? 'fk-active-surface'
+                  : 'fk-text-secondary'
               }`}
             >
               Skip Empty: {removeEmpty ? 'On' : 'Off'}
             </button>
 
             {dedupeResult && (
-              <span className="glass-pill px-3 py-1.5 text-xs font-semibold text-cyan-700 dark:text-cyan-300">
+              <span className="fk-badge-secondary px-3 py-1.5 rounded-full text-xs font-semibold">
                 {dedupeResult.resultLines} kept · {dedupeResult.removedCount} removed
               </span>
             )}
@@ -475,7 +475,7 @@ export function TextEngine({ tool }: TextEngineProps) {
               type="button"
               onClick={() => setUseRegex((p) => !p)}
               className={`glass-pill px-3 py-2 text-xs font-semibold ${
-                useRegex ? 'fk-gradient-border-active' : ''
+                useRegex ? 'fk-active-surface' : 'fk-text-secondary'
               }`}
             >
               Regex: {useRegex ? 'On' : 'Off'}
@@ -484,7 +484,7 @@ export function TextEngine({ tool }: TextEngineProps) {
               type="button"
               onClick={() => setCaseInsensitive((p) => !p)}
               className={`glass-pill px-3 py-2 text-xs font-semibold ${
-                caseInsensitive ? 'fk-gradient-border-active' : ''
+                caseInsensitive ? 'fk-active-surface' : 'fk-text-secondary'
               }`}
             >
               Case Insensitive: {caseInsensitive ? 'On' : 'Off'}
@@ -500,7 +500,7 @@ export function TextEngine({ tool }: TextEngineProps) {
                 type="button"
                 onClick={() => setExtractKind(kind)}
                 className={`glass-pill px-3.5 py-1.5 text-xs font-semibold capitalize ${
-                  extractKind === kind ? 'fk-gradient-border-active' : ''
+                  extractKind === kind ? 'fk-active-surface' : 'fk-text-secondary'
                 }`}
               >
                 Extract {kind}
@@ -517,7 +517,7 @@ export function TextEngine({ tool }: TextEngineProps) {
                 type="button"
                 onClick={() => setReverseBy(by)}
                 className={`glass-pill px-3.5 py-1.5 text-xs font-semibold capitalize ${
-                  reverseBy === by ? 'fk-gradient-border-active' : ''
+                  reverseBy === by ? 'fk-active-surface' : 'fk-text-secondary'
                 }`}
               >
                 Reverse {by}
@@ -534,8 +534,8 @@ export function TextEngine({ tool }: TextEngineProps) {
                   key={unit}
                   type="button"
                   onClick={() => setLoremUnit(unit)}
-                  className={`px-3 py-1 rounded-full text-xs font-semibold capitalize ${
-                    loremUnit === unit ? 'fk-gradient-border-active border' : ''
+                  className={`px-3 py-1 rounded-full text-xs font-semibold capitalize border transition-colors ${
+                    loremUnit === unit ? 'fk-active-surface' : 'border-transparent fk-text-secondary'
                   }`}
                 >
                   {unit}
@@ -555,7 +555,7 @@ export function TextEngine({ tool }: TextEngineProps) {
 
         {mode === 'line-numbers' && (
           <div className="flex items-center gap-3">
-            <label className="text-xs font-semibold uppercase tracking-wider text-slate-600 dark:text-slate-400">
+            <label className="text-xs font-semibold uppercase tracking-wider fk-text-muted">
               Start At
             </label>
             <input
@@ -569,7 +569,7 @@ export function TextEngine({ tool }: TextEngineProps) {
 
         {mode === 'text-repeat' && (
           <div className="flex flex-wrap items-center gap-3">
-            <label className="glass-pill px-3 py-1.5 inline-flex items-center gap-2 text-xs font-semibold">
+            <label className="glass-pill px-3 py-1.5 inline-flex items-center gap-2 text-xs font-semibold fk-text-primary">
               <span>Repeat</span>
               <input
                 type="number"
@@ -590,8 +590,8 @@ export function TextEngine({ tool }: TextEngineProps) {
                   key={opt.label}
                   type="button"
                   onClick={() => setRepeatSep(opt.sep)}
-                  className={`px-3 py-1 rounded-full text-xs font-semibold ${
-                    repeatSep === opt.sep ? 'fk-gradient-border-active border' : ''
+                  className={`px-3 py-1 rounded-full text-xs font-semibold border transition-colors ${
+                    repeatSep === opt.sep ? 'fk-active-surface' : 'border-transparent fk-text-secondary'
                   }`}
                 >
                   {opt.label}
@@ -602,7 +602,7 @@ export function TextEngine({ tool }: TextEngineProps) {
         )}
 
         {mode === 'invisible-clean' && invisibleResult && (
-          <span className="glass-pill px-3 py-1 text-xs font-semibold text-emerald-700 dark:text-emerald-300 inline-block">
+          <span className="fk-badge-secondary px-3 py-1 rounded-full text-xs font-semibold inline-block">
             {invisibleResult.removedCount} invisible character(s) removed
           </span>
         )}
@@ -613,7 +613,7 @@ export function TextEngine({ tool }: TextEngineProps) {
             <div className="lg:col-span-8 space-y-2">
               <label
                 htmlFor="fk-text-input"
-                className="block text-xs font-semibold uppercase tracking-wider text-slate-600 dark:text-slate-400"
+                className="block text-xs font-semibold uppercase tracking-wider fk-text-muted"
               >
                 Your Text
               </label>
@@ -632,35 +632,35 @@ export function TextEngine({ tool }: TextEngineProps) {
 
             <div className="lg:col-span-4 grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-2 gap-3 content-start">
               {[
-                { label: 'Words', value: stats.words, accent: 'text-cyan-600 dark:text-cyan-300' },
+                { label: 'Words', value: stats.words, accent: 'fk-text-accent' },
                 {
                   label: 'Characters',
                   value: stats.characters,
-                  accent: 'text-purple-600 dark:text-purple-300'
+                  accent: 'fk-text-primary'
                 },
                 {
                   label: 'No Spaces',
                   value: stats.charactersNoSpaces,
-                  accent: 'text-pink-600 dark:text-pink-300'
+                  accent: 'fk-text-primary'
                 },
                 {
                   label: 'Sentences',
                   value: stats.sentences,
-                  accent: 'text-emerald-600 dark:text-emerald-300'
+                  accent: 'fk-text-primary'
                 },
                 {
                   label: 'Paragraphs',
                   value: stats.paragraphs,
-                  accent: 'text-amber-600 dark:text-amber-300'
+                  accent: 'fk-text-primary'
                 },
                 {
                   label: 'Reading Time',
                   value: stats.readingTimeLabel,
-                  accent: 'text-cyan-600 dark:text-cyan-300'
+                  accent: 'fk-text-accent'
                 }
               ].map((card) => (
                 <div key={card.label} className="glass p-4 space-y-1">
-                  <div className="text-xs font-medium text-slate-600 dark:text-slate-400">
+                  <div className="text-xs font-medium fk-text-muted">
                     {card.label}
                   </div>
                   <div className={`font-display text-2xl font-bold ${card.accent}`}>
@@ -676,7 +676,7 @@ export function TextEngine({ tool }: TextEngineProps) {
               <div className="space-y-2">
                 <label
                   htmlFor="fk-diff-original"
-                  className="block text-xs font-semibold uppercase tracking-wider text-slate-600 dark:text-slate-400"
+                  className="block text-xs font-semibold uppercase tracking-wider fk-text-muted"
                 >
                   Original Text
                 </label>
@@ -693,7 +693,7 @@ export function TextEngine({ tool }: TextEngineProps) {
               <div className="space-y-2">
                 <label
                   htmlFor="fk-diff-modified"
-                  className="block text-xs font-semibold uppercase tracking-wider text-slate-600 dark:text-slate-400"
+                  className="block text-xs font-semibold uppercase tracking-wider fk-text-muted"
                 >
                   Modified Text
                 </label>
@@ -710,37 +710,37 @@ export function TextEngine({ tool }: TextEngineProps) {
 
             <div className="glass p-4 sm:p-5 space-y-3">
               <div className="flex flex-wrap items-center justify-between gap-2">
-                <span className="text-xs font-semibold uppercase tracking-wider text-slate-600 dark:text-slate-400">
+                <span className="text-xs font-semibold uppercase tracking-wider fk-text-muted">
                   Line-by-Line Diff
                 </span>
                 <div className="flex flex-wrap gap-2 text-xs font-semibold">
-                  <span className="glass-pill px-2.5 py-0.5 text-emerald-600 dark:text-emerald-300">
+                  <span className="glass-pill px-2.5 py-0.5 text-emerald-700 dark:text-[#39FF14]">
                     +{diffResult.added} added
                   </span>
-                  <span className="glass-pill px-2.5 py-0.5 text-rose-600 dark:text-rose-300">
+                  <span className="glass-pill px-2.5 py-0.5 text-rose-700 dark:text-rose-400">
                     -{diffResult.removed} removed
                   </span>
-                  <span className="glass-pill px-2.5 py-0.5 text-slate-700 dark:text-slate-300">
+                  <span className="glass-pill px-2.5 py-0.5 fk-text-secondary">
                     {diffResult.unchanged} unchanged
                   </span>
                 </div>
               </div>
 
-              <div className="rounded-2xl overflow-hidden border border-white/15 divide-y divide-white/10 font-mono text-xs sm:text-sm max-h-96 overflow-y-auto">
+              <div className="rounded-2xl overflow-hidden border fk-divider divide-y font-mono text-xs sm:text-sm max-h-96 overflow-y-auto">
                 {diffResult.lines.length === 0 ? (
-                  <div className="p-4 text-center text-slate-600 dark:text-slate-400">
+                  <div className="p-4 text-center fk-text-muted">
                     Enter text in both panes to see the line diff.
                   </div>
                 ) : (
                   diffResult.lines.map((line, idx) => (
                     <div
                       key={idx}
-                      className={`px-3.5 py-1.5 flex items-start gap-3 ${
+                      className={`px-3.5 py-1.5 flex items-start gap-3 fk-divider ${
                         line.type === 'added'
                           ? 'bg-emerald-500/15 text-emerald-900 dark:text-emerald-200'
                           : line.type === 'removed'
                             ? 'bg-rose-500/15 text-rose-900 dark:text-rose-200'
-                            : 'text-slate-800 dark:text-slate-200'
+                            : 'fk-text-primary'
                       }`}
                     >
                       <span className="w-8 shrink-0 text-right opacity-60 select-none">
@@ -765,7 +765,7 @@ export function TextEngine({ tool }: TextEngineProps) {
               <div className="space-y-2">
                 <label
                   htmlFor="fk-text-input"
-                  className="block text-xs font-semibold uppercase tracking-wider text-slate-600 dark:text-slate-400"
+                  className="block text-xs font-semibold uppercase tracking-wider fk-text-muted"
                 >
                   Input Text
                 </label>
@@ -784,12 +784,12 @@ export function TextEngine({ tool }: TextEngineProps) {
               <div className="flex items-center justify-between">
                 <label
                   htmlFor="fk-text-output"
-                  className="block text-xs font-semibold uppercase tracking-wider text-slate-600 dark:text-slate-400"
+                  className="block text-xs font-semibold uppercase tracking-wider fk-text-muted"
                 >
                   Transformed Output
                 </label>
                 {findReplaceResult?.error && (
-                  <span className="text-xs font-medium text-rose-500">
+                  <span className="text-xs font-medium text-rose-600 dark:text-rose-400">
                     {findReplaceResult.error}
                   </span>
                 )}

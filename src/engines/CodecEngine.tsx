@@ -314,8 +314,8 @@ export function CodecEngine({ tool }: CodecEngineProps) {
       <section aria-label={`${tool.name} workspace`} className="glass p-5 sm:p-7 space-y-5">
         {/* Toolbar */}
         <div className="flex flex-wrap items-center justify-between gap-3">
-          <span className="glass-pill px-3 py-1 text-xs font-semibold text-cyan-700 dark:text-cyan-300 inline-flex items-center gap-1.5">
-            <Terminal className="w-3.5 h-3.5" />
+          <span className="fk-badge-secondary px-3 py-1 rounded-full text-xs font-semibold inline-flex items-center gap-1.5">
+            <Terminal className="w-3.5 h-3.5 fk-icon-accent" />
             <span>CODEC ENGINE · {mode.toUpperCase()}</span>
           </span>
 
@@ -324,12 +324,12 @@ export function CodecEngine({ tool }: CodecEngineProps) {
               type="button"
               onClick={() => copyText(currentOutputText)}
               disabled={!currentOutputText}
-              className="glass-pill px-3.5 py-1.5 inline-flex items-center gap-1.5 text-xs font-semibold text-slate-800 dark:text-slate-100 disabled:opacity-40"
+              className="fk-btn-primary px-3.5 py-1.5 inline-flex items-center gap-1.5 text-xs font-semibold disabled:opacity-40"
             >
               {copiedId === 'main' ? (
-                <Check className="w-3.5 h-3.5 text-emerald-500" />
+                <Check className="w-3.5 h-3.5" />
               ) : (
-                <Copy className="w-3.5 h-3.5 text-cyan-600 dark:text-cyan-300" />
+                <Copy className="w-3.5 h-3.5" />
               )}
               <span>{copiedId === 'main' ? 'Copied' : 'Copy Output'}</span>
             </button>
@@ -337,18 +337,18 @@ export function CodecEngine({ tool }: CodecEngineProps) {
             <button
               type="button"
               onClick={handleReset}
-              className="glass-pill px-3 py-1.5 inline-flex items-center gap-1.5 text-xs font-medium text-slate-800 dark:text-slate-100"
+              className="glass-pill px-3 py-1.5 inline-flex items-center gap-1.5 text-xs font-medium fk-text-primary"
             >
-              <RotateCcw className="w-3.5 h-3.5" />
+              <RotateCcw className="w-3.5 h-3.5 fk-text-muted" />
               <span>Clear / Reset</span>
             </button>
 
             <button
               type="button"
               onClick={handleShareUrl}
-              className="glass-pill px-3 py-1.5 inline-flex items-center gap-1.5 text-xs font-semibold text-cyan-700 dark:text-cyan-300"
+              className="glass-pill px-3 py-1.5 inline-flex items-center gap-1.5 text-xs font-semibold fk-text-primary"
             >
-              <Share2 className="w-3.5 h-3.5" />
+              <Share2 className="w-3.5 h-3.5 fk-icon-accent" />
               <span>Share URL</span>
             </button>
           </div>
@@ -369,10 +369,10 @@ export function CodecEngine({ tool }: CodecEngineProps) {
                   key={act.id}
                   type="button"
                   onClick={() => setJsonAction(act.id)}
-                  className={`px-3.5 py-1.5 rounded-full text-xs font-semibold ${
+                  className={`px-3.5 py-1.5 rounded-full text-xs font-semibold border transition-colors ${
                     jsonAction === act.id
-                      ? 'fk-gradient-border-active border text-slate-900 dark:text-white'
-                      : 'text-slate-700 dark:text-slate-300'
+                      ? 'fk-active-surface'
+                      : 'border-transparent fk-text-secondary'
                   }`}
                 >
                   {act.label}
@@ -387,10 +387,10 @@ export function CodecEngine({ tool }: CodecEngineProps) {
                     key={spaces}
                     type="button"
                     onClick={() => setJsonIndent(spaces)}
-                    className={`px-3 py-1 rounded-full text-xs font-semibold ${
+                    className={`px-3 py-1 rounded-full text-xs font-semibold border transition-colors ${
                       jsonIndent === spaces
-                        ? 'fk-gradient-border-active border text-slate-900 dark:text-white'
-                        : 'text-slate-700 dark:text-slate-300'
+                        ? 'fk-active-surface'
+                        : 'border-transparent fk-text-secondary'
                     }`}
                   >
                     {spaces} spaces
@@ -409,10 +409,10 @@ export function CodecEngine({ tool }: CodecEngineProps) {
                   key={dir}
                   type="button"
                   onClick={() => setDirection(dir)}
-                  className={`px-4 py-1.5 rounded-full text-xs font-semibold capitalize ${
+                  className={`px-4 py-1.5 rounded-full text-xs font-semibold capitalize border transition-colors ${
                     direction === dir
-                      ? 'fk-gradient-border-active border text-slate-900 dark:text-white'
-                      : 'text-slate-700 dark:text-slate-300'
+                      ? 'fk-active-surface'
+                      : 'border-transparent fk-text-secondary'
                   }`}
                 >
                   {mode === 'csv-json'
@@ -431,9 +431,9 @@ export function CodecEngine({ tool }: CodecEngineProps) {
                 setInput(currentOutputText);
                 setDirection((d) => (d === 'encode' ? 'decode' : 'encode'));
               }}
-              className="glass-pill px-3.5 py-1.5 inline-flex items-center gap-1.5 text-xs font-semibold text-slate-800 dark:text-slate-100"
+              className="glass-pill px-3.5 py-1.5 inline-flex items-center gap-1.5 text-xs font-semibold fk-text-primary"
             >
-              <ArrowLeftRight className="w-3.5 h-3.5 text-cyan-600 dark:text-cyan-300" />
+              <ArrowLeftRight className="w-3.5 h-3.5 fk-icon-accent" />
               <span>Use Output as Input</span>
             </button>
           </div>
@@ -444,14 +444,14 @@ export function CodecEngine({ tool }: CodecEngineProps) {
           <div
             className={`glass px-4 py-3 flex flex-wrap items-center justify-between gap-2 text-xs sm:text-sm ${
               jsonResult.valid
-                ? 'border-emerald-400/50 text-emerald-800 dark:text-emerald-200'
-                : 'border-rose-400/50 text-rose-800 dark:text-rose-200'
+                ? 'border-emerald-500/40 dark:border-[#39FF14]/40 text-emerald-800 dark:text-emerald-200'
+                : 'border-rose-500/40 text-rose-800 dark:text-rose-200'
             }`}
           >
             <div className="inline-flex items-center gap-2 font-medium">
               {jsonResult.valid ? (
                 <>
-                  <CheckCircle2 className="w-4 h-4 text-emerald-500 shrink-0" />
+                  <CheckCircle2 className="w-4 h-4 text-emerald-600 dark:text-[#39FF14] shrink-0" />
                   <span>Valid JSON · {jsonResult.stats?.type}</span>
                 </>
               ) : (
@@ -466,7 +466,7 @@ export function CodecEngine({ tool }: CodecEngineProps) {
               )}
             </div>
             {jsonResult.stats && (
-              <span className="glass-pill px-2.5 py-0.5 text-xs font-mono">
+              <span className="glass-pill px-2.5 py-0.5 text-xs font-mono fk-text-primary">
                 {jsonResult.stats.lines} lines · {jsonResult.stats.bytes} B
               </span>
             )}
@@ -476,7 +476,7 @@ export function CodecEngine({ tool }: CodecEngineProps) {
         {/* Base64 / URL Error Banner */}
         {((mode === 'base64' && base64Result && !base64Result.valid) ||
           (mode === 'url-codec' && urlCodecResult && !urlCodecResult.valid)) && (
-          <div className="glass px-4 py-3 border-rose-400/50 text-rose-800 dark:text-rose-200 text-xs sm:text-sm flex items-center gap-2">
+          <div className="glass px-4 py-3 border-rose-500/40 text-rose-800 dark:text-rose-200 text-xs sm:text-sm flex items-center gap-2">
             <AlertTriangle className="w-4 h-4 text-rose-500 shrink-0" />
             <span>{base64Result?.error ?? urlCodecResult?.error}</span>
           </div>
@@ -488,7 +488,7 @@ export function CodecEngine({ tool }: CodecEngineProps) {
             <div className="space-y-2">
               <label
                 htmlFor="fk-jwt-input"
-                className="block text-xs font-semibold uppercase tracking-wider text-slate-600 dark:text-slate-400"
+                className="block text-xs font-semibold uppercase tracking-wider fk-text-muted"
               >
                 Encoded JWT Token
               </label>
@@ -503,7 +503,7 @@ export function CodecEngine({ tool }: CodecEngineProps) {
             </div>
 
             {jwtResult && !jwtResult.valid && (
-              <div className="glass px-4 py-3 border-rose-400/50 text-rose-800 dark:text-rose-200 text-xs sm:text-sm flex items-center gap-2">
+              <div className="glass px-4 py-3 border-rose-500/40 text-rose-800 dark:text-rose-200 text-xs sm:text-sm flex items-center gap-2">
                 <AlertTriangle className="w-4 h-4 text-rose-500 shrink-0" />
                 <span>{jwtResult.error}</span>
               </div>
@@ -515,10 +515,10 @@ export function CodecEngine({ tool }: CodecEngineProps) {
                   <span
                     className={`glass-pill px-3 py-1 text-xs font-semibold ${
                       jwtResult.expiryStatus === 'expired'
-                        ? 'text-rose-700 dark:text-rose-300 border-rose-400/50'
+                        ? 'text-rose-700 dark:text-rose-300 border-rose-500/40'
                         : jwtResult.expiryStatus === 'valid'
-                          ? 'text-emerald-700 dark:text-emerald-300 border-emerald-400/50'
-                          : 'text-slate-700 dark:text-slate-200'
+                          ? 'text-emerald-700 dark:text-[#39FF14] border-emerald-500/40 dark:border-[#39FF14]/40'
+                          : 'fk-text-secondary'
                     }`}
                   >
                     Token Status:{' '}
@@ -531,7 +531,7 @@ export function CodecEngine({ tool }: CodecEngineProps) {
                           : 'No Expiry Claim'}
                   </span>
                   {jwtResult.expiresAtIso && (
-                    <span className="glass-pill px-3 py-1 text-xs font-mono text-slate-700 dark:text-slate-300">
+                    <span className="glass-pill px-3 py-1 text-xs font-mono fk-text-secondary">
                       exp: {jwtResult.expiresAtIso}
                     </span>
                   )}
@@ -540,7 +540,7 @@ export function CodecEngine({ tool }: CodecEngineProps) {
                 <div className="grid grid-cols-1 lg:grid-cols-2 gap-4">
                   <div className="glass p-4 space-y-2">
                     <div className="flex items-center justify-between">
-                      <span className="text-xs font-semibold uppercase tracking-wider text-cyan-700 dark:text-cyan-300">
+                      <span className="text-xs font-semibold uppercase tracking-wider fk-text-accent">
                         Header (Algorithm &amp; Type)
                       </span>
                       <button
@@ -548,7 +548,7 @@ export function CodecEngine({ tool }: CodecEngineProps) {
                         onClick={() =>
                           copyText(JSON.stringify(jwtResult.header, null, 2), 'jwt-hdr', 'Header')
                         }
-                        className="glass-pill px-2.5 py-1 text-xs font-medium"
+                        className="glass-pill px-2.5 py-1 text-xs font-medium fk-text-primary"
                       >
                         Copy
                       </button>
@@ -560,7 +560,7 @@ export function CodecEngine({ tool }: CodecEngineProps) {
 
                   <div className="glass p-4 space-y-2">
                     <div className="flex items-center justify-between">
-                      <span className="text-xs font-semibold uppercase tracking-wider text-purple-700 dark:text-purple-300">
+                      <span className="text-xs font-semibold uppercase tracking-wider fk-text-accent">
                         Payload (Claims)
                       </span>
                       <button
@@ -572,7 +572,7 @@ export function CodecEngine({ tool }: CodecEngineProps) {
                             'Payload'
                           )
                         }
-                        className="glass-pill px-2.5 py-1 text-xs font-medium"
+                        className="glass-pill px-2.5 py-1 text-xs font-medium fk-text-primary"
                       >
                         Copy
                       </button>
@@ -589,16 +589,16 @@ export function CodecEngine({ tool }: CodecEngineProps) {
           <div className="space-y-4">
             <div className="grid grid-cols-1 lg:grid-cols-[1fr_auto] gap-3 items-center">
               <div className="glass-input flex items-center gap-2 px-3.5 py-2.5 font-mono text-sm">
-                <span className="text-slate-500 select-none">/</span>
+                <span className="fk-text-muted select-none">/</span>
                 <input
                   type="text"
                   value={regexPattern}
                   onChange={(e) => setRegexPattern(e.target.value)}
                   placeholder="Enter regex pattern..."
                   aria-label="Regular expression pattern"
-                  className="w-full bg-transparent focus:outline-none text-slate-900 dark:text-white"
+                  className="w-full bg-transparent focus:outline-none fk-text-primary"
                 />
-                <span className="text-slate-500 select-none">/{regexFlags}</span>
+                <span className="fk-text-muted select-none">/{regexFlags}</span>
               </div>
 
               <div className="glass-pill p-1 inline-flex items-center gap-1">
@@ -610,10 +610,10 @@ export function CodecEngine({ tool }: CodecEngineProps) {
                       type="button"
                       onClick={() => toggleRegexFlag(flag)}
                       aria-pressed={active}
-                      className={`px-3 py-1 rounded-full font-mono text-xs font-bold ${
+                      className={`px-3 py-1 rounded-full font-mono text-xs font-bold border transition-colors ${
                         active
-                          ? 'fk-gradient-border-active border text-slate-900 dark:text-white'
-                          : 'text-slate-700 dark:text-slate-300'
+                          ? 'fk-active-surface'
+                          : 'border-transparent fk-text-secondary'
                       }`}
                     >
                       {flag}
@@ -624,7 +624,7 @@ export function CodecEngine({ tool }: CodecEngineProps) {
             </div>
 
             {!regexResult.valid && (
-              <div className="glass px-4 py-3 border-rose-400/50 text-rose-800 dark:text-rose-200 text-xs sm:text-sm flex items-center gap-2">
+              <div className="glass px-4 py-3 border-rose-500/40 text-rose-800 dark:text-rose-200 text-xs sm:text-sm flex items-center gap-2">
                 <AlertTriangle className="w-4 h-4 text-rose-500 shrink-0" />
                 <span>{regexResult.error}</span>
               </div>
@@ -634,7 +634,7 @@ export function CodecEngine({ tool }: CodecEngineProps) {
               <div className="space-y-2">
                 <label
                   htmlFor="fk-regex-text"
-                  className="block text-xs font-semibold uppercase tracking-wider text-slate-600 dark:text-slate-400"
+                  className="block text-xs font-semibold uppercase tracking-wider fk-text-muted"
                 >
                   Test String
                 </label>
@@ -650,10 +650,10 @@ export function CodecEngine({ tool }: CodecEngineProps) {
 
               <div className="space-y-2">
                 <div className="flex items-center justify-between">
-                  <span className="text-xs font-semibold uppercase tracking-wider text-slate-600 dark:text-slate-400">
+                  <span className="text-xs font-semibold uppercase tracking-wider fk-text-muted">
                     Highlighted Matches
                   </span>
-                  <span className="glass-pill px-2.5 py-0.5 text-xs font-semibold text-cyan-700 dark:text-cyan-300">
+                  <span className="fk-badge-secondary px-2.5 py-0.5 rounded-full text-xs font-semibold">
                     {regexResult.matches.length} matches
                   </span>
                 </div>
@@ -662,7 +662,7 @@ export function CodecEngine({ tool }: CodecEngineProps) {
                     seg.isMatch ? (
                       <mark
                         key={i}
-                        className="rounded px-1 py-0.5 bg-cyan-400/35 dark:bg-cyan-400/30 text-slate-950 dark:text-white border border-cyan-400/60"
+                        className="rounded px-1 py-0.5 bg-[#B89B72]/30 dark:bg-[#39FF14]/25 fk-text-primary border border-[#B89B72] dark:border-[#39FF14]"
                       >
                         {seg.text}
                       </mark>
@@ -676,23 +676,23 @@ export function CodecEngine({ tool }: CodecEngineProps) {
 
             {regexResult.matches.length > 0 && (
               <div className="glass p-4 space-y-2">
-                <div className="text-xs font-semibold uppercase tracking-wider text-slate-600 dark:text-slate-400">
+                <div className="text-xs font-semibold uppercase tracking-wider fk-text-muted">
                   Match Details &amp; Capture Groups
                 </div>
                 <div className="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-3 gap-2 max-h-56 overflow-y-auto">
                   {regexResult.matches.slice(0, 30).map((m, idx) => (
                     <div key={idx} className="glass px-3 py-2 text-xs font-mono space-y-1">
-                      <div className="flex justify-between text-slate-600 dark:text-slate-400">
+                      <div className="flex justify-between fk-text-muted">
                         <span>Match #{idx + 1}</span>
                         <span>
                           [{m.index}..{m.end}]
                         </span>
                       </div>
-                      <div className="font-bold text-slate-900 dark:text-white truncate">
+                      <div className="font-bold fk-text-primary truncate">
                         {m.match || '(empty match)'}
                       </div>
                       {m.groups.length > 0 && (
-                        <div className="text-[11px] text-purple-700 dark:text-purple-300 truncate">
+                        <div className="text-[11px] fk-text-accent truncate">
                           Groups: {m.groups.map((g, gi) => `$${gi + 1}=${g}`).join(', ')}
                         </div>
                       )}
@@ -705,7 +705,7 @@ export function CodecEngine({ tool }: CodecEngineProps) {
         ) : mode === 'uuid-generator' ? (
           <div className="space-y-4">
             <div className="flex flex-wrap items-center gap-3">
-              <label className="glass-pill px-3.5 py-1.5 inline-flex items-center gap-2 text-xs font-semibold">
+              <label className="glass-pill px-3.5 py-1.5 inline-flex items-center gap-2 text-xs font-semibold fk-text-primary">
                 <span>Count</span>
                 <input
                   type="number"
@@ -729,7 +729,7 @@ export function CodecEngine({ tool }: CodecEngineProps) {
                   regenerateUuids(uuidCount, next, uuidHyphens);
                 }}
                 className={`glass-pill px-3.5 py-1.5 text-xs font-semibold ${
-                  uuidUpper ? 'fk-gradient-border-active' : ''
+                  uuidUpper ? 'fk-active-surface' : 'fk-text-secondary'
                 }`}
               >
                 Uppercase: {uuidUpper ? 'On' : 'Off'}
@@ -743,7 +743,7 @@ export function CodecEngine({ tool }: CodecEngineProps) {
                   regenerateUuids(uuidCount, uuidUpper, next);
                 }}
                 className={`glass-pill px-3.5 py-1.5 text-xs font-semibold ${
-                  uuidHyphens ? 'fk-gradient-border-active' : ''
+                  uuidHyphens ? 'fk-active-surface' : 'fk-text-secondary'
                 }`}
               >
                 Hyphens: {uuidHyphens ? 'On' : 'Off'}
@@ -752,7 +752,7 @@ export function CodecEngine({ tool }: CodecEngineProps) {
               <button
                 type="button"
                 onClick={() => regenerateUuids(uuidCount, uuidUpper, uuidHyphens)}
-                className="glass-pill fk-gradient-border-active px-4 py-1.5 inline-flex items-center gap-1.5 text-xs font-semibold text-slate-900 dark:text-white"
+                className="fk-btn-primary px-4 py-1.5 inline-flex items-center gap-1.5 text-xs font-semibold"
               >
                 <RefreshCw className="w-3.5 h-3.5" />
                 <span>Generate Batch</span>
@@ -765,13 +765,13 @@ export function CodecEngine({ tool }: CodecEngineProps) {
                   key={`${id}-${idx}`}
                   type="button"
                   onClick={() => copyText(id, `uuid-${idx}`, 'UUID')}
-                  className="glass-interactive px-4 py-3 rounded-2xl flex items-center justify-between gap-3 font-mono text-xs sm:text-sm text-slate-900 dark:text-white"
+                  className="glass-interactive px-4 py-3 rounded-2xl flex items-center justify-between gap-3 font-mono text-xs sm:text-sm fk-text-primary"
                 >
                   <span className="truncate">{id}</span>
                   {copiedId === `uuid-${idx}` ? (
-                    <Check className="w-4 h-4 text-emerald-500 shrink-0" />
+                    <Check className="w-4 h-4 fk-icon-accent shrink-0" />
                   ) : (
-                    <Copy className="w-4 h-4 text-cyan-600 dark:text-cyan-300 shrink-0" />
+                    <Copy className="w-4 h-4 fk-icon-accent shrink-0" />
                   )}
                 </button>
               ))}
@@ -795,7 +795,7 @@ export function CodecEngine({ tool }: CodecEngineProps) {
                 className="glass-input px-4 py-3 font-mono text-base font-bold"
               />
             </div>
-            <div className="glass p-5 font-mono text-lg font-bold text-cyan-700 dark:text-cyan-300">
+            <div className="glass p-5 font-mono text-lg font-bold fk-text-accent">
               {currentOutputText}
             </div>
           </div>
@@ -809,7 +809,7 @@ export function CodecEngine({ tool }: CodecEngineProps) {
                     type="button"
                     onClick={() => setHashAlgo(alg)}
                     className={`glass-pill px-3.5 py-1.5 text-xs font-semibold ${
-                      hashAlgo === alg ? 'fk-gradient-border-active' : ''
+                      hashAlgo === alg ? 'fk-active-surface' : 'fk-text-secondary'
                     }`}
                   >
                     {alg}
@@ -821,7 +821,7 @@ export function CodecEngine({ tool }: CodecEngineProps) {
             <div className="space-y-2">
               <label
                 htmlFor="fk-codec-input"
-                className="block text-xs font-semibold uppercase tracking-wider text-slate-600 dark:text-slate-400"
+                className="block text-xs font-semibold uppercase tracking-wider fk-text-muted"
               >
                 {mode === 'http-status' || mode === 'mime-types' ? 'Filter Query' : 'Input'}
               </label>
@@ -844,7 +844,7 @@ export function CodecEngine({ tool }: CodecEngineProps) {
             <div className="space-y-2">
               <label
                 htmlFor="fk-codec-output"
-                className="block text-xs font-semibold uppercase tracking-wider text-slate-600 dark:text-slate-400"
+                className="block text-xs font-semibold uppercase tracking-wider fk-text-muted"
               >
                 Output
               </label>

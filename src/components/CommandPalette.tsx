@@ -104,29 +104,29 @@ export function CommandPalette({ open, onClose }: CommandPaletteProps) {
         type="button"
         aria-label="Close command palette"
         onClick={onClose}
-        className="fixed inset-0 bg-slate-950/45 backdrop-blur-md cursor-default"
+        className="fixed inset-0 bg-black/45 backdrop-blur-md cursor-default"
       />
 
       {/* Glass command palette panel */}
       <div className="glass-modal relative z-10 w-full max-w-2xl overflow-hidden">
         {/* Search header */}
-        <div className="flex items-center gap-3 px-4 sm:px-5 py-3.5 border-b border-white/15">
-          <Search className="w-5 h-5 text-cyan-500 dark:text-cyan-400 shrink-0" />
+        <div className="flex items-center gap-3 px-4 sm:px-5 py-3.5 border-b fk-divider">
+          <Search className="w-5 h-5 fk-icon-accent shrink-0" />
           <input
             ref={inputRef}
             type="text"
             value={query}
             onChange={(e) => setQuery(e.target.value)}
-            placeholder="Search 500+ browser tools by name, alias, or tag..."
+            placeholder="Search 610+ browser tools by name, alias, or tag..."
             aria-label="Search tools"
-            className="w-full bg-transparent text-base text-slate-900 dark:text-white placeholder:text-slate-600 dark:placeholder:text-slate-400 focus:outline-none"
+            className="w-full bg-transparent text-base fk-text-primary placeholder:text-[#718078] dark:placeholder:text-[#B0B0B0] focus:outline-none"
           />
           {query && (
             <button
               type="button"
               onClick={() => setQuery('')}
               aria-label="Clear search"
-              className="glass-pill p-1.5 text-slate-700 dark:text-slate-300"
+              className="glass-pill p-1.5 fk-text-secondary"
             >
               <X className="w-3.5 h-3.5" />
             </button>
@@ -135,7 +135,7 @@ export function CommandPalette({ open, onClose }: CommandPaletteProps) {
             type="button"
             onClick={onClose}
             aria-label="Close search"
-            className="glass-pill hidden sm:inline-flex items-center px-2.5 py-1 text-xs font-medium text-slate-700 dark:text-slate-300"
+            className="glass-pill hidden sm:inline-flex items-center px-2.5 py-1 text-xs font-medium fk-text-secondary"
           >
             Esc
           </button>
@@ -143,23 +143,23 @@ export function CommandPalette({ open, onClose }: CommandPaletteProps) {
 
         {/* Results */}
         <div ref={listRef} className="max-h-[55vh] overflow-y-auto p-2 sm:p-3 space-y-1.5">
-          <div className="px-2.5 py-1 flex items-center justify-between text-xs font-medium uppercase tracking-wider text-slate-600 dark:text-slate-400">
-            <span>{query.trim() ? 'Matching Tools' : 'Starter & Popular Tools'}</span>
+          <div className="px-2.5 py-1 flex items-center justify-between text-xs font-medium uppercase tracking-wider fk-text-muted">
+            <span>{query.trim() ? 'Matching Tools' : 'All Tools'}</span>
             <span>{results.length} found</span>
           </div>
 
           {results.length === 0 ? (
             <div className="py-10 px-4 text-center">
-              <Sparkles className="w-8 h-8 mx-auto mb-2.5 text-purple-500 dark:text-purple-400 opacity-80" />
-              <p className="text-sm font-medium text-slate-800 dark:text-slate-200">
+              <Sparkles className="w-8 h-8 mx-auto mb-2.5 fk-icon-accent opacity-80" />
+              <p className="text-sm font-medium fk-text-primary">
                 No tools matched &ldquo;{query}&rdquo;
               </p>
-              <p className="text-xs text-slate-600 dark:text-slate-400 mt-1">
-                Try searching &ldquo;length&rdquo;, &ldquo;emi&rdquo;, &ldquo;loan&rdquo;, or &ldquo;distance&rdquo;.
+              <p className="text-xs fk-text-muted mt-1">
+                Try searching &ldquo;length&rdquo;, &ldquo;emi&rdquo;, &ldquo;loan&rdquo;, or &ldquo;json&rdquo;.
               </p>
             </div>
           ) : (
-            results.map((tool, index) => {
+            results.slice(0, 60).map((tool, index) => {
               const category = getCategoryById(tool.category);
               const isActive = index === activeIndex;
               return (
@@ -171,30 +171,30 @@ export function CommandPalette({ open, onClose }: CommandPaletteProps) {
                   onClick={() => selectTool(tool)}
                   className={`w-full text-left flex items-center gap-3.5 px-3.5 py-3 rounded-2xl border transition-all duration-200 ${
                     isActive
-                      ? 'fk-gradient-border-active shadow-[inset_0_1px_0_rgba(255,255,255,0.4)]'
-                      : 'border-transparent hover:bg-white/10'
+                      ? 'fk-active-surface'
+                      : 'border-transparent hover:bg-black/5 dark:hover:bg-white/5'
                   }`}
                 >
-                  <div className="glass-pill w-10 h-10 flex items-center justify-center shrink-0 text-cyan-600 dark:text-cyan-300">
+                  <div className="glass-pill w-10 h-10 flex items-center justify-center shrink-0 fk-icon-accent">
                     <DynamicIcon name={tool.icon} className="w-5 h-5" />
                   </div>
                   <div className="min-w-0 flex-1">
                     <div className="flex items-center gap-2">
-                      <span className="font-semibold text-sm sm:text-base text-slate-900 dark:text-white truncate">
+                      <span className="font-semibold text-sm sm:text-base fk-text-primary truncate">
                         {tool.name}
                       </span>
                       {category && (
-                        <span className="glass-pill px-2 py-0.5 text-[11px] font-medium text-slate-700 dark:text-slate-300 shrink-0">
+                        <span className="fk-badge-secondary px-2 py-0.5 text-[11px] font-medium shrink-0">
                           {category.shortName}
                         </span>
                       )}
                     </div>
-                    <p className="text-xs text-slate-700 dark:text-slate-300 truncate mt-0.5">
+                    <p className="text-xs fk-text-secondary truncate mt-0.5">
                       {tool.description}
                     </p>
                   </div>
                   {isActive && (
-                    <span className="hidden sm:inline-flex items-center gap-1 text-xs font-medium text-cyan-600 dark:text-cyan-300 shrink-0">
+                    <span className="hidden sm:inline-flex items-center gap-1 text-xs font-semibold fk-text-accent shrink-0">
                       Open <CornerDownLeft className="w-3.5 h-3.5" />
                     </span>
                   )}
@@ -205,7 +205,7 @@ export function CommandPalette({ open, onClose }: CommandPaletteProps) {
         </div>
 
         {/* Footer keyboard hints */}
-        <div className="flex items-center justify-between px-4 sm:px-5 py-2.5 border-t border-white/15 text-xs text-slate-600 dark:text-slate-400">
+        <div className="flex items-center justify-between px-4 sm:px-5 py-2.5 border-t fk-divider text-xs fk-text-muted">
           <div className="flex items-center gap-3">
             <span className="inline-flex items-center gap-1">
               <kbd className="glass-pill px-1.5 py-0.5 text-[11px]">↑</kbd>

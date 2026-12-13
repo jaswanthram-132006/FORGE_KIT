@@ -81,7 +81,7 @@ export function EngineMount({ tool }: EngineMountProps) {
       );
     default:
       return (
-        <div className="glass p-6 text-center text-sm text-slate-700 dark:text-slate-300">
+        <div className="glass p-6 text-center text-sm fk-text-secondary">
           Unsupported engine: <code>{tool.engine}</code>
         </div>
       );

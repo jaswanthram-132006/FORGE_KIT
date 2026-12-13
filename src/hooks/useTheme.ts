@@ -4,20 +4,15 @@ export type Theme = 'dark' | 'light';
 
 const THEME_STORAGE_KEY = 'forgekit-theme';
 
-function getSystemTheme(): Theme {
-  if (typeof window === 'undefined' || !window.matchMedia) return 'dark';
-  return window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
-}
-
 function getInitialTheme(): Theme {
-  if (typeof window === 'undefined') return 'dark';
+  if (typeof window === 'undefined') return 'light';
   try {
     const stored = window.localStorage.getItem(THEME_STORAGE_KEY);
     if (stored === 'dark' || stored === 'light') return stored;
   } catch {
     // Ignore storage access failures
   }
-  return getSystemTheme();
+  return 'light';
 }
 
 function applyThemeToDom(theme: Theme) {
@@ -27,7 +22,7 @@ function applyThemeToDom(theme: Theme) {
   root.classList.add(theme);
   const metaTheme = document.querySelector('meta[name="theme-color"]');
   if (metaTheme) {
-    metaTheme.setAttribute('content', theme === 'dark' ? '#0b1020' : '#e8efff');
+    metaTheme.setAttribute('content', theme === 'dark' ? '#1C1C1C' : '#F2EFE7');
   }
 }
 
@@ -37,25 +32,6 @@ export function useTheme() {
   useEffect(() => {
     applyThemeToDom(theme);
   }, [theme]);
-
-  useEffect(() => {
-    if (typeof window === 'undefined' || !window.matchMedia) return;
-    const media = window.matchMedia('(prefers-color-scheme: dark)');
-
-    const handleChange = (event: MediaQueryListEvent) => {
-      try {
-        const stored = window.localStorage.getItem(THEME_STORAGE_KEY);
-        if (stored !== 'dark' && stored !== 'light') {
-          setThemeState(event.matches ? 'dark' : 'light');
-        }
-      } catch {
-        setThemeState(event.matches ? 'dark' : 'light');
-      }
-    };
-
-    media.addEventListener('change', handleChange);
-    return () => media.removeEventListener('change', handleChange);
-  }, []);
 
   const setTheme = useCallback((next: Theme) => {
     setThemeState(next);

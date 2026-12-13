@@ -20,15 +20,15 @@ export function ToolCard({ tool, isFavorite, onToggleFavorite }: ToolCardProps) 
           to={`/tool/${tool.slug}`}
           className="flex items-center gap-3 min-w-0 flex-1 rounded-2xl"
         >
-          <div className="glass-pill w-11 h-11 flex items-center justify-center shrink-0 text-cyan-600 dark:text-cyan-300">
+          <div className="glass-pill w-11 h-11 flex items-center justify-center shrink-0 fk-icon-accent">
             <DynamicIcon name={tool.icon} className="w-5 h-5" />
           </div>
           <div className="min-w-0">
-            <h3 className="font-display font-semibold text-base text-slate-900 dark:text-white truncate group-hover:text-cyan-700 dark:group-hover:text-cyan-300 transition-colors">
+            <h3 className="font-display font-semibold text-base fk-text-primary truncate group-hover:text-[#8A6F47] dark:group-hover:text-[#39FF14] transition-colors duration-300">
               {tool.name}
             </h3>
             {category && (
-              <span className="text-xs font-medium text-slate-600 dark:text-slate-400">
+              <span className="text-xs font-medium fk-text-muted">
                 {category.shortName}
               </span>
             )}
@@ -42,8 +42,8 @@ export function ToolCard({ tool, isFavorite, onToggleFavorite }: ToolCardProps) 
           aria-pressed={isFavorite}
           className={`glass-pill w-11 h-11 flex items-center justify-center shrink-0 ${
             isFavorite
-              ? 'text-amber-500 dark:text-amber-300 border-amber-400/50'
-              : 'text-slate-600 dark:text-slate-300'
+              ? 'fk-active-surface fk-icon-accent'
+              : 'fk-text-muted'
           }`}
         >
           <Star className={`w-4 h-4 ${isFavorite ? 'fill-current' : ''}`} />
@@ -51,7 +51,7 @@ export function ToolCard({ tool, isFavorite, onToggleFavorite }: ToolCardProps) 
       </div>
 
       <Link to={`/tool/${tool.slug}`} className="mt-3.5 block rounded-xl">
-        <p className="text-sm text-slate-700 dark:text-slate-300 line-clamp-2 leading-relaxed">
+        <p className="text-sm fk-text-secondary line-clamp-2 leading-relaxed">
           {tool.description}
         </p>
 
@@ -60,14 +60,14 @@ export function ToolCard({ tool, isFavorite, onToggleFavorite }: ToolCardProps) 
             {tool.tags.slice(0, 3).map((tag) => (
               <span
                 key={tag}
-                className="glass-pill px-2.5 py-0.5 text-[11px] font-medium text-slate-700 dark:text-slate-300"
+                className="fk-badge-secondary px-2.5 py-0.5 text-[11px] font-medium"
               >
                 #{tag}
               </span>
             ))}
           </div>
 
-          <span className="inline-flex items-center gap-1 text-xs font-semibold text-cyan-700 dark:text-cyan-300 shrink-0">
+          <span className="inline-flex items-center gap-1 text-xs font-semibold fk-text-accent shrink-0">
             Open
             <ArrowUpRight className="w-3.5 h-3.5 transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
           </span>

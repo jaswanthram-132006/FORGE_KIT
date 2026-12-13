@@ -20,11 +20,11 @@ export function NotFoundPage() {
         </div>
 
         <div className="space-y-2">
-          <p className="font-display text-5xl font-bold fk-gradient-text">404</p>
-          <h1 className="font-display text-2xl font-bold text-slate-900 dark:text-white">
+          <p className="font-display text-5xl font-bold fk-wordmark-accent">404</p>
+          <h1 className="font-display text-2xl font-bold fk-text-primary">
             Tool or page not found
           </h1>
-          <p className="text-sm text-slate-700 dark:text-slate-300 leading-relaxed">
+          <p className="text-sm fk-text-secondary leading-relaxed">
             The utility you&apos;re looking for isn&apos;t forged at this URL yet. Jump back home or
             press <kbd className="glass-pill px-2 py-0.5 text-xs font-semibold">Ctrl+K</kbd> to
             search available tools.
@@ -34,7 +34,7 @@ export function NotFoundPage() {
         <div className="flex flex-wrap items-center justify-center gap-3 pt-2">
           <Link
             to="/"
-            className="glass-pill fk-gradient-border-active px-5 py-2.5 inline-flex items-center gap-2 text-sm font-semibold text-slate-900 dark:text-white"
+            className="fk-btn-primary px-5 py-2.5 min-h-[44px] inline-flex items-center gap-2 text-sm"
           >
             <Home className="w-4 h-4" />
             <span>Back to Home</span>
@@ -42,9 +42,9 @@ export function NotFoundPage() {
           <button
             type="button"
             onClick={openPalette}
-            className="glass-pill px-5 py-2.5 inline-flex items-center gap-2 text-sm font-medium text-slate-800 dark:text-slate-100"
+            className="glass-pill px-5 py-2.5 min-h-[44px] inline-flex items-center gap-2 text-sm font-medium fk-text-primary"
           >
-            <Search className="w-4 h-4 text-cyan-600 dark:text-cyan-300" />
+            <Search className="w-4 h-4 fk-icon-accent" />
             <span>Search Tools</span>
           </button>
         </div>

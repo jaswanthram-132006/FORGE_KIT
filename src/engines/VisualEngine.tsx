@@ -326,8 +326,8 @@ export function VisualEngine({ tool }: VisualEngineProps) {
     <div className="space-y-5">
       <section aria-label={`${tool.name} workspace`} className="glass p-5 sm:p-7 space-y-6">
         <div className="flex flex-wrap items-center justify-between gap-3">
-          <span className="glass-pill px-3 py-1 text-xs font-semibold text-purple-700 dark:text-purple-300 inline-flex items-center gap-1.5">
-            <Palette className="w-3.5 h-3.5" />
+          <span className="fk-badge-secondary px-3 py-1 rounded-full text-xs font-semibold inline-flex items-center gap-1.5">
+            <Palette className="w-3.5 h-3.5 fk-icon-accent" />
             <span>VISUAL ENGINE · {mode.toUpperCase()}</span>
           </span>
 
@@ -335,12 +335,12 @@ export function VisualEngine({ tool }: VisualEngineProps) {
             <button
               type="button"
               onClick={() => copyText(cssOutput, 'css', 'CSS')}
-              className="glass-pill px-3.5 py-1.5 inline-flex items-center gap-1.5 text-xs font-semibold"
+              className="fk-btn-primary px-3.5 py-1.5 inline-flex items-center gap-1.5 text-xs font-semibold"
             >
               {copiedId === 'css' ? (
-                <Check className="w-3.5 h-3.5 text-emerald-500" />
+                <Check className="w-3.5 h-3.5" />
               ) : (
-                <Copy className="w-3.5 h-3.5 text-cyan-600 dark:text-cyan-300" />
+                <Copy className="w-3.5 h-3.5" />
               )}
               <span>{copiedId === 'css' ? 'Copied' : 'Copy CSS'}</span>
             </button>
@@ -348,18 +348,18 @@ export function VisualEngine({ tool }: VisualEngineProps) {
             <button
               type="button"
               onClick={handleReset}
-              className="glass-pill px-3 py-1.5 inline-flex items-center gap-1.5 text-xs font-medium"
+              className="glass-pill px-3 py-1.5 inline-flex items-center gap-1.5 text-xs font-medium fk-text-primary"
             >
-              <RotateCcw className="w-3.5 h-3.5" />
+              <RotateCcw className="w-3.5 h-3.5 fk-text-muted" />
               <span>Reset</span>
             </button>
 
             <button
               type="button"
               onClick={handleShareUrl}
-              className="glass-pill px-3 py-1.5 inline-flex items-center gap-1.5 text-xs font-semibold text-cyan-700 dark:text-cyan-300"
+              className="glass-pill px-3 py-1.5 inline-flex items-center gap-1.5 text-xs font-semibold fk-text-primary"
             >
-              <Share2 className="w-3.5 h-3.5" />
+              <Share2 className="w-3.5 h-3.5 fk-icon-accent" />
               <span>Share URL</span>
             </button>
           </div>
@@ -380,7 +380,7 @@ export function VisualEngine({ tool }: VisualEngineProps) {
                 <div className="flex-1 space-y-1">
                   <label
                     htmlFor="fk-hex-input"
-                    className="block text-xs font-semibold uppercase tracking-wider text-slate-600 dark:text-slate-400"
+                    className="block text-xs font-semibold uppercase tracking-wider fk-text-muted"
                   >
                     HEX Color
                   </label>
@@ -397,7 +397,7 @@ export function VisualEngine({ tool }: VisualEngineProps) {
               <div className="space-y-2.5 pt-1">
                 {(['r', 'g', 'b'] as const).map((channel) => (
                   <div key={channel} className="flex items-center gap-3">
-                    <span className="w-6 font-mono text-xs font-bold uppercase text-slate-600 dark:text-slate-300">
+                    <span className="w-6 font-mono text-xs font-bold uppercase fk-text-muted">
                       {channel}
                     </span>
                     <input
@@ -413,9 +413,9 @@ export function VisualEngine({ tool }: VisualEngineProps) {
                           })
                         )
                       }
-                      className="flex-1 accent-cyan-400 cursor-pointer"
+                      className="flex-1 cursor-pointer"
                     />
-                    <span className="w-9 text-right font-mono text-xs font-semibold">
+                    <span className="w-9 text-right font-mono text-xs font-semibold fk-text-primary">
                       {parsedColor.rgb[channel]}
                     </span>
                   </div>
@@ -423,7 +423,7 @@ export function VisualEngine({ tool }: VisualEngineProps) {
               </div>
 
               <div className="flex items-center gap-3">
-                <span className="w-6 font-mono text-xs font-bold uppercase text-slate-600 dark:text-slate-300">
+                <span className="w-6 font-mono text-xs font-bold uppercase fk-text-muted">
                   L
                 </span>
                 <input
@@ -441,9 +441,9 @@ export function VisualEngine({ tool }: VisualEngineProps) {
                       )
                     )
                   }
-                  className="flex-1 accent-purple-400 cursor-pointer"
+                  className="flex-1 cursor-pointer"
                 />
-                <span className="w-9 text-right font-mono text-xs font-semibold">
+                <span className="w-9 text-right font-mono text-xs font-semibold fk-text-primary">
                   {parsedColor.hsl.l}%
                 </span>
               </div>
@@ -454,7 +454,7 @@ export function VisualEngine({ tool }: VisualEngineProps) {
                 className="glass h-32 rounded-3xl flex items-end p-4"
                 style={{ backgroundColor: parsedColor.hex }}
               >
-                <span className="glass-pill px-3 py-1 font-mono text-xs font-bold text-slate-900 bg-white/75">
+                <span className="px-3 py-1 rounded-full font-mono text-xs font-bold text-[#202321] bg-white/85">
                   {parsedColor.hex}
                 </span>
               </div>
@@ -473,17 +473,17 @@ export function VisualEngine({ tool }: VisualEngineProps) {
                     className="glass-interactive p-4 text-left flex items-center justify-between gap-2"
                   >
                     <div className="min-w-0">
-                      <div className="text-[11px] font-semibold uppercase tracking-wider text-slate-600 dark:text-slate-400">
+                      <div className="text-[11px] font-semibold uppercase tracking-wider fk-text-muted">
                         {fmt.label}
                       </div>
-                      <div className="font-mono text-sm font-bold text-slate-900 dark:text-white truncate">
+                      <div className="font-mono text-sm font-bold fk-text-primary truncate">
                         {fmt.value}
                       </div>
                     </div>
                     {copiedId === fmt.id ? (
-                      <Check className="w-4 h-4 text-emerald-500 shrink-0" />
+                      <Check className="w-4 h-4 fk-icon-accent shrink-0" />
                     ) : (
-                      <Copy className="w-4 h-4 text-cyan-600 dark:text-cyan-300 shrink-0" />
+                      <Copy className="w-4 h-4 fk-icon-accent shrink-0" />
                     )}
                   </button>
                 ))}
@@ -499,7 +499,7 @@ export function VisualEngine({ tool }: VisualEngineProps) {
               <div className="space-y-2">
                 <label
                   htmlFor="fk-fg-hex"
-                  className="block text-xs font-semibold uppercase tracking-wider text-slate-600 dark:text-slate-400"
+                  className="block text-xs font-semibold uppercase tracking-wider fk-text-muted"
                 >
                   Foreground Text Color
                 </label>
@@ -526,16 +526,16 @@ export function VisualEngine({ tool }: VisualEngineProps) {
                   setFgHex(bgHex);
                   setBgHex(fgHex);
                 }}
-                className="glass-pill w-full py-2 inline-flex items-center justify-center gap-2 text-xs font-semibold"
+                className="glass-pill w-full py-2 inline-flex items-center justify-center gap-2 text-xs font-semibold fk-text-primary"
               >
-                <ArrowLeftRight className="w-3.5 h-3.5 text-cyan-600 dark:text-cyan-300" />
+                <ArrowLeftRight className="w-3.5 h-3.5 fk-icon-accent" />
                 <span>Swap Foreground &amp; Background</span>
               </button>
 
               <div className="space-y-2">
                 <label
                   htmlFor="fk-bg-hex"
-                  className="block text-xs font-semibold uppercase tracking-wider text-slate-600 dark:text-slate-400"
+                  className="block text-xs font-semibold uppercase tracking-wider fk-text-muted"
                 >
                   Background Color
                 </label>
@@ -579,9 +579,9 @@ export function VisualEngine({ tool }: VisualEngineProps) {
 
               {contrastResult && (
                 <div className="grid grid-cols-2 sm:grid-cols-5 gap-3">
-                  <div className="glass fk-gradient-border-active p-4 col-span-2 sm:col-span-1">
-                    <div className="text-xs text-slate-600 dark:text-slate-300">Ratio</div>
-                    <div className="font-display text-xl font-bold text-slate-900 dark:text-white">
+                  <div className="glass fk-active-surface p-4 col-span-2 sm:col-span-1">
+                    <div className="text-xs fk-text-muted">Ratio</div>
+                    <div className="font-display text-xl font-bold fk-text-primary">
                       {contrastResult.formatted}
                     </div>
                   </div>
@@ -592,14 +592,14 @@ export function VisualEngine({ tool }: VisualEngineProps) {
                     { label: 'AAA Large', pass: contrastResult.aaaLarge }
                   ].map((item) => (
                     <div key={item.label} className="glass p-3.5 space-y-1">
-                      <div className="text-[11px] text-slate-600 dark:text-slate-400">
+                      <div className="text-[11px] fk-text-muted">
                         {item.label}
                       </div>
                       <div
                         className={`inline-flex items-center gap-1 text-xs font-bold ${
                           item.pass
-                            ? 'text-emerald-600 dark:text-emerald-300'
-                            : 'text-rose-600 dark:text-rose-300'
+                            ? 'text-emerald-700 dark:text-[#39FF14]'
+                            : 'text-rose-600 dark:text-rose-400'
                         }`}
                       >
                         {item.pass ? (
@@ -627,10 +627,10 @@ export function VisualEngine({ tool }: VisualEngineProps) {
                     key={t}
                     type="button"
                     onClick={() => setGradType(t)}
-                    className={`py-1.5 rounded-full text-xs font-semibold capitalize ${
+                    className={`py-1.5 rounded-full text-xs font-semibold capitalize border transition-colors ${
                       gradType === t
-                        ? 'fk-gradient-border-active border text-slate-900 dark:text-white'
-                        : 'text-slate-700 dark:text-slate-300'
+                        ? 'fk-active-surface'
+                        : 'border-transparent fk-text-secondary'
                     }`}
                   >
                     {t}
@@ -640,8 +640,8 @@ export function VisualEngine({ tool }: VisualEngineProps) {
 
               {gradType !== 'radial' && (
                 <div className="space-y-1.5">
-                  <div className="flex justify-between text-xs font-semibold">
-                    <span>Angle</span>
+                  <div className="flex justify-between text-xs font-semibold fk-text-primary">
+                    <span className="fk-text-muted uppercase tracking-wider">Angle</span>
                     <span>{gradAngle}°</span>
                   </div>
                   <input
@@ -650,14 +650,14 @@ export function VisualEngine({ tool }: VisualEngineProps) {
                     max={360}
                     value={gradAngle}
                     onChange={(e) => setGradAngle(Number(e.target.value))}
-                    className="w-full accent-cyan-400 cursor-pointer"
+                    className="w-full cursor-pointer"
                   />
                 </div>
               )}
 
               <div className="space-y-2.5">
                 <div className="flex items-center justify-between">
-                  <span className="text-xs font-semibold uppercase tracking-wider text-slate-600 dark:text-slate-400">
+                  <span className="text-xs font-semibold uppercase tracking-wider fk-text-muted">
                     Color Stops
                   </span>
                   <button
@@ -668,9 +668,9 @@ export function VisualEngine({ tool }: VisualEngineProps) {
                         { color: '#22d3ee', position: 100 }
                       ])
                     }
-                    className="glass-pill px-2.5 py-1 inline-flex items-center gap-1 text-xs font-semibold"
+                    className="glass-pill px-2.5 py-1 inline-flex items-center gap-1 text-xs font-semibold fk-text-primary"
                   >
-                    <Plus className="w-3 h-3" />
+                    <Plus className="w-3 h-3 fk-icon-accent" />
                     <span>Add Stop</span>
                   </button>
                 </div>
@@ -701,9 +701,9 @@ export function VisualEngine({ tool }: VisualEngineProps) {
                           )
                         )
                       }
-                      className="flex-1 accent-purple-400 cursor-pointer"
+                      className="flex-1 cursor-pointer"
                     />
-                    <span className="w-10 text-right font-mono text-xs">{stop.position}%</span>
+                    <span className="w-10 text-right font-mono text-xs fk-text-primary">{stop.position}%</span>
                     {gradStops.length > 2 && (
                       <button
                         type="button"
@@ -783,7 +783,7 @@ export function VisualEngine({ tool }: VisualEngineProps) {
                 }
               ].map((ctrl) => (
                 <div key={ctrl.label} className="space-y-1">
-                  <div className="text-xs font-semibold text-slate-700 dark:text-slate-300">
+                  <div className="text-xs font-semibold fk-text-secondary">
                     {ctrl.label}
                   </div>
                   <input
@@ -793,13 +793,13 @@ export function VisualEngine({ tool }: VisualEngineProps) {
                     step={ctrl.step}
                     value={ctrl.value}
                     onChange={(e) => ctrl.onChange(Number(e.target.value))}
-                    className="w-full accent-cyan-400 cursor-pointer"
+                    className="w-full cursor-pointer"
                   />
                 </div>
               ))}
 
               <div className="flex items-center justify-between pt-1">
-                <span className="text-xs font-semibold text-slate-700 dark:text-slate-300">
+                <span className="text-xs font-semibold fk-text-secondary">
                   Tint Color
                 </span>
                 <input
@@ -813,10 +813,10 @@ export function VisualEngine({ tool }: VisualEngineProps) {
 
             <div className="lg:col-span-7">
               <div
-                className="relative h-64 rounded-3xl overflow-hidden flex items-center justify-center p-6 border border-white/20"
+                className="relative h-64 rounded-3xl overflow-hidden flex items-center justify-center p-6 border fk-divider"
                 style={{
                   background:
-                    'linear-gradient(135deg, #0b1020 0%, #38bdf8 35%, #a855f7 68%, #f472b6 100%)'
+                    'linear-gradient(135deg, #202321 0%, #B89B72 52%, #718078 100%)'
                 }}
               >
                 <div
@@ -855,7 +855,7 @@ export function VisualEngine({ tool }: VisualEngineProps) {
                 { label: `Spread (${shadowSpread}px)`, min: -40, max: 40, value: shadowSpread, set: setShadowSpread }
               ].map((ctrl) => (
                 <div key={ctrl.label} className="space-y-1">
-                  <div className="text-xs font-semibold text-slate-700 dark:text-slate-300">
+                  <div className="text-xs font-semibold fk-text-secondary">
                     {ctrl.label}
                   </div>
                   <input
@@ -864,13 +864,13 @@ export function VisualEngine({ tool }: VisualEngineProps) {
                     max={ctrl.max}
                     value={ctrl.value}
                     onChange={(e) => ctrl.set(Number(e.target.value))}
-                    className="w-full accent-purple-400 cursor-pointer"
+                    className="w-full cursor-pointer"
                   />
                 </div>
               ))}
 
               <div className="space-y-1">
-                <div className="text-xs font-semibold text-slate-700 dark:text-slate-300">
+                <div className="text-xs font-semibold fk-text-secondary">
                   Opacity ({shadowOpacity.toFixed(2)})
                 </div>
                 <input
@@ -880,7 +880,7 @@ export function VisualEngine({ tool }: VisualEngineProps) {
                   step={0.02}
                   value={shadowOpacity}
                   onChange={(e) => setShadowOpacity(Number(e.target.value))}
-                  className="w-full accent-purple-400 cursor-pointer"
+                  className="w-full cursor-pointer"
                 />
               </div>
 
@@ -896,7 +896,7 @@ export function VisualEngine({ tool }: VisualEngineProps) {
                   type="button"
                   onClick={() => setShadowInset((p) => !p)}
                   className={`glass-pill px-3.5 py-1.5 text-xs font-semibold ${
-                    shadowInset ? 'fk-gradient-border-active' : ''
+                    shadowInset ? 'fk-active-surface' : 'fk-text-secondary'
                   }`}
                 >
                   Inset: {shadowInset ? 'On' : 'Off'}
@@ -907,7 +907,7 @@ export function VisualEngine({ tool }: VisualEngineProps) {
             <div className="lg:col-span-7">
               <div className="glass h-64 flex items-center justify-center p-6">
                 <div
-                  className="glass w-48 h-32 flex items-center justify-center font-display font-bold text-sm"
+                  className="glass w-48 h-32 flex items-center justify-center font-display font-bold text-sm fk-text-primary"
                   style={{
                     boxShadow: generateBoxShadowValue({
                       x: shadowX,
@@ -938,21 +938,21 @@ export function VisualEngine({ tool }: VisualEngineProps) {
                 { label: `Bottom Left (${brBottomLeft}px)`, val: brBottomLeft, set: setBrBottomLeft }
               ].map((c) => (
                 <div key={c.label} className="space-y-1">
-                  <div className="text-xs font-semibold">{c.label}</div>
+                  <div className="text-xs font-semibold fk-text-secondary">{c.label}</div>
                   <input
                     type="range"
                     min={0}
                     max={96}
                     value={c.val}
                     onChange={(e) => c.set(Number(e.target.value))}
-                    className="w-full accent-cyan-400 cursor-pointer"
+                    className="w-full cursor-pointer"
                   />
                 </div>
               ))}
             </div>
             <div className="lg:col-span-7 glass h-60 flex items-center justify-center p-6">
               <div
-                className="w-48 h-40 border border-white/40 bg-gradient-to-br from-cyan-400/50 via-purple-500/40 to-pink-400/50"
+                className="w-48 h-40 border border-[#B89B72] dark:border-[#39FF14]/60 bg-[#B89B72]/35 dark:bg-[#39FF14]/20"
                 style={{
                   borderRadius: `${brTopLeft}px ${brTopRight}px ${brBottomRight}px ${brBottomLeft}px`
                 }}
@@ -971,7 +971,7 @@ export function VisualEngine({ tool }: VisualEngineProps) {
               { label: 'Max Viewport (px)', val: clampMaxVw, set: setClampMaxVw }
             ].map((f) => (
               <div key={f.label} className="glass p-4 space-y-1.5">
-                <span className="text-xs font-semibold uppercase tracking-wider text-slate-600 dark:text-slate-400">
+                <span className="text-xs font-semibold uppercase tracking-wider fk-text-muted">
                   {f.label}
                 </span>
                 <input
@@ -995,14 +995,14 @@ export function VisualEngine({ tool }: VisualEngineProps) {
                 { label: `Blur (${tsBlur}px)`, min: 0, max: 40, val: tsBlur, set: setTsBlur }
               ].map((c) => (
                 <div key={c.label} className="space-y-1">
-                  <div className="text-xs font-semibold">{c.label}</div>
+                  <div className="text-xs font-semibold fk-text-secondary">{c.label}</div>
                   <input
                     type="range"
                     min={c.min}
                     max={c.max}
                     value={c.val}
                     onChange={(e) => c.set(Number(e.target.value))}
-                    className="w-full accent-cyan-400 cursor-pointer"
+                    className="w-full cursor-pointer"
                   />
                 </div>
               ))}
@@ -1020,13 +1020,13 @@ export function VisualEngine({ tool }: VisualEngineProps) {
                   step={0.05}
                   value={tsOpacity}
                   onChange={(e) => setTsOpacity(Number(e.target.value))}
-                  className="w-40 accent-purple-400 cursor-pointer"
+                  className="w-40 cursor-pointer"
                 />
               </div>
             </div>
             <div className="lg:col-span-7 glass h-48 flex items-center justify-center p-6">
               <div
-                className="font-display text-3xl sm:text-4xl font-bold"
+                className="font-display text-3xl sm:text-4xl font-bold fk-text-primary"
                 style={{
                   textShadow: generateTextShadowValue({
                     x: tsX,
@@ -1056,14 +1056,14 @@ export function VisualEngine({ tool }: VisualEngineProps) {
                 { label: `Hue Rotate (${fHue}deg)`, min: 0, max: 360, val: fHue, set: setFHue }
               ].map((c) => (
                 <div key={c.label} className="space-y-1">
-                  <div className="text-xs font-semibold">{c.label}</div>
+                  <div className="text-xs font-semibold fk-text-secondary">{c.label}</div>
                   <input
                     type="range"
                     min={c.min}
                     max={c.max}
                     value={c.val}
                     onChange={(e) => c.set(Number(e.target.value))}
-                    className="w-full accent-pink-400 cursor-pointer"
+                    className="w-full cursor-pointer"
                   />
                 </div>
               ))}
@@ -1093,7 +1093,7 @@ export function VisualEngine({ tool }: VisualEngineProps) {
         {mode === 'aspect-ratio-calculator' && (
           <div className="grid grid-cols-1 sm:grid-cols-3 gap-4 items-center">
             <div className="glass p-4 space-y-1.5">
-              <span className="text-xs font-semibold uppercase tracking-wider text-slate-600 dark:text-slate-400">
+              <span className="text-xs font-semibold uppercase tracking-wider fk-text-muted">
                 Width (px)
               </span>
               <input
@@ -1105,7 +1105,7 @@ export function VisualEngine({ tool }: VisualEngineProps) {
               />
             </div>
             <div className="glass p-4 space-y-1.5">
-              <span className="text-xs font-semibold uppercase tracking-wider text-slate-600 dark:text-slate-400">
+              <span className="text-xs font-semibold uppercase tracking-wider fk-text-muted">
                 Height (px)
               </span>
               <input
@@ -1116,9 +1116,9 @@ export function VisualEngine({ tool }: VisualEngineProps) {
                 className="glass-input w-full px-3 py-2 text-base font-bold"
               />
             </div>
-            <div className="glass fk-gradient-border-active p-4 space-y-1">
-              <span className="text-xs font-semibold uppercase tracking-wider">Simplified Ratio</span>
-              <div className="font-display text-2xl font-bold text-cyan-700 dark:text-cyan-300">
+            <div className="glass fk-active-surface p-4 space-y-1">
+              <span className="text-xs font-semibold uppercase tracking-wider fk-text-muted">Simplified Ratio</span>
+              <div className="font-display text-2xl font-bold fk-text-accent">
                 {aspectInfo.ratioText} ({aspectInfo.decimal})
               </div>
             </div>

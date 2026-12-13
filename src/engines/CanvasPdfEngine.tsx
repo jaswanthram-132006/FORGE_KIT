@@ -425,11 +425,11 @@ export function CanvasPdfEngine({ tool }: CanvasPdfEngineProps) {
       <section aria-label={`${tool.name} workspace`} className="glass p-5 sm:p-7 space-y-6">
         {/* Top Bar */}
         <div className="flex flex-wrap items-center justify-between gap-3">
-          <span className="glass-pill px-3 py-1 text-xs font-semibold text-pink-600 dark:text-pink-300 inline-flex items-center gap-1.5">
+          <span className="fk-badge-secondary px-3 py-1 rounded-full text-xs font-semibold inline-flex items-center gap-1.5">
             {mode === 'qr-generator' ? (
-              <QrCode className="w-3.5 h-3.5" />
+              <QrCode className="w-3.5 h-3.5 fk-icon-accent" />
             ) : (
-              <ImageIcon className="w-3.5 h-3.5" />
+              <ImageIcon className="w-3.5 h-3.5 fk-icon-accent" />
             )}
             <span>CANVAS &amp; PDF ENGINE · {mode.toUpperCase()}</span>
           </span>
@@ -443,9 +443,9 @@ export function CanvasPdfEngine({ tool }: CanvasPdfEngineProps) {
                 setConvertedUrl(null);
                 setConvertedSize(0);
               }}
-              className="glass-pill px-3 py-1.5 inline-flex items-center gap-1.5 text-xs font-medium"
+              className="glass-pill px-3 py-1.5 inline-flex items-center gap-1.5 text-xs font-medium fk-text-primary"
             >
-              <RotateCcw className="w-3.5 h-3.5" />
+              <RotateCcw className="w-3.5 h-3.5 fk-text-muted" />
               <span>Clear Files</span>
             </button>
           )}
@@ -458,7 +458,7 @@ export function CanvasPdfEngine({ tool }: CanvasPdfEngineProps) {
               <div className="space-y-1.5">
                 <label
                   htmlFor="fk-qr-text"
-                  className="block text-xs font-semibold uppercase tracking-wider text-slate-600 dark:text-slate-400"
+                  className="block text-xs font-semibold uppercase tracking-wider fk-text-muted"
                 >
                   Text, URL, or UPI Link
                 </label>
@@ -476,7 +476,7 @@ export function CanvasPdfEngine({ tool }: CanvasPdfEngineProps) {
                 <div className="space-y-1.5">
                   <label
                     htmlFor="fk-qr-size"
-                    className="block text-xs font-semibold uppercase tracking-wider text-slate-600 dark:text-slate-400"
+                    className="block text-xs font-semibold uppercase tracking-wider fk-text-muted"
                   >
                     Size (px)
                   </label>
@@ -486,13 +486,13 @@ export function CanvasPdfEngine({ tool }: CanvasPdfEngineProps) {
                     onChange={(e) => setQrSize(Number(e.target.value))}
                     className="glass-input w-full px-3 py-2 text-sm font-medium cursor-pointer"
                   >
-                    <option value={256} className="bg-slate-900 text-white">
+                    <option value={256} className="fk-select-option">
                       256 × 256
                     </option>
-                    <option value={320} className="bg-slate-900 text-white">
+                    <option value={320} className="fk-select-option">
                       320 × 320
                     </option>
-                    <option value={512} className="bg-slate-900 text-white">
+                    <option value={512} className="fk-select-option">
                       512 × 512
                     </option>
                   </select>
@@ -501,7 +501,7 @@ export function CanvasPdfEngine({ tool }: CanvasPdfEngineProps) {
                 <div className="space-y-1.5">
                   <label
                     htmlFor="fk-qr-fg"
-                    className="block text-xs font-semibold uppercase tracking-wider text-slate-600 dark:text-slate-400"
+                    className="block text-xs font-semibold uppercase tracking-wider fk-text-muted"
                   >
                     Foreground
                   </label>
@@ -513,14 +513,14 @@ export function CanvasPdfEngine({ tool }: CanvasPdfEngineProps) {
                       onChange={(e) => setQrDark(e.target.value)}
                       className="w-7 h-7 rounded cursor-pointer bg-transparent border-0"
                     />
-                    <span className="font-mono text-xs">{qrDark}</span>
+                    <span className="font-mono text-xs fk-text-primary">{qrDark}</span>
                   </div>
                 </div>
 
                 <div className="space-y-1.5">
                   <label
                     htmlFor="fk-qr-bg"
-                    className="block text-xs font-semibold uppercase tracking-wider text-slate-600 dark:text-slate-400"
+                    className="block text-xs font-semibold uppercase tracking-wider fk-text-muted"
                   >
                     Background
                   </label>
@@ -532,7 +532,7 @@ export function CanvasPdfEngine({ tool }: CanvasPdfEngineProps) {
                       onChange={(e) => setQrLight(e.target.value)}
                       className="w-7 h-7 rounded cursor-pointer bg-transparent border-0"
                     />
-                    <span className="font-mono text-xs">{qrLight}</span>
+                    <span className="font-mono text-xs fk-text-primary">{qrLight}</span>
                   </div>
                 </div>
               </div>
@@ -555,7 +555,7 @@ export function CanvasPdfEngine({ tool }: CanvasPdfEngineProps) {
                         triggerDownload(qrDataUrl, 'forgekit-qrcode.png');
                         showToast('Downloaded QR PNG', 'success');
                       }}
-                      className="glass-pill fk-gradient-border-active px-4 py-2 inline-flex items-center gap-1.5 text-xs font-semibold"
+                      className="fk-btn-primary px-4 py-2 inline-flex items-center gap-1.5 text-xs font-semibold"
                     >
                       <Download className="w-4 h-4" />
                       <span>Download PNG</span>
@@ -570,15 +570,15 @@ export function CanvasPdfEngine({ tool }: CanvasPdfEngineProps) {
                         window.setTimeout(() => URL.revokeObjectURL(url), 4000);
                         showToast('Downloaded QR SVG', 'success');
                       }}
-                      className="glass-pill px-4 py-2 inline-flex items-center gap-1.5 text-xs font-semibold"
+                      className="glass-pill px-4 py-2 inline-flex items-center gap-1.5 text-xs font-semibold fk-text-primary"
                     >
-                      <Download className="w-4 h-4 text-cyan-600 dark:text-cyan-300" />
+                      <Download className="w-4 h-4 fk-icon-accent" />
                       <span>Download SVG</span>
                     </button>
                   </div>
                 </>
               ) : (
-                <p className="text-sm text-slate-600 dark:text-slate-400">
+                <p className="text-sm fk-text-muted">
                   Enter text or a URL to generate a live QR code.
                 </p>
               )}
@@ -608,10 +608,10 @@ export function CanvasPdfEngine({ tool }: CanvasPdfEngineProps) {
               role="button"
               tabIndex={0}
               aria-label="Upload files"
-              className={`glass cursor-pointer p-8 text-center border-2 border-dashed transition-all duration-200 ${
+              className={`glass cursor-pointer p-8 text-center border-2 border-dashed transition-all duration-300 ${
                 dragging
-                  ? 'fk-gradient-border-active scale-[1.01]'
-                  : 'border-white/30 hover:border-cyan-400/60'
+                  ? 'fk-active-surface scale-[1.01]'
+                  : 'fk-divider hover:border-[#B89B72] dark:hover:border-[#39FF14]/60'
               }`}
             >
               <input
@@ -629,17 +629,17 @@ export function CanvasPdfEngine({ tool }: CanvasPdfEngineProps) {
                 }}
                 className="hidden"
               />
-              <div className="glass-pill w-12 h-12 mx-auto mb-3 flex items-center justify-center text-cyan-600 dark:text-cyan-300">
+              <div className="glass-pill w-12 h-12 mx-auto mb-3 flex items-center justify-center fk-icon-accent">
                 <FileUp className="w-6 h-6" />
               </div>
-              <p className="font-display font-semibold text-base text-slate-900 dark:text-white">
+              <p className="font-display font-semibold text-base fk-text-primary">
                 {mode === 'pdf-merge'
                   ? 'Drop multiple PDF files here or click to add'
                   : mode === 'pdf-split'
                     ? 'Drop a PDF file here or click to upload'
                     : 'Drop an image here or click to upload'}
               </p>
-              <p className="text-xs text-slate-600 dark:text-slate-400 mt-1">
+              <p className="text-xs fk-text-muted mt-1">
                 Processed 100% locally in your browser — files never leave your device.
               </p>
             </div>
@@ -651,7 +651,7 @@ export function CanvasPdfEngine({ tool }: CanvasPdfEngineProps) {
                   <div className="space-y-1.5">
                     <label
                       htmlFor="fk-img-format"
-                      className="block text-xs font-semibold uppercase tracking-wider text-slate-600 dark:text-slate-400"
+                      className="block text-xs font-semibold uppercase tracking-wider fk-text-muted"
                     >
                       Output Format
                     </label>
@@ -661,13 +661,13 @@ export function CanvasPdfEngine({ tool }: CanvasPdfEngineProps) {
                       onChange={(e) => setOutputFormat(e.target.value as ImageOutputMime)}
                       className="glass-input w-full px-3.5 py-2.5 text-sm font-medium cursor-pointer"
                     >
-                      <option value="image/webp" className="bg-slate-900 text-white">
+                      <option value="image/webp" className="fk-select-option">
                         WebP (Smallest size)
                       </option>
-                      <option value="image/jpeg" className="bg-slate-900 text-white">
+                      <option value="image/jpeg" className="fk-select-option">
                         JPEG (Universal)
                       </option>
-                      <option value="image/png" className="bg-slate-900 text-white">
+                      <option value="image/png" className="fk-select-option">
                         PNG (Lossless)
                       </option>
                     </select>
@@ -676,10 +676,10 @@ export function CanvasPdfEngine({ tool }: CanvasPdfEngineProps) {
                   {outputFormat !== 'image/png' && (
                     <div className="space-y-1.5">
                       <div className="flex justify-between text-xs font-semibold">
-                        <span className="uppercase tracking-wider text-slate-600 dark:text-slate-400">
+                        <span className="uppercase tracking-wider fk-text-muted">
                           Quality
                         </span>
-                        <span>{Math.round(quality * 100)}%</span>
+                        <span className="fk-text-primary">{Math.round(quality * 100)}%</span>
                       </div>
                       <input
                         type="range"
@@ -688,32 +688,32 @@ export function CanvasPdfEngine({ tool }: CanvasPdfEngineProps) {
                         step={0.02}
                         value={quality}
                         onChange={(e) => setQuality(Number(e.target.value))}
-                        className="w-full accent-cyan-400 cursor-pointer"
+                        className="w-full cursor-pointer"
                       />
                     </div>
                   )}
 
                   <div className="grid grid-cols-2 gap-3 pt-1">
                     <div className="glass p-3">
-                      <div className="text-[11px] text-slate-600 dark:text-slate-400">
+                      <div className="text-[11px] fk-text-muted">
                         Original
                       </div>
-                      <div className="font-display font-bold text-base">
+                      <div className="font-display font-bold text-base fk-text-primary">
                         {formatFileSize(sourceImage.size)}
                       </div>
                     </div>
                     <div className="glass p-3">
-                      <div className="text-[11px] text-slate-600 dark:text-slate-400">
+                      <div className="text-[11px] fk-text-muted">
                         Converted
                       </div>
-                      <div className="font-display font-bold text-base text-cyan-700 dark:text-cyan-300">
+                      <div className="font-display font-bold text-base fk-text-accent">
                         {formatFileSize(convertedSize)}
                       </div>
                     </div>
                   </div>
 
                   <div className="flex items-center justify-between gap-2">
-                    <span className="glass-pill px-3 py-1 text-xs font-semibold text-emerald-700 dark:text-emerald-300">
+                    <span className="fk-badge-secondary px-3 py-1 rounded-full text-xs font-semibold">
                       {savingsPct >= 0
                         ? `${savingsPct}% smaller`
                         : `${Math.abs(savingsPct)}% larger`}
@@ -722,7 +722,7 @@ export function CanvasPdfEngine({ tool }: CanvasPdfEngineProps) {
                       type="button"
                       disabled={!convertedUrl}
                       onClick={handleDownloadConvertedImage}
-                      className="glass-pill fk-gradient-border-active px-4 py-2 inline-flex items-center gap-1.5 text-xs font-semibold"
+                      className="fk-btn-primary px-4 py-2 inline-flex items-center gap-1.5 text-xs font-semibold disabled:opacity-50"
                     >
                       <Download className="w-4 h-4" />
                       <span>Download {getLabelForMime(outputFormat)}</span>
@@ -731,7 +731,7 @@ export function CanvasPdfEngine({ tool }: CanvasPdfEngineProps) {
                 </div>
 
                 <div className="lg:col-span-7 glass p-4 flex flex-col items-center justify-center space-y-2">
-                  <div className="text-xs font-medium text-slate-600 dark:text-slate-400">
+                  <div className="text-xs font-medium fk-text-muted">
                     Preview ({sourceImage.width} × {sourceImage.height}px)
                   </div>
                   <img
@@ -751,7 +751,7 @@ export function CanvasPdfEngine({ tool }: CanvasPdfEngineProps) {
                     <div className="space-y-1">
                       <label
                         htmlFor="fk-resize-w"
-                        className="block text-xs font-semibold uppercase tracking-wider text-slate-600 dark:text-slate-400"
+                        className="block text-xs font-semibold uppercase tracking-wider fk-text-muted"
                       >
                         Width (px)
                       </label>
@@ -780,7 +780,7 @@ export function CanvasPdfEngine({ tool }: CanvasPdfEngineProps) {
                     <div className="space-y-1">
                       <label
                         htmlFor="fk-resize-h"
-                        className="block text-xs font-semibold uppercase tracking-wider text-slate-600 dark:text-slate-400"
+                        className="block text-xs font-semibold uppercase tracking-wider fk-text-muted"
                       >
                         Height (px)
                       </label>
@@ -812,13 +812,13 @@ export function CanvasPdfEngine({ tool }: CanvasPdfEngineProps) {
                     onClick={() => setLockAspect((p) => !p)}
                     aria-pressed={lockAspect}
                     className={`glass-pill w-full py-2 inline-flex items-center justify-center gap-2 text-xs font-semibold ${
-                      lockAspect ? 'fk-gradient-border-active' : ''
+                      lockAspect ? 'fk-active-surface' : 'fk-text-secondary'
                     }`}
                   >
                     {lockAspect ? (
-                      <Lock className="w-3.5 h-3.5" />
+                      <Lock className="w-3.5 h-3.5 fk-icon-accent" />
                     ) : (
-                      <Unlock className="w-3.5 h-3.5" />
+                      <Unlock className="w-3.5 h-3.5 fk-text-muted" />
                     )}
                     <span>Aspect Ratio Lock: {lockAspect ? 'On' : 'Off'}</span>
                   </button>
@@ -829,13 +829,13 @@ export function CanvasPdfEngine({ tool }: CanvasPdfEngineProps) {
                     aria-label="Output format"
                     className="glass-input w-full px-3.5 py-2 text-sm font-medium cursor-pointer"
                   >
-                    <option value="image/png" className="bg-slate-900 text-white">
+                    <option value="image/png" className="fk-select-option">
                       PNG
                     </option>
-                    <option value="image/webp" className="bg-slate-900 text-white">
+                    <option value="image/webp" className="fk-select-option">
                       WebP
                     </option>
-                    <option value="image/jpeg" className="bg-slate-900 text-white">
+                    <option value="image/jpeg" className="fk-select-option">
                       JPEG
                     </option>
                   </select>
@@ -844,7 +844,7 @@ export function CanvasPdfEngine({ tool }: CanvasPdfEngineProps) {
                     type="button"
                     disabled={!convertedUrl}
                     onClick={handleDownloadConvertedImage}
-                    className="glass-pill fk-gradient-border-active w-full py-2.5 inline-flex items-center justify-center gap-2 text-xs font-semibold"
+                    className="fk-btn-primary w-full py-2.5 inline-flex items-center justify-center gap-2 text-xs font-semibold disabled:opacity-50"
                   >
                     <Download className="w-4 h-4" />
                     <span>
@@ -854,7 +854,7 @@ export function CanvasPdfEngine({ tool }: CanvasPdfEngineProps) {
                 </div>
 
                 <div className="lg:col-span-7 glass p-4 flex flex-col items-center justify-center space-y-2">
-                  <div className="text-xs font-medium text-slate-600 dark:text-slate-400">
+                  <div className="text-xs font-medium fk-text-muted">
                     Original: {sourceImage.width} × {sourceImage.height}px → New: {targetWidth} ×{' '}
                     {targetHeight}px
                   </div>
@@ -875,7 +875,7 @@ export function CanvasPdfEngine({ tool }: CanvasPdfEngineProps) {
                     type="button"
                     onClick={() => setIncludeDataPrefix((p) => !p)}
                     className={`glass-pill px-3.5 py-1.5 text-xs font-semibold ${
-                      includeDataPrefix ? 'fk-gradient-border-active' : ''
+                      includeDataPrefix ? 'fk-active-surface' : 'fk-text-secondary'
                     }`}
                   >
                     Include Data URL Prefix: {includeDataPrefix ? 'On' : 'Off'}
@@ -884,10 +884,10 @@ export function CanvasPdfEngine({ tool }: CanvasPdfEngineProps) {
                   <button
                     type="button"
                     onClick={() => copyText(base64String, 'Base64 string')}
-                    className="glass-pill fk-gradient-border-active px-4 py-1.5 inline-flex items-center gap-1.5 text-xs font-semibold"
+                    className="fk-btn-primary px-4 py-1.5 inline-flex items-center gap-1.5 text-xs font-semibold"
                   >
                     {copied ? (
-                      <Check className="w-3.5 h-3.5 text-emerald-500" />
+                      <Check className="w-3.5 h-3.5" />
                     ) : (
                       <Copy className="w-3.5 h-3.5" />
                     )}
@@ -915,10 +915,10 @@ export function CanvasPdfEngine({ tool }: CanvasPdfEngineProps) {
                       className="glass px-4 py-3 flex items-center justify-between gap-3"
                     >
                       <div className="min-w-0">
-                        <div className="font-semibold text-sm text-slate-900 dark:text-white truncate">
+                        <div className="font-semibold text-sm fk-text-primary truncate">
                           {idx + 1}. {item.name}
                         </div>
-                        <div className="text-xs text-slate-600 dark:text-slate-400">
+                        <div className="text-xs fk-text-muted">
                           {item.pageCount} page(s) · {formatFileSize(item.size)}
                         </div>
                       </div>
@@ -931,7 +931,7 @@ export function CanvasPdfEngine({ tool }: CanvasPdfEngineProps) {
                               disabled={idx === 0}
                               onClick={() => movePdfItem(idx, -1)}
                               aria-label="Move PDF up"
-                              className="glass-pill p-1.5 disabled:opacity-40"
+                              className="glass-pill p-1.5 fk-text-primary disabled:opacity-40"
                             >
                               <ArrowUp className="w-3.5 h-3.5" />
                             </button>
@@ -940,7 +940,7 @@ export function CanvasPdfEngine({ tool }: CanvasPdfEngineProps) {
                               disabled={idx === pdfItems.length - 1}
                               onClick={() => movePdfItem(idx, 1)}
                               aria-label="Move PDF down"
-                              className="glass-pill p-1.5 disabled:opacity-40"
+                              className="glass-pill p-1.5 fk-text-primary disabled:opacity-40"
                             >
                               <ArrowDown className="w-3.5 h-3.5" />
                             </button>
@@ -966,7 +966,7 @@ export function CanvasPdfEngine({ tool }: CanvasPdfEngineProps) {
                     type="button"
                     disabled={pdfProcessing || pdfItems.length < 2}
                     onClick={handleMergePdfs}
-                    className="glass-pill fk-gradient-border-active px-5 py-2.5 inline-flex items-center gap-2 text-sm font-semibold disabled:opacity-50"
+                    className="fk-btn-primary px-5 py-2.5 inline-flex items-center gap-2 text-sm font-semibold disabled:opacity-50"
                   >
                     <Download className="w-4 h-4" />
                     <span>
@@ -989,7 +989,7 @@ export function CanvasPdfEngine({ tool }: CanvasPdfEngineProps) {
                       type="button"
                       disabled={pdfProcessing}
                       onClick={handleSplitPdf}
-                      className="glass-pill fk-gradient-border-active px-5 py-2 inline-flex items-center gap-2 text-sm font-semibold disabled:opacity-50"
+                      className="fk-btn-primary px-5 py-2 inline-flex items-center gap-2 text-sm font-semibold disabled:opacity-50"
                     >
                       <Download className="w-4 h-4" />
                       <span>{pdfProcessing ? 'Extracting...' : 'Extract Pages'}</span>

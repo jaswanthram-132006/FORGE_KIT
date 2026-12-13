@@ -39,19 +39,19 @@ export function ToastProvider({ children }: { children: ReactNode }) {
           <div
             key={toast.id}
             role="status"
-            className="glass-modal pointer-events-auto flex items-center gap-2.5 px-4 py-2.5 rounded-full text-sm font-medium text-slate-900 dark:text-slate-100"
+            className="glass-modal pointer-events-auto flex items-center gap-2.5 px-4 py-2.5 rounded-full text-sm font-medium fk-text-primary"
           >
             {toast.variant === 'success' ? (
-              <CheckCircle2 className="w-4 h-4 text-cyan-500 dark:text-cyan-400 shrink-0" />
+              <CheckCircle2 className="w-4 h-4 fk-icon-accent shrink-0" />
             ) : (
-              <Info className="w-4 h-4 text-purple-500 dark:text-purple-400 shrink-0" />
+              <Info className="w-4 h-4 fk-text-muted shrink-0" />
             )}
             <span>{toast.message}</span>
             <button
               type="button"
               onClick={() => dismiss(toast.id)}
               aria-label="Dismiss notification"
-              className="ml-1 p-0.5 rounded-full hover:bg-white/20 transition-colors"
+              className="ml-1 p-1 rounded-full hover:bg-black/10 dark:hover:bg-white/10 transition-colors"
             >
               <X className="w-3.5 h-3.5" />
             </button>

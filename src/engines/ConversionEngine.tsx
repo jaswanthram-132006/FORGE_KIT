@@ -172,26 +172,26 @@ export function ConversionEngine({ tool }: ConversionEngineProps) {
         {/* Toolbar row */}
         <div className="flex flex-wrap items-center justify-between gap-3">
           <div className="flex items-center gap-2">
-            <span className="glass-pill px-3 py-1 text-xs font-semibold text-cyan-700 dark:text-cyan-300">
+            <span className="glass-pill fk-active-surface px-3 py-1 text-xs font-semibold">
               {config.dimension ? `${config.dimension.toUpperCase()} CONVERTER` : 'UNIT CONVERTER'}
             </span>
-            <span className="glass-pill px-3 py-1 text-xs font-medium text-slate-700 dark:text-slate-300">
+            <span className="fk-badge-secondary px-3 py-1 text-xs font-medium">
               {units.length} units
             </span>
           </div>
 
           <div className="flex flex-wrap items-center gap-2">
             {mode !== 'number-base' && mode !== 'roman' && (
-              <label className="glass-pill px-3 py-1 inline-flex items-center gap-2 text-xs font-medium text-slate-700 dark:text-slate-200">
+              <label className="glass-pill px-3 py-1.5 inline-flex items-center gap-2 text-xs font-medium fk-text-secondary">
                 <span>Precision</span>
                 <select
                   value={precision}
                   onChange={(e) => setPrecision(Number(e.target.value))}
                   aria-label="Decimal precision"
-                  className="bg-transparent font-semibold text-slate-900 dark:text-white focus:outline-none cursor-pointer"
+                  className="bg-transparent font-semibold fk-text-primary focus:outline-none cursor-pointer"
                 >
                   {PRECISION_OPTIONS.map((p) => (
-                    <option key={p} value={p} className="bg-slate-900 text-white">
+                    <option key={p} value={p} className="fk-select-option">
                       {p} dec
                     </option>
                   ))}
@@ -202,7 +202,7 @@ export function ConversionEngine({ tool }: ConversionEngineProps) {
             <button
               type="button"
               onClick={handleReset}
-              className="glass-pill px-3 py-1.5 inline-flex items-center gap-1.5 text-xs font-medium text-slate-800 dark:text-slate-100"
+              className="glass-pill px-3 py-1.5 inline-flex items-center gap-1.5 text-xs font-medium fk-text-primary"
             >
               <RotateCcw className="w-3.5 h-3.5" />
               <span>Reset</span>
@@ -211,9 +211,9 @@ export function ConversionEngine({ tool }: ConversionEngineProps) {
             <button
               type="button"
               onClick={handleShareUrl}
-              className="glass-pill px-3 py-1.5 inline-flex items-center gap-1.5 text-xs font-semibold text-cyan-700 dark:text-cyan-300"
+              className="glass-pill px-3 py-1.5 inline-flex items-center gap-1.5 text-xs font-semibold fk-text-accent"
             >
-              <Share2 className="w-3.5 h-3.5" />
+              <Share2 className="w-3.5 h-3.5 fk-icon-accent" />
               <span>Share URL</span>
             </button>
           </div>
@@ -226,11 +226,11 @@ export function ConversionEngine({ tool }: ConversionEngineProps) {
             <div className="flex items-center justify-between">
               <label
                 htmlFor="fk-conv-input"
-                className="text-xs font-semibold uppercase tracking-wider text-slate-600 dark:text-slate-400"
+                className="text-xs font-semibold uppercase tracking-wider fk-text-muted"
               >
                 From
               </label>
-              <span className="glass-pill px-2.5 py-0.5 text-xs font-semibold text-slate-700 dark:text-slate-200">
+              <span className="fk-badge-secondary px-2.5 py-0.5 text-xs font-semibold">
                 {fromUnit?.symbol}
               </span>
             </div>
@@ -252,7 +252,7 @@ export function ConversionEngine({ tool }: ConversionEngineProps) {
               className="glass-input w-full px-3.5 py-2.5 text-sm font-medium cursor-pointer"
             >
               {units.map((u) => (
-                <option key={u.id} value={u.id} className="bg-slate-900 text-white">
+                <option key={u.id} value={u.id} className="fk-select-option">
                   {u.label} ({u.symbol})
                 </option>
               ))}
@@ -266,10 +266,10 @@ export function ConversionEngine({ tool }: ConversionEngineProps) {
               onClick={handleSwap}
               aria-label="Swap units"
               title="Swap From and To units"
-              className="glass-pill fk-gradient-border-active w-12 h-12 flex items-center justify-center text-slate-900 dark:text-white"
+              className="fk-btn-primary w-12 h-12 flex items-center justify-center"
             >
               <ArrowLeftRight
-                className={`w-5 h-5 transition-transform duration-200 ${
+                className={`w-5 h-5 transition-transform duration-300 ${
                   swapping ? 'rotate-180 scale-110' : ''
                 }`}
               />
@@ -279,10 +279,10 @@ export function ConversionEngine({ tool }: ConversionEngineProps) {
           {/* To Card */}
           <div className="glass p-4 sm:p-5 space-y-3">
             <div className="flex items-center justify-between">
-              <span className="text-xs font-semibold uppercase tracking-wider text-slate-600 dark:text-slate-400">
+              <span className="text-xs font-semibold uppercase tracking-wider fk-text-muted">
                 To
               </span>
-              <span className="glass-pill px-2.5 py-0.5 text-xs font-semibold text-cyan-700 dark:text-cyan-300">
+              <span className="glass-pill fk-active-surface px-2.5 py-0.5 text-xs font-semibold">
                 {toUnit?.symbol}
               </span>
             </div>
@@ -290,7 +290,7 @@ export function ConversionEngine({ tool }: ConversionEngineProps) {
             <div className="glass-input w-full px-4 py-3 flex items-center justify-between gap-3 min-h-[54px]">
               <output
                 htmlFor="fk-conv-input"
-                className="font-display text-xl sm:text-2xl font-bold text-slate-900 dark:text-white truncate"
+                className="font-display text-xl sm:text-2xl font-bold fk-text-primary truncate"
               >
                 {primaryResult.formatted}
               </output>
@@ -305,12 +305,12 @@ export function ConversionEngine({ tool }: ConversionEngineProps) {
                   )
                 }
                 aria-label="Copy converted result"
-                className="glass-pill px-3 py-1.5 inline-flex items-center gap-1.5 text-xs font-semibold text-slate-800 dark:text-slate-100 disabled:opacity-40 shrink-0"
+                className="fk-btn-primary px-3.5 py-1.5 inline-flex items-center gap-1.5 text-xs disabled:opacity-40 shrink-0"
               >
                 {copiedId === 'primary' ? (
-                  <Check className="w-3.5 h-3.5 text-emerald-500" />
+                  <Check className="w-3.5 h-3.5" />
                 ) : (
-                  <Copy className="w-3.5 h-3.5 text-cyan-600 dark:text-cyan-300" />
+                  <Copy className="w-3.5 h-3.5" />
                 )}
                 <span>{copiedId === 'primary' ? 'Copied' : 'Copy'}</span>
               </button>
@@ -323,7 +323,7 @@ export function ConversionEngine({ tool }: ConversionEngineProps) {
               className="glass-input w-full px-3.5 py-2.5 text-sm font-medium cursor-pointer"
             >
               {units.map((u) => (
-                <option key={u.id} value={u.id} className="bg-slate-900 text-white">
+                <option key={u.id} value={u.id} className="fk-select-option">
                   {u.label} ({u.symbol})
                 </option>
               ))}
@@ -341,15 +341,15 @@ export function ConversionEngine({ tool }: ConversionEngineProps) {
           className="w-full flex items-center justify-between gap-3 text-left"
         >
           <span className="inline-flex items-center gap-2.5">
-            <Table2 className="w-5 h-5 text-purple-600 dark:text-purple-300" />
-            <span className="font-display font-bold text-base sm:text-lg text-slate-900 dark:text-white">
+            <Table2 className="w-5 h-5 fk-icon-accent" />
+            <span className="font-display font-bold text-base sm:text-lg fk-text-primary">
               All Units Comparison
             </span>
-            <span className="glass-pill px-2.5 py-0.5 text-xs font-medium text-slate-700 dark:text-slate-300">
+            <span className="fk-badge-secondary px-2.5 py-0.5 text-xs font-medium">
               Click any row to copy
             </span>
           </span>
-          <span className="glass-pill p-1.5 text-slate-700 dark:text-slate-200">
+          <span className="glass-pill p-1.5 fk-text-secondary">
             {tableOpen ? <ChevronUp className="w-4 h-4" /> : <ChevronDown className="w-4 h-4" />}
           </span>
         </button>
@@ -372,23 +372,23 @@ export function ConversionEngine({ tool }: ConversionEngineProps) {
                     )
                   }
                   className={`glass-interactive text-left px-4 py-3 rounded-2xl flex items-center justify-between gap-3 ${
-                    isCurrentFrom ? 'fk-gradient-border-active' : ''
+                    isCurrentFrom ? 'fk-active-surface' : ''
                   }`}
                 >
                   <div className="min-w-0">
-                    <div className="text-xs font-medium text-slate-600 dark:text-slate-400 truncate">
+                    <div className="text-xs font-medium fk-text-muted truncate">
                       {row.unit.label}
                     </div>
-                    <div className="font-display font-bold text-base text-slate-900 dark:text-white truncate">
+                    <div className="font-display font-bold text-base fk-text-primary truncate">
                       {row.formatted}{' '}
-                      <span className="text-xs font-medium text-cyan-700 dark:text-cyan-300">
+                      <span className="text-xs font-semibold fk-text-accent">
                         {row.unit.symbol}
                       </span>
                     </div>
                   </div>
-                  <span className="glass-pill p-1.5 shrink-0 text-slate-700 dark:text-slate-300">
+                  <span className="glass-pill p-1.5 shrink-0 fk-text-secondary">
                     {isCopied ? (
-                      <Check className="w-3.5 h-3.5 text-emerald-500" />
+                      <Check className="w-3.5 h-3.5 fk-icon-accent" />
                     ) : (
                       <Copy className="w-3.5 h-3.5" />
                     )}

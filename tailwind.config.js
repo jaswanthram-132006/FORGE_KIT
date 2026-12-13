@@ -9,14 +9,16 @@ export default {
         display: ['Space Grotesk', 'Inter', 'system-ui', 'sans-serif']
       },
       colors: {
-        brand: {
-          cyan: '#38bdf8',
-          purple: '#a855f7',
-          pink: '#f472b6'
-        }
+        obsidian: '#202321',
+        alabaster: '#F2EFE7',
+        champagne: '#B89B72',
+        stone: '#D8D0C1',
+        sage: '#718078',
+        charcoal: '#1C1C1C',
+        neon: '#39FF14'
       },
       transitionDuration: {
-        DEFAULT: '200ms'
+        DEFAULT: '300ms'
       }
     }
   },

@@ -73,16 +73,16 @@ export function CategoryPage({ isFavorite, onToggleFavorite }: CategoryPageProps
       {/* Breadcrumb */}
       <nav
         aria-label="Breadcrumb"
-        className="flex items-center gap-2 text-xs sm:text-sm text-slate-700 dark:text-slate-300"
+        className="flex items-center gap-2 text-xs sm:text-sm fk-text-secondary"
       >
         <Link
           to="/"
-          className="glass-pill px-3.5 py-1.5 min-h-[36px] inline-flex items-center hover:text-slate-900 dark:hover:text-white"
+          className="glass-pill px-3.5 py-1.5 min-h-[36px] inline-flex items-center hover:fk-text-primary"
         >
           Home
         </Link>
         <ChevronRight className="w-4 h-4 opacity-60" aria-hidden="true" />
-        <span className="glass-pill fk-gradient-border-active px-3.5 py-1.5 min-h-[36px] inline-flex items-center font-medium text-slate-900 dark:text-white">
+        <span className="glass-pill fk-active-surface px-3.5 py-1.5 min-h-[36px] inline-flex items-center font-medium">
           {category.shortName}
         </span>
       </nav>
@@ -90,24 +90,19 @@ export function CategoryPage({ isFavorite, onToggleFavorite }: CategoryPageProps
       {/* Category Hero */}
       <header className="glass p-6 sm:p-8 flex flex-col md:flex-row md:items-center justify-between gap-5">
         <div className="flex items-start gap-4">
-          <div
-            className="glass-pill w-14 h-14 flex items-center justify-center shrink-0"
-            style={{
-              backgroundImage: `linear-gradient(135deg, ${category.accentFrom}38, ${category.accentTo}38)`
-            }}
-          >
-            <DynamicIcon name={category.icon} className="w-7 h-7 text-slate-900 dark:text-white" />
+          <div className="glass-pill w-14 h-14 flex items-center justify-center shrink-0 fk-icon-accent">
+            <DynamicIcon name={category.icon} className="w-7 h-7" />
           </div>
           <div className="space-y-1">
             <div className="flex flex-wrap items-center gap-2">
-              <h1 className="font-display text-2xl sm:text-3xl font-bold text-slate-900 dark:text-white">
+              <h1 className="font-display text-2xl sm:text-3xl font-bold fk-text-primary">
                 {category.name}
               </h1>
-              <span className="glass-pill px-2.5 py-0.5 text-xs font-semibold text-slate-700 dark:text-slate-200">
+              <span className="fk-badge-secondary px-2.5 py-0.5 text-xs font-semibold">
                 {tools.length}
               </span>
             </div>
-            <p className="text-sm text-slate-700 dark:text-slate-300 max-w-2xl">
+            <p className="text-sm fk-text-secondary max-w-2xl">
               {category.description}
             </p>
           </div>
@@ -116,14 +111,14 @@ export function CategoryPage({ isFavorite, onToggleFavorite }: CategoryPageProps
         {/* Glass Filter & Sort Controls */}
         <div className="flex flex-col sm:flex-row items-stretch sm:items-center gap-2.5 shrink-0">
           <div className="glass-input flex items-center gap-2 px-3.5 py-2.5 min-h-[44px]">
-            <Search className="w-4 h-4 text-cyan-600 dark:text-cyan-300 shrink-0" />
+            <Search className="w-4 h-4 fk-icon-accent shrink-0" />
             <input
               type="text"
               value={filterText}
               onChange={(e) => setFilterText(e.target.value)}
               placeholder={`Filter ${category.shortName}...`}
               aria-label={`Filter tools in ${category.name}`}
-              className="bg-transparent text-sm w-full sm:w-44 text-slate-900 dark:text-white placeholder:text-slate-600 dark:placeholder:text-slate-400 focus:outline-none"
+              className="bg-transparent text-sm w-full sm:w-44 fk-text-primary focus:outline-none"
             />
           </div>
 
@@ -133,10 +128,10 @@ export function CategoryPage({ isFavorite, onToggleFavorite }: CategoryPageProps
             aria-label="Sort tools"
             className="glass-input px-3.5 py-2.5 min-h-[44px] text-sm font-medium cursor-pointer"
           >
-            <option value="popular" className="bg-slate-900 text-white">
+            <option value="popular" className="fk-select-option">
               Popular first
             </option>
-            <option value="az" className="bg-slate-900 text-white">
+            <option value="az" className="fk-select-option">
               Name (A–Z)
             </option>
           </select>
@@ -146,16 +141,16 @@ export function CategoryPage({ isFavorite, onToggleFavorite }: CategoryPageProps
       {/* Tool Grid + Pagination */}
       {tools.length > 0 ? (
         <div className="space-y-6">
-          <div className="flex items-center justify-between text-xs text-slate-600 dark:text-slate-400 px-1">
+          <div className="flex items-center justify-between text-xs fk-text-muted px-1">
             <span>
-              Showing <strong className="text-slate-900 dark:text-white">{visibleTools.length}</strong>{' '}
-              of <strong className="text-slate-900 dark:text-white">{tools.length}</strong> tools
+              Showing <strong className="fk-text-primary">{visibleTools.length}</strong>{' '}
+              of <strong className="fk-text-primary">{tools.length}</strong> tools
             </span>
             {filterText && (
               <button
                 type="button"
                 onClick={() => setFilterText('')}
-                className="glass-pill px-3 py-1 text-xs font-medium text-slate-700 dark:text-slate-200"
+                className="glass-pill px-3 py-1 text-xs font-medium fk-text-primary"
               >
                 Clear filter
               </button>
@@ -178,7 +173,7 @@ export function CategoryPage({ isFavorite, onToggleFavorite }: CategoryPageProps
               <button
                 type="button"
                 onClick={() => setVisibleCount((prev) => prev + PAGE_SIZE)}
-                className="glass-pill fk-gradient-border-active px-6 py-3 min-h-[44px] inline-flex items-center gap-2 text-sm font-semibold text-slate-900 dark:text-white"
+                className="fk-btn-primary px-6 py-3 min-h-[44px] inline-flex items-center gap-2 text-sm"
               >
                 <ChevronDown className="w-4 h-4" />
                 <span>
@@ -190,7 +185,7 @@ export function CategoryPage({ isFavorite, onToggleFavorite }: CategoryPageProps
                 <button
                   type="button"
                   onClick={() => setVisibleCount(tools.length)}
-                  className="glass-pill px-5 py-3 min-h-[44px] text-sm font-medium text-slate-700 dark:text-slate-200"
+                  className="glass-pill px-5 py-3 min-h-[44px] text-sm font-medium fk-text-primary"
                 >
                   Show All ({tools.length})
                 </button>
@@ -200,17 +195,17 @@ export function CategoryPage({ isFavorite, onToggleFavorite }: CategoryPageProps
         </div>
       ) : (
         <div className="glass p-8 sm:p-12 text-center space-y-3">
-          <Sparkles className="w-8 h-8 mx-auto text-purple-600 dark:text-purple-300" />
-          <h2 className="font-display text-lg font-bold text-slate-900 dark:text-white">
+          <Sparkles className="w-8 h-8 mx-auto fk-icon-accent" />
+          <h2 className="font-display text-lg font-bold fk-text-primary">
             No matching tools in this category
           </h2>
-          <p className="text-sm text-slate-700 dark:text-slate-300 max-w-md mx-auto">
+          <p className="text-sm fk-text-secondary max-w-md mx-auto">
             Try clearing your filter or press Ctrl+K to search across all categories.
           </p>
           <div className="pt-2">
             <Link
               to="/"
-              className="glass-pill fk-gradient-border-active px-4 py-2.5 min-h-[44px] text-sm font-semibold text-slate-900 dark:text-white inline-flex items-center gap-2"
+              className="fk-btn-primary px-5 py-2.5 min-h-[44px] text-sm inline-flex items-center gap-2"
             >
               Back to Home
             </Link>
