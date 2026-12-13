@@ -3,6 +3,7 @@ import {
   ArrowRight,
   ArrowUpRight,
   Clock,
+  Command,
   Compass,
   Flame,
   Layers,
@@ -23,7 +24,6 @@ import {
 import type { ToolDefinition } from '@/types/tool';
 import { useSeoMeta } from '@/hooks/useSeoMeta';
 import { useCommandPalette } from '@/context/CommandPaletteContext';
-import { ForgeKitLogo } from '@/components/ForgeKitLogo';
 import { DynamicIcon } from '@/components/DynamicIcon';
 import { ToolCard } from '@/components/ToolCard';
 
@@ -54,110 +54,152 @@ export function HomePage({
   const isMac =
     typeof navigator !== 'undefined' && /Mac|iPhone|iPad|iPod/i.test(navigator.platform);
 
+  const dockItems = [
+    {
+      id: 'converters',
+      title: 'Converters',
+      subtitle: `${getToolsByCategory('converters').length} unit, data & currency tools`,
+      icon: 'ArrowLeftRight',
+      borderClass: 'border-b sm:border-r lg:border-b-0'
+    },
+    {
+      id: 'calculators',
+      title: 'Calculators',
+      subtitle: `${getToolsByCategory('calculators').length} math, EMI & science formulas`,
+      icon: 'Calculator',
+      borderClass: 'border-b lg:border-b-0 lg:border-r'
+    },
+    {
+      id: 'developer',
+      title: 'Developer Utilities',
+      subtitle: `${getToolsByCategory('developer').length} JSON, regex, JWT & hash tools`,
+      icon: 'Code2',
+      borderClass: 'border-b sm:border-b-0 sm:border-r'
+    },
+    {
+      id: 'image-pdf',
+      title: 'Image & PDF',
+      subtitle: `${getToolsByCategory('image-pdf').length} local compress, resize & QR tools`,
+      icon: 'Image',
+      borderClass: ''
+    }
+  ] as const;
+
   return (
-    <div className="space-y-8 lg:space-y-10">
-      {/* 1. Architectural Flagship Hero */}
-      <section className="glass relative overflow-hidden p-5 sm:p-8 lg:p-11">
-        {/* Subtle glassmorphic ambient depth layer */}
+    <div className="space-y-14 sm:space-y-16">
+      {/* Above the Fold: Centered Editorial Hero + Floating Bottom 4-Card Dock */}
+      <section className="relative min-h-[calc(100dvh-6.25rem)] flex flex-col justify-between gap-8 lg:gap-10 pt-6 sm:pt-10 pb-2">
+        {/* Atmospheric Centered Radial Glow */}
         <div
           aria-hidden="true"
-          className="pointer-events-none absolute -top-24 -right-24 w-72 h-72 rounded-full opacity-40 blur-3xl bg-[#B89B72]/25 dark:bg-[#39FF14]/15 transition-colors duration-300"
+          className="pointer-events-none absolute top-1/3 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[320px] sm:w-[540px] h-[280px] sm:h-[400px] rounded-full blur-3xl opacity-55 bg-[#B89B72]/25 dark:bg-[#39FF14]/12 transition-colors duration-300"
         />
 
-        <div className="relative z-10 max-w-4xl space-y-6">
-          {/* Live Capability Pills */}
-          <div className="flex flex-wrap items-center gap-2">
-            <span className="glass-pill fk-active-surface px-3.5 py-1.5 inline-flex items-center gap-1.5 text-xs font-semibold">
-              <Sparkles className="w-3.5 h-3.5 fk-icon-accent shrink-0" />
-              <span>{TOOLS.length}+ Live Tools</span>
+        {/* Centered Editorial Hero */}
+        <div className="relative z-10 flex-1 flex flex-col items-center justify-center text-center max-w-4xl mx-auto px-1 space-y-6 sm:space-y-7">
+          {/* Top Status Pill */}
+          <div className="glass-pill px-4 py-1.5 inline-flex flex-wrap items-center justify-center gap-2 text-xs font-semibold fk-text-secondary">
+            <span className="fk-icon-accent" aria-hidden="true">
+              ✦
             </span>
-            <span className="fk-badge-secondary px-3.5 py-1.5 inline-flex items-center gap-1.5 text-xs font-medium">
-              <ShieldCheck className="w-3.5 h-3.5 fk-icon-accent shrink-0" />
-              <span>100% Client-Side</span>
-            </span>
-            <span className="fk-badge-secondary px-3.5 py-1.5 inline-flex items-center gap-1.5 text-xs font-medium">
-              <Zap className="w-3.5 h-3.5 fk-icon-accent shrink-0" />
-              <span>Offline PWA</span>
-            </span>
+            <span aria-hidden="true">•</span>
+            <span>100% Client-Side</span>
+            <span aria-hidden="true">•</span>
+            <span>{TOOLS.length}+ Offline Browser Tools</span>
           </div>
 
-          {/* Brand & Headline */}
-          <div className="space-y-3">
-            <ForgeKitLogo size="lg" showTagline />
-            <h1 className="font-display text-2xl sm:text-4xl lg:text-[42px] font-bold tracking-tight fk-text-primary leading-[1.15]">
-              Every everyday converter, calculator &amp; dev studio{' '}
-              <span className="fk-wordmark-accent">forged in your browser.</span>
-            </h1>
-            <p className="text-sm sm:text-base fk-text-secondary leading-relaxed max-w-2xl">
-              Zero uploads, zero accounts, zero wait times. Open any workspace utility instantly or
-              jump anywhere with{' '}
-              <kbd className="glass-pill px-2 py-0.5 text-xs font-semibold">
-                {isMac ? '⌘K' : 'Ctrl+K'}
-              </kbd>
-              .
-            </p>
-          </div>
+          {/* Two-Line Editorial Serif Headline */}
+          <h1 className="font-serif tracking-tight leading-[1.06] text-4xl sm:text-6xl lg:text-[68px]">
+            <span className="block font-bold fk-text-primary">Forge your workflow.</span>
+            <span className="block italic font-semibold fk-wordmark-accent mt-1">
+              Build without limits.
+            </span>
+          </h1>
 
-          {/* Elevated Focal Search Dock + Starter CTA */}
-          <div className="flex flex-col sm:flex-row items-stretch sm:items-center gap-3 pt-1">
+          {/* Centered Subtitle */}
+          <p className="max-w-xl mx-auto text-sm sm:text-base lg:text-lg fk-text-secondary leading-relaxed">
+            ForgeKit packs {TOOLS.length}+ developer, math, image, PDF, and text utilities into one
+            lightning-fast workspace—100% locally in your browser.
+          </p>
+
+          {/* Dual Pill CTA Buttons */}
+          <div className="flex flex-col sm:flex-row items-stretch sm:items-center justify-center gap-3 w-full sm:w-auto pt-1">
             <button
               type="button"
               onClick={openPalette}
-              className="glass-input flex-1 max-w-2xl px-4 sm:px-5 py-3.5 min-h-[52px] flex items-center justify-between gap-3 text-left group shadow-sm"
+              className="fk-btn-primary px-7 py-3.5 min-h-[48px] inline-flex items-center justify-center gap-2 text-sm font-semibold"
             >
-              <span className="inline-flex items-center gap-3 min-w-0 text-sm sm:text-base fk-text-secondary group-hover:fk-text-primary transition-colors duration-200">
-                <Search className="w-5 h-5 fk-icon-accent shrink-0" />
-                <span className="truncate">
-                  Search {TOOLS.length} tools (EMI, JSON, QR, PDF, Unit Converter)...
-                </span>
-              </span>
-              <kbd className="glass-pill hidden sm:inline-flex px-2.5 py-1 text-xs font-semibold shrink-0">
-                {isMac ? '⌘ K' : 'Ctrl + K'}
-              </kbd>
+              <span>Launch Tool Search</span>
+              <ArrowRight className="w-4 h-4" />
             </button>
 
-            <Link
-              to={`/tool/${popularTools[0]?.slug ?? 'length-converter'}`}
-              className="fk-btn-primary px-6 py-3.5 min-h-[52px] inline-flex items-center justify-center gap-2 text-sm shrink-0"
+            <a
+              href="#categories-heading"
+              className="glass-pill px-7 py-3.5 min-h-[48px] inline-flex items-center justify-center gap-2 text-sm font-semibold fk-text-primary"
             >
-              <span>Launch Tool</span>
-              <ArrowRight className="w-4 h-4" />
-            </Link>
+              <span>Explore All Categories</span>
+            </a>
           </div>
 
-          {/* Architectural Workspace Telemetry */}
-          <div className="pt-5 border-t fk-divider grid grid-cols-2 sm:grid-cols-4 gap-4">
-            <div>
-              <div className="font-display text-lg sm:text-xl font-bold fk-text-primary">
-                {TOOLS.length}
-              </div>
-              <div className="text-xs fk-text-muted">Verified Utilities</div>
-            </div>
-            <div>
-              <div className="font-display text-lg sm:text-xl font-bold fk-text-primary">
-                {CATEGORIES.length}
-              </div>
-              <div className="text-xs fk-text-muted">Modular Toolboxes</div>
-            </div>
-            <div>
-              <div className="font-display text-lg sm:text-xl font-bold fk-text-accent">
-                0 ms
-              </div>
-              <div className="text-xs fk-text-muted">Server Roundtrip</div>
-            </div>
-            <div>
-              <div className="font-display text-lg sm:text-xl font-bold fk-text-primary">
-                100%
-              </div>
-              <div className="text-xs fk-text-muted">Local Browser Execution</div>
-            </div>
+          {/* Micro-Feature Strip */}
+          <div className="flex flex-wrap items-center justify-center gap-x-4 gap-y-2 text-xs font-medium fk-text-muted pt-1">
+            <span className="inline-flex items-center gap-1.5">
+              <Sparkles className="w-3.5 h-3.5 fk-icon-accent" />
+              <span>{TOOLS.length}+ Live Tools</span>
+            </span>
+            <span aria-hidden="true">•</span>
+            <span className="inline-flex items-center gap-1.5">
+              <ShieldCheck className="w-3.5 h-3.5 fk-icon-accent" />
+              <span>Zero Server Uploads</span>
+            </span>
+            <span aria-hidden="true">•</span>
+            <span className="inline-flex items-center gap-1.5">
+              <Zap className="w-3.5 h-3.5 fk-icon-accent" />
+              <span>Offline PWA Ready</span>
+            </span>
+            <span aria-hidden="true">•</span>
+            <span className="inline-flex items-center gap-1.5">
+              <Command className="w-3.5 h-3.5 fk-icon-accent" />
+              <span>Instant {isMac ? '⌘K' : 'Ctrl+K'} Search</span>
+            </span>
+          </div>
+        </div>
+
+        {/* Floating Bottom 4-Card Quick-Launch Dock */}
+        <div
+          aria-label="Quick launch categories"
+          className="relative z-10 glass rounded-2xl mx-auto w-full max-w-5xl overflow-hidden"
+        >
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4">
+            {dockItems.map((item) => (
+              <Link
+                key={item.id}
+                to={`/category/${item.id}`}
+                className={`group p-4 sm:p-5 min-h-[44px] flex items-center justify-between gap-3 hover:bg-black/5 dark:hover:bg-white/5 transition-colors duration-200 fk-divider ${item.borderClass}`}
+              >
+                <div className="flex items-start gap-3 min-w-0">
+                  <span className="glass-pill w-9 h-9 rounded-xl flex items-center justify-center shrink-0 fk-icon-accent mt-0.5">
+                    <DynamicIcon name={item.icon} className="w-4 h-4" />
+                  </span>
+                  <div className="min-w-0">
+                    <div className="font-display font-bold text-sm fk-text-primary group-hover:text-[#8A6F47] dark:group-hover:text-[#39FF14] transition-colors truncate">
+                      {item.title}
+                    </div>
+                    <p className="text-xs fk-text-muted mt-0.5 line-clamp-1">
+                      {item.subtitle}
+                    </p>
+                  </div>
+                </div>
+                <ArrowRight className="w-4 h-4 fk-text-accent shrink-0 transition-transform duration-200 group-hover:translate-x-1" />
+              </Link>
+            ))}
           </div>
         </div>
       </section>
 
-      {/* 2. Bento-Style Quick Workspace: Favorites & Recents */}
+      {/* Below the Fold: Bento Quick Workspace (Pinned Favorites & Recents) */}
       <section aria-label="Quick workspace" className="grid grid-cols-1 lg:grid-cols-12 gap-5">
-        {/* Pinned Favorites Bento Panel */}
+        {/* Pinned Favorites */}
         <div className="lg:col-span-6 glass p-5 sm:p-6 flex flex-col gap-4 min-w-0">
           <div className="flex items-center justify-between gap-3">
             <h2
@@ -229,7 +271,7 @@ export function HomePage({
           )}
         </div>
 
-        {/* Recently Opened Bento Panel */}
+        {/* Recently Opened */}
         <div className="lg:col-span-6 glass p-5 sm:p-6 flex flex-col gap-4 min-w-0">
           <div className="flex items-center justify-between gap-3">
             <h2
@@ -287,7 +329,8 @@ export function HomePage({
           ) : (
             <div className="flex-1 rounded-2xl border border-dashed fk-divider p-5 flex flex-col justify-between gap-3">
               <p className="text-sm fk-text-secondary leading-relaxed">
-                Tools you launch appear here automatically so you can resume your workflow in one tap.
+                Tools you launch appear here automatically so you can resume your workflow in one
+                tap.
               </p>
               <div>
                 <button
@@ -304,8 +347,8 @@ export function HomePage({
         </div>
       </section>
 
-      {/* 3. Interactive Category Showcase (7 Toolboxes + All-Tools Action Tile) */}
-      <section aria-labelledby="categories-heading" className="space-y-4">
+      {/* All 7 Categories Bento Grid */}
+      <section aria-labelledby="categories-heading" className="space-y-4 scroll-mt-24">
         <div className="flex flex-wrap items-end justify-between gap-3">
           <div className="space-y-1">
             <h2
@@ -313,11 +356,11 @@ export function HomePage({
               className="font-display text-xl sm:text-2xl font-bold fk-text-primary inline-flex items-center gap-2"
             >
               <Layers className="w-5 h-5 fk-icon-accent shrink-0" />
-              <span>Explore Toolboxes</span>
+              <span>All 7 Categories</span>
             </h2>
             <p className="text-xs sm:text-sm fk-text-secondary">
-              7 curated categories spanning conversion, finance, writing, dev codecs, media, CSS &amp;
-              daily planning.
+              Every browser toolbox spanning conversion, finance, writing, dev codecs, media, CSS
+              &amp; daily planning.
             </p>
           </div>
           <span className="fk-badge-secondary px-3 py-1 text-xs font-semibold shrink-0">
@@ -392,7 +435,7 @@ export function HomePage({
         </div>
       </section>
 
-      {/* 4. Featured / Popular Tools */}
+      {/* Popular Tools Grid */}
       <section aria-labelledby="popular-heading" className="space-y-4">
         <div className="flex flex-wrap items-center justify-between gap-3">
           <div className="space-y-1">

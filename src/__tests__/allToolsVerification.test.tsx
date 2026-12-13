@@ -770,10 +770,28 @@ describe('ForgeKit 610-Tool End-to-End Automated Verification', () => {
       </AppLayout>,
       '/'
     );
+    expect(homeHtml).not.toContain('<aside');
+    expect(homeHtml).toContain('Quick Search');
+    expect(homeHtml).toContain('Forge your workflow.');
+    expect(homeHtml).toContain('Build without limits.');
     expect(homeHtml).toContain('610+ Live Tools');
     expect(homeHtml).toContain('Pinned Favorites');
     expect(homeHtml).toContain('Recently Opened');
-    expect(homeHtml).toContain('Explore Toolboxes');
+    expect(homeHtml).toContain('All 7 Categories');
+    expect(homeHtml).toContain('152 unit, data &amp; currency tools');
+
+    const innerShellHtml = renderWithProviders(
+      <AppLayout theme="light" onToggleTheme={() => {}} favoriteCount={1}>
+        <Routes>
+          <Route
+            path="/category/:categoryId"
+            element={<CategoryPage isFavorite={() => false} onToggleFavorite={() => {}} />}
+          />
+        </Routes>
+      </AppLayout>,
+      '/category/converters'
+    );
+    expect(innerShellHtml).toContain('<aside');
 
     for (const cat of CATEGORIES) {
       const catHtml = renderWithProviders(
