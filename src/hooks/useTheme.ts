@@ -22,7 +22,7 @@ function applyThemeToDom(theme: Theme) {
   root.classList.add(theme);
   const metaTheme = document.querySelector('meta[name="theme-color"]');
   if (metaTheme) {
-    metaTheme.setAttribute('content', theme === 'dark' ? '#1C1C1C' : '#F2EFE7');
+    metaTheme.setAttribute('content', theme === 'dark' ? '#0B0D10' : '#F8F9FA');
   }
 }
 

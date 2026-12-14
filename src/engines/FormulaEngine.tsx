@@ -448,7 +448,7 @@ export function FormulaEngine({ tool }: FormulaEngineProps) {
           {tableOpen && (
             <div className="overflow-x-auto max-h-96 rounded-2xl border fk-divider">
               <table className="w-full text-sm text-left border-collapse">
-                <thead className="sticky top-0 backdrop-blur-xl bg-[#F2EFE7]/90 dark:bg-[#222222]/90 border-b fk-divider">
+                <thead className="sticky top-0 backdrop-blur-2xl bg-white/35 dark:bg-[#12161D]/45 border-b fk-divider">
                   <tr>
                     {result.scheduleTable.columns.map((col) => (
                       <th

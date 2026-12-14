@@ -104,7 +104,7 @@ export function CommandPalette({ open, onClose }: CommandPaletteProps) {
         type="button"
         aria-label="Close command palette"
         onClick={onClose}
-        className="fixed inset-0 bg-black/45 backdrop-blur-md cursor-default"
+        className="fixed inset-0 bg-black/35 backdrop-blur-xl cursor-default"
       />
 
       {/* Glass command palette panel */}

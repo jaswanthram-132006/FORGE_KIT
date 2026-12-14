@@ -1,130 +1,179 @@
 :root {
-  /* Theme 1 (Light): Obsidian & Champagne */
-  --fk-bg-start: #F2EFE7;
-  --fk-bg-mid: #EFECE3;
-  --fk-bg-end: #EBE6DA;
+  /* Theme 1 (Light): Warm Pearl & Luminous Champagne Liquid Glass */
+  --fk-bg-start: #F8F9FA;
+  --fk-bg-mid: #F3F5F8;
+  --fk-bg-end: #EEF1F6;
 
-  --fk-glass-bg: rgba(255, 255, 255, 0.55);
-  --fk-glass-bg-hover: rgba(255, 255, 255, 0.72);
-  --fk-glass-bg-elevated: rgba(248, 245, 239, 0.88);
-  --fk-glass-border: #D8D0C1;
-  --fk-glass-border-hover: #B89B72;
-  --fk-glass-specular: rgba(255, 255, 255, 0.85);
-  --fk-glass-bottom-edge: rgba(32, 35, 33, 0.05);
-  --fk-glass-shadow: 0 10px 32px rgba(32, 35, 33, 0.07);
-  --fk-glass-shadow-hover: 0 16px 40px rgba(32, 35, 33, 0.11);
+  --fk-glass-bg: rgba(255, 255, 255, 0.28);
+  --fk-glass-bg-hover: rgba(255, 255, 255, 0.40);
+  --fk-glass-bg-elevated: rgba(255, 255, 255, 0.46);
+  --fk-glass-sheen: linear-gradient(
+    135deg,
+    rgba(255, 255, 255, 0.45) 0%,
+    rgba(255, 255, 255, 0.05) 45%,
+    rgba(255, 255, 255, 0.18) 100%
+  );
+  --fk-glass-sheen-hover: linear-gradient(
+    135deg,
+    rgba(255, 255, 255, 0.56) 0%,
+    rgba(255, 255, 255, 0.09) 45%,
+    rgba(255, 255, 255, 0.24) 100%
+  );
+  --fk-glass-border: rgba(255, 255, 255, 0.55);
+  --fk-glass-border-hover: rgba(255, 255, 255, 0.88);
+  --fk-glass-specular: rgba(255, 255, 255, 0.65);
+  --fk-glass-bottom-edge: rgba(255, 255, 255, 0.28);
+  --fk-glass-shadow: 0 10px 34px rgba(15, 23, 42, 0.07), 0 2px 10px rgba(15, 23, 42, 0.04);
+  --fk-glass-shadow-hover: 0 18px 44px rgba(15, 23, 42, 0.11), 0 4px 14px rgba(184, 155, 114, 0.16);
 
-  --fk-input-bg: rgba(216, 208, 193, 0.34);
-  --fk-input-bg-hover: rgba(216, 208, 193, 0.46);
-  --fk-input-border: rgba(216, 208, 193, 0.95);
-  --fk-option-bg: #F2EFE7;
+  --fk-input-bg: rgba(255, 255, 255, 0.24);
+  --fk-input-bg-hover: rgba(255, 255, 255, 0.36);
+  --fk-input-border: rgba(255, 255, 255, 0.58);
+  --fk-option-bg: #F8F9FA;
 
-  --fk-text-primary: #202321;
-  --fk-text-secondary: #4E5852;
-  --fk-text-muted: #718078;
+  --fk-text-primary: #14181D;
+  --fk-text-secondary: #374151;
+  --fk-text-muted: #4B5563;
 
   --fk-accent: #B89B72;
-  --fk-accent-text: #8A6F47;
-  --fk-accent-soft: rgba(184, 155, 114, 0.18);
-  --fk-secondary-accent: #718078;
-  --fk-secondary-soft: rgba(113, 128, 120, 0.14);
+  --fk-accent-text: #7A5C2E;
+  --fk-accent-soft: rgba(184, 155, 114, 0.20);
+  --fk-secondary-accent: #5D6D7E;
+  --fk-secondary-soft: rgba(255, 255, 255, 0.26);
 
-  --fk-btn-primary-bg: #202321;
-  --fk-btn-primary-text: #F2EFE7;
-  --fk-btn-primary-shadow: 0 8px 22px rgba(32, 35, 33, 0.18);
+  --fk-btn-primary-bg: rgba(20, 24, 29, 0.88);
+  --fk-btn-primary-sheen: linear-gradient(
+    135deg,
+    rgba(255, 255, 255, 0.24) 0%,
+    rgba(255, 255, 255, 0.03) 48%,
+    rgba(255, 255, 255, 0.12) 100%
+  );
+  --fk-btn-primary-border: rgba(255, 255, 255, 0.28);
+  --fk-btn-primary-text: #F8F9FA;
+  --fk-btn-primary-shadow: 0 12px 28px rgba(20, 24, 29, 0.22);
 
-  --fk-divider: rgba(216, 208, 193, 0.85);
+  --fk-divider: rgba(20, 24, 29, 0.10);
   --fk-focus-ring: rgba(184, 155, 114, 0.45);
 
-  --fk-blob-1: radial-gradient(circle, rgba(184, 155, 114, 0.24) 0%, rgba(184, 155, 114, 0) 70%);
-  --fk-blob-2: radial-gradient(circle, rgba(113, 128, 120, 0.18) 0%, rgba(113, 128, 120, 0) 70%);
-  --fk-blob-3: radial-gradient(circle, rgba(216, 208, 193, 0.34) 0%, rgba(216, 208, 193, 0) 70%);
-  --fk-blob-opacity: 0.9;
+  --fk-mesh-bg:
+    radial-gradient(ellipse 75% 55% at 15% 15%, rgba(226, 200, 156, 0.42) 0%, transparent 65%),
+    radial-gradient(ellipse 70% 60% at 85% 20%, rgba(165, 214, 247, 0.45) 0%, transparent 65%),
+    radial-gradient(ellipse 65% 55% at 50% 85%, rgba(203, 213, 225, 0.48) 0%, transparent 65%);
+
+  --fk-blob-1: radial-gradient(circle, rgba(212, 179, 127, 0.42) 0%, rgba(212, 179, 127, 0) 68%);
+  --fk-blob-2: radial-gradient(circle, rgba(125, 211, 252, 0.36) 0%, rgba(125, 211, 252, 0) 68%);
+  --fk-blob-3: radial-gradient(circle, rgba(196, 181, 253, 0.28) 0%, rgba(196, 181, 253, 0) 68%);
+  --fk-blob-opacity: 0.95;
 }
 
 html.dark {
-  /* Theme 2 (Dark): Charcoal & Neon */
-  --fk-bg-start: #1C1C1C;
-  --fk-bg-mid: #212121;
-  --fk-bg-end: #262626;
+  /* Theme 2 (Dark): Deep Obsidian & Emerald/Champagne Liquid Glass */
+  --fk-bg-start: #0B0D10;
+  --fk-bg-mid: #0E1116;
+  --fk-bg-end: #12161D;
 
-  --fk-glass-bg: rgba(51, 51, 51, 0.78);
-  --fk-glass-bg-hover: rgba(58, 58, 58, 0.86);
-  --fk-glass-bg-elevated: rgba(34, 34, 34, 0.92);
-  --fk-glass-border: rgba(255, 255, 255, 0.1);
-  --fk-glass-border-hover: rgba(57, 255, 20, 0.55);
-  --fk-glass-specular: rgba(255, 255, 255, 0.14);
-  --fk-glass-bottom-edge: rgba(0, 0, 0, 0.35);
-  --fk-glass-shadow: 0 12px 36px rgba(0, 0, 0, 0.42);
-  --fk-glass-shadow-hover: 0 16px 44px rgba(0, 0, 0, 0.55), 0 0 22px rgba(57, 255, 20, 0.12);
+  --fk-glass-bg: rgba(22, 26, 32, 0.32);
+  --fk-glass-bg-hover: rgba(30, 36, 44, 0.44);
+  --fk-glass-bg-elevated: rgba(18, 22, 28, 0.54);
+  --fk-glass-sheen: linear-gradient(
+    135deg,
+    rgba(255, 255, 255, 0.13) 0%,
+    rgba(255, 255, 255, 0.02) 45%,
+    rgba(255, 255, 255, 0.06) 100%
+  );
+  --fk-glass-sheen-hover: linear-gradient(
+    135deg,
+    rgba(255, 255, 255, 0.18) 0%,
+    rgba(255, 255, 255, 0.03) 45%,
+    rgba(57, 255, 20, 0.08) 100%
+  );
+  --fk-glass-border: rgba(255, 255, 255, 0.14);
+  --fk-glass-border-hover: rgba(57, 255, 20, 0.48);
+  --fk-glass-specular: rgba(255, 255, 255, 0.16);
+  --fk-glass-bottom-edge: rgba(255, 255, 255, 0.05);
+  --fk-glass-shadow: 0 14px 40px rgba(0, 0, 0, 0.45);
+  --fk-glass-shadow-hover: 0 20px 50px rgba(0, 0, 0, 0.58), 0 0 26px rgba(57, 255, 20, 0.14);
 
-  --fk-input-bg: rgba(28, 28, 28, 0.65);
-  --fk-input-bg-hover: rgba(28, 28, 28, 0.82);
-  --fk-input-border: rgba(255, 255, 255, 0.12);
-  --fk-option-bg: #262626;
+  --fk-input-bg: rgba(18, 22, 28, 0.36);
+  --fk-input-bg-hover: rgba(26, 31, 39, 0.48);
+  --fk-input-border: rgba(255, 255, 255, 0.16);
+  --fk-option-bg: #12161D;
 
-  --fk-text-primary: #F5F5F5;
-  --fk-text-secondary: #B0B0B0;
-  --fk-text-muted: #9A9A9A;
+  --fk-text-primary: #F8FAFC;
+  --fk-text-secondary: #CBD5E1;
+  --fk-text-muted: #94A3B8;
 
   --fk-accent: #39FF14;
   --fk-accent-text: #39FF14;
   --fk-accent-soft: rgba(57, 255, 20, 0.14);
-  --fk-secondary-accent: #B0B0B0;
-  --fk-secondary-soft: rgba(255, 255, 255, 0.08);
+  --fk-secondary-accent: #94A3B8;
+  --fk-secondary-soft: rgba(255, 255, 255, 0.07);
 
-  --fk-btn-primary-bg: #39FF14;
-  --fk-btn-primary-text: #1A1A1A;
-  --fk-btn-primary-shadow: 0 0 24px rgba(57, 255, 20, 0.38);
+  --fk-btn-primary-bg: rgba(57, 255, 20, 0.88);
+  --fk-btn-primary-sheen: linear-gradient(
+    135deg,
+    rgba(255, 255, 255, 0.42) 0%,
+    rgba(255, 255, 255, 0.04) 48%,
+    rgba(255, 255, 255, 0.16) 100%
+  );
+  --fk-btn-primary-border: rgba(255, 255, 255, 0.45);
+  --fk-btn-primary-text: #0B0D10;
+  --fk-btn-primary-shadow: 0 0 28px rgba(57, 255, 20, 0.42);
 
-  --fk-divider: rgba(255, 255, 255, 0.1);
+  --fk-divider: rgba(255, 255, 255, 0.12);
   --fk-focus-ring: rgba(57, 255, 20, 0.35);
 
-  --fk-blob-1: radial-gradient(circle, rgba(57, 255, 20, 0.12) 0%, rgba(57, 255, 20, 0) 70%);
-  --fk-blob-2: radial-gradient(circle, rgba(57, 255, 20, 0.08) 0%, rgba(57, 255, 20, 0) 70%);
-  --fk-blob-3: radial-gradient(circle, rgba(255, 255, 255, 0.05) 0%, rgba(255, 255, 255, 0) 70%);
-  --fk-blob-opacity: 0.85;
+  --fk-mesh-bg:
+    radial-gradient(ellipse 75% 55% at 18% 18%, rgba(16, 185, 129, 0.22) 0%, transparent 65%),
+    radial-gradient(ellipse 70% 55% at 85% 22%, rgba(184, 155, 114, 0.16) 0%, transparent 65%),
+    radial-gradient(ellipse 65% 55% at 48% 88%, rgba(57, 255, 20, 0.10) 0%, transparent 65%);
+
+  --fk-blob-1: radial-gradient(circle, rgba(16, 185, 129, 0.24) 0%, rgba(16, 185, 129, 0) 68%);
+  --fk-blob-2: radial-gradient(circle, rgba(184, 155, 114, 0.18) 0%, rgba(184, 155, 114, 0) 68%);
+  --fk-blob-3: radial-gradient(circle, rgba(57, 255, 20, 0.14) 0%, rgba(57, 255, 20, 0) 68%);
+  --fk-blob-opacity: 0.92;
 }
 
-/* Base animated background canvas */
+/* Base canvas container (transparent so fixed ambient mesh backdrop shines through) */
 .fk-canvas {
   position: relative;
   min-height: 100dvh;
   color: var(--fk-text-primary);
-  background: linear-gradient(145deg, var(--fk-bg-start) 0%, var(--fk-bg-mid) 50%, var(--fk-bg-end) 100%);
-  background-size: 200% 200%;
-  animation: fk-bg-shift 24s ease-in-out infinite alternate;
+  background: transparent;
   overflow-x: hidden;
-  transition:
-    color 300ms ease,
-    background 300ms ease;
+  transition: color 300ms ease;
 }
 
-/* Ambient radial glows behind the frosted glass */
+/* Fixed multi-layered ambient gradient mesh & drifting light blooms */
 .fk-blob-layer {
   position: fixed;
   inset: 0;
-  z-index: 0;
+  z-index: -10;
   pointer-events: none;
   overflow: hidden;
+  background-color: var(--fk-bg-start);
+  background-image:
+    var(--fk-mesh-bg),
+    linear-gradient(145deg, var(--fk-bg-start) 0%, var(--fk-bg-mid) 50%, var(--fk-bg-end) 100%);
+  transition: background-color 300ms ease;
 }
 
 .fk-blob {
   position: absolute;
   border-radius: 9999px;
-  filter: blur(110px);
+  filter: blur(95px);
   opacity: var(--fk-blob-opacity);
   will-change: transform;
   transition: background 300ms ease, opacity 300ms ease;
 }
 
 .fk-blob-one {
-  width: 46vw;
-  height: 46vw;
+  width: 48vw;
+  height: 48vw;
   min-width: 320px;
   min-height: 320px;
-  max-width: 680px;
-  max-height: 680px;
+  max-width: 700px;
+  max-height: 700px;
   top: -12%;
   left: -8%;
   background: var(--fk-blob-1);
@@ -132,41 +181,42 @@ html.dark {
 }
 
 .fk-blob-two {
-  width: 48vw;
-  height: 48vw;
+  width: 50vw;
+  height: 50vw;
   min-width: 340px;
   min-height: 340px;
-  max-width: 720px;
-  max-height: 720px;
-  top: 22%;
+  max-width: 740px;
+  max-height: 740px;
+  top: 18%;
   right: -12%;
   background: var(--fk-blob-2);
   animation: fk-drift-two 32s ease-in-out infinite alternate;
 }
 
 .fk-blob-three {
-  width: 42vw;
-  height: 42vw;
+  width: 44vw;
+  height: 44vw;
   min-width: 300px;
   min-height: 300px;
-  max-width: 640px;
-  max-height: 640px;
+  max-width: 660px;
+  max-height: 660px;
   bottom: -14%;
   left: 20%;
   background: var(--fk-blob-3);
   animation: fk-drift-three 30s ease-in-out infinite alternate;
 }
 
-/* Core Liquid Glass surface */
+/* Core Ultra-Glossy Transparent Glass Surface */
 .glass {
-  background: var(--fk-glass-bg);
-  backdrop-filter: blur(16px) saturate(160%);
-  -webkit-backdrop-filter: blur(16px) saturate(160%);
+  background-color: var(--fk-glass-bg);
+  background-image: var(--fk-glass-sheen);
+  backdrop-filter: blur(24px) saturate(180%);
+  -webkit-backdrop-filter: blur(24px) saturate(180%);
   border: 1px solid var(--fk-glass-border);
   border-radius: 24px;
   box-shadow:
-    inset 0 1px 0 var(--fk-glass-specular),
-    inset 0 -1px 0 var(--fk-glass-bottom-edge),
+    inset 0 1px 1px var(--fk-glass-specular),
+    inset 0 -1px 1px var(--fk-glass-bottom-edge),
     var(--fk-glass-shadow);
   transition:
     transform 300ms cubic-bezier(0.22, 1, 0.36, 1),
@@ -177,14 +227,15 @@ html.dark {
 }
 
 .glass-interactive {
-  background: var(--fk-glass-bg);
-  backdrop-filter: blur(16px) saturate(160%);
-  -webkit-backdrop-filter: blur(16px) saturate(160%);
+  background-color: var(--fk-glass-bg);
+  background-image: var(--fk-glass-sheen);
+  backdrop-filter: blur(24px) saturate(180%);
+  -webkit-backdrop-filter: blur(24px) saturate(180%);
   border: 1px solid var(--fk-glass-border);
   border-radius: 24px;
   box-shadow:
-    inset 0 1px 0 var(--fk-glass-specular),
-    inset 0 -1px 0 var(--fk-glass-bottom-edge),
+    inset 0 1px 1px var(--fk-glass-specular),
+    inset 0 -1px 1px var(--fk-glass-bottom-edge),
     var(--fk-glass-shadow);
   transition:
     transform 300ms cubic-bezier(0.22, 1, 0.36, 1),
@@ -196,11 +247,12 @@ html.dark {
 
 .glass-interactive:hover {
   transform: translateY(-2px);
-  background: var(--fk-glass-bg-hover);
+  background-color: var(--fk-glass-bg-hover);
+  background-image: var(--fk-glass-sheen-hover);
   border-color: var(--fk-glass-border-hover);
   box-shadow:
-    inset 0 1px 0 var(--fk-glass-specular),
-    inset 0 -1px 0 var(--fk-glass-bottom-edge),
+    inset 0 1px 1px var(--fk-glass-specular),
+    inset 0 -1px 1px var(--fk-glass-bottom-edge),
     var(--fk-glass-shadow-hover);
 }
 
@@ -208,18 +260,19 @@ html.dark {
   transform: translateY(0);
 }
 
-/* Pill buttons, tabs, badges */
+/* Glossy Pill Buttons, Tabs, Badges */
 .glass-pill {
-  background: var(--fk-glass-bg);
-  backdrop-filter: blur(16px) saturate(150%);
-  -webkit-backdrop-filter: blur(16px) saturate(150%);
+  background-color: var(--fk-glass-bg);
+  background-image: var(--fk-glass-sheen);
+  backdrop-filter: blur(24px) saturate(180%);
+  -webkit-backdrop-filter: blur(24px) saturate(180%);
   border: 1px solid var(--fk-glass-border);
   border-radius: 9999px;
   color: var(--fk-text-primary);
   box-shadow:
-    inset 0 1px 0 var(--fk-glass-specular),
-    inset 0 -1px 0 var(--fk-glass-bottom-edge),
-    0 4px 16px rgba(0, 0, 0, 0.08);
+    inset 0 1px 1px var(--fk-glass-specular),
+    inset 0 -1px 1px var(--fk-glass-bottom-edge),
+    0 6px 20px rgba(0, 0, 0, 0.08);
   transition:
     transform 300ms cubic-bezier(0.22, 1, 0.36, 1),
     background-color 300ms ease,
@@ -229,19 +282,29 @@ html.dark {
 }
 
 .glass-pill:hover {
-  transform: translateY(-1px);
-  background: var(--fk-glass-bg-hover);
+  transform: translateY(-2px);
+  background-color: var(--fk-glass-bg-hover);
+  background-image: var(--fk-glass-sheen-hover);
   border-color: var(--fk-glass-border-hover);
+  box-shadow:
+    inset 0 1px 1px var(--fk-glass-specular),
+    0 10px 24px rgba(0, 0, 0, 0.12);
 }
 
-/* Primary CTA Button (Obsidian in Light, Neon Green in Dark) */
+/* Primary Glossy Liquid-Glass CTA Button */
 .fk-btn-primary {
-  background: var(--fk-btn-primary-bg);
+  background-color: var(--fk-btn-primary-bg);
+  background-image: var(--fk-btn-primary-sheen);
+  backdrop-filter: blur(20px) saturate(180%);
+  -webkit-backdrop-filter: blur(20px) saturate(180%);
   color: var(--fk-btn-primary-text);
-  border: 1px solid transparent;
+  border: 1px solid var(--fk-btn-primary-border);
   border-radius: 9999px;
   font-weight: 700;
-  box-shadow: 0 4px 14px rgba(0, 0, 0, 0.14);
+  box-shadow:
+    inset 0 1px 1px rgba(255, 255, 255, 0.42),
+    inset 0 -1px 1px rgba(0, 0, 0, 0.18),
+    0 8px 22px rgba(0, 0, 0, 0.16);
   transition:
     transform 300ms cubic-bezier(0.22, 1, 0.36, 1),
     background-color 300ms ease,
@@ -251,23 +314,26 @@ html.dark {
 
 .fk-btn-primary:hover {
   transform: translateY(-2px);
-  box-shadow: var(--fk-btn-primary-shadow);
+  box-shadow:
+    inset 0 1px 1px rgba(255, 255, 255, 0.55),
+    var(--fk-btn-primary-shadow);
 }
 
 .fk-btn-primary:active {
   transform: translateY(0);
 }
 
-/* Inputs & dropdowns */
+/* Translucent Glass Inputs & Dropdowns */
 .glass-input {
-  background: var(--fk-input-bg);
-  backdrop-filter: blur(14px) saturate(150%);
-  -webkit-backdrop-filter: blur(14px) saturate(150%);
+  background-color: var(--fk-input-bg);
+  background-image: var(--fk-glass-sheen);
+  backdrop-filter: blur(20px) saturate(180%);
+  -webkit-backdrop-filter: blur(20px) saturate(180%);
   border: 1px solid var(--fk-input-border);
   border-radius: 16px;
   color: var(--fk-text-primary);
   box-shadow:
-    inset 0 1px 0 var(--fk-glass-specular),
+    inset 0 1px 1px var(--fk-glass-specular),
     0 4px 18px rgba(0, 0, 0, 0.06);
   transition:
     background-color 300ms ease,
@@ -281,7 +347,7 @@ html.dark {
 }
 
 .glass-input:hover {
-  background: var(--fk-input-bg-hover);
+  background-color: var(--fk-input-bg-hover);
   border-color: var(--fk-glass-border-hover);
 }
 
@@ -290,21 +356,22 @@ html.dark {
   outline: none;
   border-color: var(--fk-accent);
   box-shadow:
-    inset 0 1px 0 var(--fk-glass-specular),
+    inset 0 1px 1px var(--fk-glass-specular),
     0 0 0 3px var(--fk-focus-ring),
-    0 8px 24px rgba(0, 0, 0, 0.12);
+    0 10px 28px rgba(0, 0, 0, 0.14);
 }
 
-/* Modals & command palette */
+/* Deep Frosted Modals & Command Palette */
 .glass-modal {
-  background: var(--fk-glass-bg-elevated);
-  backdrop-filter: blur(24px) saturate(170%);
-  -webkit-backdrop-filter: blur(24px) saturate(170%);
+  background-color: var(--fk-glass-bg-elevated);
+  background-image: var(--fk-glass-sheen);
+  backdrop-filter: blur(28px) saturate(180%);
+  -webkit-backdrop-filter: blur(28px) saturate(180%);
   border: 1px solid var(--fk-glass-border-hover);
   border-radius: 24px;
   box-shadow:
-    inset 0 1px 0 var(--fk-glass-specular),
-    inset 0 -1px 0 var(--fk-glass-bottom-edge),
+    inset 0 1px 1px var(--fk-glass-specular),
+    inset 0 -1px 1px var(--fk-glass-bottom-edge),
     0 24px 64px rgba(0, 0, 0, 0.28);
   transition:
     background-color 300ms ease,
@@ -334,10 +401,14 @@ html.dark {
 }
 
 .fk-badge-secondary {
-  background: var(--fk-secondary-soft);
+  background-color: var(--fk-secondary-soft);
+  background-image: var(--fk-glass-sheen);
+  backdrop-filter: blur(16px) saturate(160%);
+  -webkit-backdrop-filter: blur(16px) saturate(160%);
   color: var(--fk-text-secondary);
   border: 1px solid var(--fk-glass-border);
   border-radius: 9999px;
+  box-shadow: inset 0 1px 0 var(--fk-glass-specular);
 }
 
 .fk-divider {
@@ -351,7 +422,7 @@ html.dark {
 
 /* Wordmark & Active Surface Highlight */
 .fk-wordmark-accent {
-  color: #B89B72;
+  color: #9D7A47;
   transition: color 300ms ease, text-shadow 300ms ease;
 }
 
@@ -362,17 +433,19 @@ html.dark .fk-wordmark-accent {
 
 .fk-active-surface {
   background: var(--fk-accent-soft) !important;
+  backdrop-filter: blur(20px) saturate(180%);
+  -webkit-backdrop-filter: blur(20px) saturate(180%);
   border-color: var(--fk-accent) !important;
   color: var(--fk-text-primary) !important;
   box-shadow:
-    inset 0 1px 0 var(--fk-glass-specular),
+    inset 0 1px 1px var(--fk-glass-specular),
     0 0 0 1px var(--fk-accent-soft);
 }
 
 html.dark .fk-active-surface {
   box-shadow:
-    inset 0 1px 0 rgba(57, 255, 20, 0.2),
-    0 0 18px rgba(57, 255, 20, 0.14);
+    inset 0 1px 1px rgba(57, 255, 20, 0.24),
+    0 0 20px rgba(57, 255, 20, 0.16);
 }
 
 /* Range inputs inherit active theme accent */

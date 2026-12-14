@@ -74,7 +74,7 @@ export function ToolPage({
   };
 
   return (
-    <div className="space-y-6">
+    <div className="space-y-6 min-w-0 max-w-full overflow-x-hidden">
       {/* Breadcrumb */}
       <nav
         aria-label="Breadcrumb"
@@ -107,7 +107,7 @@ export function ToolPage({
             <DynamicIcon name={tool.icon} className="w-7 h-7" />
           </div>
           <div className="space-y-2 min-w-0">
-            <h1 className="font-display text-2xl sm:text-3xl font-bold fk-text-primary">
+            <h1 className="font-display text-xl sm:text-3xl font-bold fk-text-primary break-words">
               {tool.name}
             </h1>
             <p className="text-sm sm:text-base fk-text-secondary max-w-2xl leading-relaxed">

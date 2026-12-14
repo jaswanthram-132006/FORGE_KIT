@@ -14,6 +14,9 @@ import { useToast } from '@/components/Toast';
 export const FORGEKIT_APK_DOWNLOAD_URL =
   'https://github.com/jaswanthram-132006/FORGE_KIT/releases/latest/download/ForgeKit.apk';
 
+export const FORGEKIT_RELEASES_URL =
+  'https://github.com/jaswanthram-132006/FORGE_KIT/releases';
+
 interface AppDownloadModalProps {
   open: boolean;
   onClose: () => void;
@@ -59,7 +62,7 @@ export function AppDownloadModal({ open, onClose }: AppDownloadModalProps) {
 
   return (
     <div
-      className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/50 backdrop-blur-md"
+      className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/35 backdrop-blur-xl"
       role="dialog"
       aria-modal="true"
       aria-labelledby="fk-download-modal-title"
@@ -126,6 +129,22 @@ export function AppDownloadModal({ open, onClose }: AppDownloadModalProps) {
             <span>Download ForgeKit.apk</span>
             <ExternalLink className="w-3.5 h-3.5 opacity-80" />
           </a>
+
+          <div className="flex flex-col gap-1.5 pt-0.5 text-center">
+            <a
+              href={FORGEKIT_RELEASES_URL}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="text-xs font-semibold fk-text-accent hover:underline inline-flex items-center justify-center gap-1 min-h-[32px]"
+            >
+              <span>View all releases &amp; builds on GitHub →</span>
+            </a>
+            <p className="text-[11px] fk-text-muted leading-relaxed">
+              If the newest APK build is still compiling on GitHub Actions, click{' '}
+              <strong className="fk-text-primary">Install ForgeKit App Now</strong> below for the
+              same 100% offline experience instantly.
+            </p>
+          </div>
         </div>
 
         {/* Option 2: 1-Tap PWA Install */}

@@ -95,13 +95,13 @@ export function HomePage({
         {/* Atmospheric Centered Radial Glow */}
         <div
           aria-hidden="true"
-          className="pointer-events-none absolute top-1/3 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[320px] sm:w-[540px] h-[280px] sm:h-[400px] rounded-full blur-3xl opacity-55 bg-[#B89B72]/25 dark:bg-[#39FF14]/12 transition-colors duration-300"
+          className="pointer-events-none absolute top-1/3 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[320px] sm:w-[560px] h-[280px] sm:h-[420px] rounded-full blur-3xl opacity-60 bg-[#B89B72]/25 dark:bg-emerald-500/15 transition-colors duration-300"
         />
 
         {/* Centered Editorial Hero */}
         <div className="relative z-10 flex-1 flex flex-col items-center justify-center text-center max-w-4xl mx-auto px-1 space-y-6 sm:space-y-7">
           {/* Top Status Pill */}
-          <div className="glass-pill px-4 py-1.5 inline-flex flex-wrap items-center justify-center gap-2 text-xs font-semibold fk-text-secondary">
+          <div className="glass-pill px-3.5 sm:px-4 py-1.5 inline-flex flex-wrap items-center justify-center gap-x-2 gap-y-1 max-w-full text-[11px] sm:text-xs font-semibold fk-text-secondary">
             <span className="fk-icon-accent" aria-hidden="true">
               ✦
             </span>
@@ -112,7 +112,7 @@ export function HomePage({
           </div>
 
           {/* Two-Line Editorial Serif Headline */}
-          <h1 className="font-serif tracking-tight leading-[1.06] text-4xl sm:text-6xl lg:text-[68px]">
+          <h1 className="font-serif tracking-tight leading-[1.08] text-3xl sm:text-5xl md:text-6xl lg:text-[68px]">
             <span className="block font-bold fk-text-primary">Forge your workflow.</span>
             <span className="block italic font-semibold fk-wordmark-accent mt-1">
               Build without limits.
@@ -130,7 +130,7 @@ export function HomePage({
             <button
               type="button"
               onClick={openPalette}
-              className="fk-btn-primary px-7 py-3.5 min-h-[48px] inline-flex items-center justify-center gap-2 text-sm font-semibold"
+              className="fk-btn-primary w-full sm:w-auto px-7 py-3.5 min-h-[48px] inline-flex items-center justify-center gap-2 text-sm font-semibold"
             >
               <span>Launch Tool Search</span>
               <ArrowRight className="w-4 h-4" />
@@ -138,7 +138,7 @@ export function HomePage({
 
             <a
               href="#categories-heading"
-              className="glass-pill px-7 py-3.5 min-h-[48px] inline-flex items-center justify-center gap-2 text-sm font-semibold fk-text-primary"
+              className="glass-pill w-full sm:w-auto px-7 py-3.5 min-h-[48px] inline-flex items-center justify-center gap-2 text-sm font-semibold fk-text-primary"
             >
               <span>Explore All Categories</span>
             </a>
@@ -146,7 +146,7 @@ export function HomePage({
             <button
               type="button"
               onClick={openDownloadModal}
-              className="glass-pill px-6 py-3.5 min-h-[48px] inline-flex items-center justify-center gap-2 text-sm font-semibold fk-text-primary hover:fk-active-surface transition-all"
+              className="glass-pill w-full sm:w-auto px-6 py-3.5 min-h-[48px] inline-flex items-center justify-center gap-2 text-sm font-semibold fk-text-primary hover:fk-active-surface transition-all"
             >
               <Download className="w-4 h-4 fk-icon-accent" />
               <span>Download App</span>
@@ -380,7 +380,7 @@ export function HomePage({
           </span>
         </div>
 
-        <div className="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-4 gap-4">
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
           {CATEGORIES.map((category) => {
             const count = getToolsByCategory(category.id).length;
             return (

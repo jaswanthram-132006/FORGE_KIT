@@ -974,7 +974,7 @@ export function CanvasPdfEngine({ tool }: CanvasPdfEngineProps) {
             <div className="lg:col-span-6 glass p-6 flex flex-col items-center justify-center space-y-4">
               {qrDataUrl ? (
                 <>
-                  <div className="glass p-3 rounded-3xl bg-white/80">
+                  <div className="glass p-3 rounded-3xl bg-white/45 backdrop-blur-xl">
                     <img
                       src={qrDataUrl}
                       alt="Generated QR code"
