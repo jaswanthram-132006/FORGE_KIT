@@ -37,6 +37,25 @@ import {
   unescapeHtmlEntities,
   type CodecToolMode
 } from './logic/codec';
+import {
+  aesGcmDecrypt,
+  aesGcmEncrypt,
+  ASCII_TABLE,
+  calculateIpCidr,
+  computeHmacHex,
+  convertCurlToCode,
+  evaluateJsonPath,
+  formatOrMinifyWebCode,
+  formatSql,
+  generateFakeDataset,
+  jsonToTypeScript,
+  jsonToXml,
+  jsonToYaml,
+  md5Hex,
+  parseUserAgent,
+  xmlToJson,
+  yamlToJson
+} from './logic/cryptoAndFormats';
 
 interface CodecEngineConfig {
   mode: CodecToolMode;
@@ -48,6 +67,8 @@ interface CodecEngineConfig {
   defaultPattern?: string;
   defaultFlags?: string;
   defaultCount?: number;
+  defaultLang?: 'html' | 'css' | 'js';
+  defaultFormatAction?: 'beautify' | 'minify';
 }
 
 interface CodecEngineProps {
@@ -90,20 +111,52 @@ export function CodecEngine({ tool }: CodecEngineProps) {
     generateUuids(config.defaultCount ?? 5)
   );
 
-  // Hash state
+  // Hash / Async Crypto & YAML state
   const [hashAlgo, setHashAlgo] = useState<'SHA-256' | 'SHA-512' | 'SHA-1'>(
     config.defaultAlgo ?? 'SHA-256'
   );
   const [hashOutput, setHashOutput] = useState<string>('');
+  const [asyncOutput, setAsyncOutput] = useState<string>('');
+  const [asyncError, setAsyncError] = useState<string>('');
+
+  // Formatter / Generator state
+  const [codeLang, setCodeLang] = useState<'html' | 'css' | 'js'>(config.defaultLang ?? 'html');
+  const [codeAction, setCodeAction] = useState<'beautify' | 'minify'>(
+    config.defaultFormatAction ?? 'beautify'
+  );
+  const [sqlMinify, setSqlMinify] = useState<boolean>(false);
+  const [fakeCount, setFakeCount] = useState<number>(config.defaultCount ?? 5);
+  const [fakeFormat, setFakeFormat] = useState<'json' | 'csv'>('json');
+  const [fakeSeed, setFakeSeed] = useState<number>(0);
 
   const [copiedId, setCopiedId] = useState<string | null>(null);
 
   useEffect(() => {
-    setInput(searchParams.get('in') ?? defaultInput);
-    setSecondaryInput(config.defaultSecondaryInput ?? '1.3.0');
+    const initialInput =
+      searchParams.get('in') ??
+      (mode === 'user-agent-parser' && !defaultInput && typeof navigator !== 'undefined'
+        ? navigator.userAgent
+        : defaultInput);
+    setInput(initialInput);
+    setSecondaryInput(
+      config.defaultSecondaryInput ??
+        (mode === 'json-to-ts'
+          ? 'RootObject'
+          : mode === 'jsonpath-tester'
+          ? '$.items[*].name'
+          : mode === 'hmac-generator' || mode === 'aes-encrypt-decrypt'
+          ? 'my-secret-key'
+          : '1.3.0')
+    );
     setJsonAction(config.defaultAction ?? 'pretty');
     setDirection(config.defaultDirection ?? 'encode');
     setHashAlgo(config.defaultAlgo ?? 'SHA-256');
+    setCodeLang(config.defaultLang ?? 'html');
+    setCodeAction(config.defaultFormatAction ?? 'beautify');
+    setSqlMinify(false);
+    setFakeCount(config.defaultCount ?? 5);
+    setAsyncError('');
+    setAsyncOutput('');
     setRegexPattern(searchParams.get('pat') ?? config.defaultPattern ?? '');
     setRegexFlags(searchParams.get('flags') ?? config.defaultFlags ?? 'g');
     if (mode === 'uuid-generator') {
@@ -119,19 +172,92 @@ export function CodecEngine({ tool }: CodecEngineProps) {
   }, [tool.id]);
 
   useEffect(() => {
-    if (mode !== 'hash-generator') return;
-    let cancelled = false;
-    computeHash(input, hashAlgo)
-      .then((digest) => {
-        if (!cancelled) setHashOutput(digest);
-      })
-      .catch(() => {
-        if (!cancelled) setHashOutput('Web Crypto API unavailable');
-      });
-    return () => {
-      cancelled = true;
-    };
-  }, [mode, input, hashAlgo]);
+    if (mode === 'hash-generator') {
+      let cancelled = false;
+      computeHash(input, hashAlgo)
+        .then((digest) => {
+          if (!cancelled) setHashOutput(digest);
+        })
+        .catch(() => {
+          if (!cancelled) setHashOutput('Web Crypto API unavailable');
+        });
+      return () => {
+        cancelled = true;
+      };
+    }
+
+    if (mode === 'hmac-generator') {
+      let cancelled = false;
+      computeHmacHex(input, secondaryInput, hashAlgo)
+        .then((res) => {
+          if (!cancelled) {
+            setAsyncOutput(res);
+            setAsyncError('');
+          }
+        })
+        .catch((err) => {
+          if (!cancelled) {
+            setAsyncOutput('');
+            setAsyncError(err instanceof Error ? err.message : 'HMAC error');
+          }
+        });
+      return () => {
+        cancelled = true;
+      };
+    }
+
+    if (mode === 'aes-encrypt-decrypt') {
+      let cancelled = false;
+      if (!input.trim()) {
+        setAsyncOutput('');
+        setAsyncError('');
+        return;
+      }
+      const fn = direction === 'encode' ? aesGcmEncrypt : aesGcmDecrypt;
+      fn(input, secondaryInput)
+        .then((res) => {
+          if (!cancelled) {
+            setAsyncOutput(res);
+            setAsyncError('');
+          }
+        })
+        .catch((err) => {
+          if (!cancelled) {
+            setAsyncOutput('');
+            setAsyncError(err instanceof Error ? err.message : 'AES operation failed');
+          }
+        });
+      return () => {
+        cancelled = true;
+      };
+    }
+
+    if (mode === 'json-yaml') {
+      let cancelled = false;
+      const fn = direction === 'encode' ? jsonToYaml : yamlToJson;
+      fn(input)
+        .then((res) => {
+          if (!cancelled) {
+            if (res.valid) {
+              setAsyncOutput(res.output);
+              setAsyncError('');
+            } else {
+              setAsyncOutput('');
+              setAsyncError(res.error ?? 'YAML conversion failed');
+            }
+          }
+        })
+        .catch((err) => {
+          if (!cancelled) {
+            setAsyncOutput('');
+            setAsyncError(err instanceof Error ? err.message : 'YAML conversion failed');
+          }
+        });
+      return () => {
+        cancelled = true;
+      };
+    }
+  }, [mode, input, secondaryInput, hashAlgo, direction]);
 
   const jsonResult = useMemo(() => {
     if (mode !== 'json-format') return null;
@@ -173,6 +299,42 @@ export function CodecEngine({ tool }: CodecEngineProps) {
     if (mode !== 'csv-json') return null;
     return direction === 'decode' ? jsonToCsv(input) : csvToJson(input);
   }, [mode, input, direction]);
+
+  const xmlJsonResult = useMemo(() => {
+    if (mode !== 'xml-json') return null;
+    return direction === 'encode' ? xmlToJson(input) : jsonToXml(input);
+  }, [mode, input, direction]);
+
+  const jsonToTsResult = useMemo(() => {
+    if (mode !== 'json-to-ts') return null;
+    return jsonToTypeScript(input, secondaryInput || 'RootObject');
+  }, [mode, input, secondaryInput]);
+
+  const jsonPathResult = useMemo(() => {
+    if (mode !== 'jsonpath-tester') return null;
+    return evaluateJsonPath(input, secondaryInput || '$');
+  }, [mode, input, secondaryInput]);
+
+  const curlResult = useMemo(() => {
+    if (mode !== 'curl-to-code') return null;
+    return convertCurlToCode(input);
+  }, [mode, input]);
+
+  const uaResult = useMemo(() => {
+    if (mode !== 'user-agent-parser') return null;
+    return parseUserAgent(input);
+  }, [mode, input]);
+
+  const fakeDataOutput = useMemo(() => {
+    if (mode !== 'fake-data-generator') return '';
+    void fakeSeed;
+    return generateFakeDataset(fakeCount, fakeFormat);
+  }, [mode, fakeCount, fakeFormat, fakeSeed]);
+
+  const cidrResult = useMemo(() => {
+    if (mode !== 'ip-cidr-calculator') return null;
+    return calculateIpCidr(input);
+  }, [mode, input]);
 
   const currentOutputText = useMemo(() => {
     switch (mode) {
@@ -237,6 +399,34 @@ export function CodecEngine({ tool }: CodecEngineProps) {
       }
       case 'semver-compare':
         return compareSemver(input, secondaryInput);
+      case 'md5-hash':
+        return md5Hex(input);
+      case 'hmac-generator':
+      case 'aes-encrypt-decrypt':
+      case 'json-yaml':
+        return asyncError ? `Error: ${asyncError}` : asyncOutput;
+      case 'xml-json':
+        return xmlJsonResult?.error ? `Error: ${xmlJsonResult.error}` : xmlJsonResult?.output ?? '';
+      case 'json-to-ts':
+        return jsonToTsResult?.error ? `Error: ${jsonToTsResult.error}` : jsonToTsResult?.output ?? '';
+      case 'jsonpath-tester':
+        return jsonPathResult?.valid
+          ? jsonPathResult.output
+          : jsonPathResult?.error ?? '';
+      case 'code-formatter-minifier':
+        return formatOrMinifyWebCode(input, codeLang, codeAction);
+      case 'sql-formatter':
+        return formatSql(input, sqlMinify);
+      case 'curl-to-code':
+        return curlResult ? `// Fetch\n${curlResult.fetchCode}\n\n// Axios\n${curlResult.axiosCode}` : '';
+      case 'user-agent-parser':
+        return uaResult ? JSON.stringify(uaResult, null, 2) : '';
+      case 'fake-data-generator':
+        return fakeDataOutput;
+      case 'ip-cidr-calculator':
+        return cidrResult?.valid ? JSON.stringify(cidrResult, null, 2) : cidrResult?.error ?? '';
+      case 'ascii-unicode-table':
+        return ASCII_TABLE.map((r) => `${r.dec}\t${r.hex}\t${r.char}\t${r.description}`).join('\n');
     }
   }, [
     mode,
@@ -247,11 +437,23 @@ export function CodecEngine({ tool }: CodecEngineProps) {
     regexResult,
     uuids,
     hashOutput,
+    asyncOutput,
+    asyncError,
     timestampResult,
     input,
     secondaryInput,
     csvResult,
-    direction
+    direction,
+    xmlJsonResult,
+    jsonToTsResult,
+    jsonPathResult,
+    codeLang,
+    codeAction,
+    sqlMinify,
+    curlResult,
+    uaResult,
+    fakeDataOutput,
+    cidrResult
   ]);
 
   const copyText = async (text: string, id = 'main', label = 'Output') => {
@@ -401,7 +603,13 @@ export function CodecEngine({ tool }: CodecEngineProps) {
           </div>
         )}
 
-        {(mode === 'base64' || mode === 'url-codec' || mode === 'html-escape' || mode === 'csv-json') && (
+        {(mode === 'base64' ||
+          mode === 'url-codec' ||
+          mode === 'html-escape' ||
+          mode === 'csv-json' ||
+          mode === 'json-yaml' ||
+          mode === 'xml-json' ||
+          mode === 'aes-encrypt-decrypt') && (
           <div className="flex flex-wrap items-center gap-3">
             <div className="glass-pill p-1 inline-flex items-center gap-1">
               {(['encode', 'decode'] as const).map((dir) => (
@@ -419,6 +627,18 @@ export function CodecEngine({ tool }: CodecEngineProps) {
                     ? dir === 'encode'
                       ? 'CSV → JSON'
                       : 'JSON → CSV'
+                    : mode === 'json-yaml'
+                    ? dir === 'encode'
+                      ? 'JSON → YAML'
+                      : 'YAML → JSON'
+                    : mode === 'xml-json'
+                    ? dir === 'encode'
+                      ? 'XML → JSON'
+                      : 'JSON → XML'
+                    : mode === 'aes-encrypt-decrypt'
+                    ? dir === 'encode'
+                      ? 'AES Encrypt'
+                      : 'AES Decrypt'
                     : dir}
                 </button>
               ))}
@@ -436,6 +656,112 @@ export function CodecEngine({ tool }: CodecEngineProps) {
               <ArrowLeftRight className="w-3.5 h-3.5 fk-icon-accent" />
               <span>Use Output as Input</span>
             </button>
+          </div>
+        )}
+
+        {(mode === 'hmac-generator' ||
+          mode === 'aes-encrypt-decrypt' ||
+          mode === 'json-to-ts' ||
+          mode === 'jsonpath-tester') && (
+          <div className="grid grid-cols-1 md:grid-cols-[1fr_auto] gap-3 items-center">
+            <label className="glass-input px-3.5 py-2.5 flex items-center gap-2 text-xs sm:text-sm">
+              <span className="font-semibold fk-text-muted shrink-0">
+                {mode === 'json-to-ts'
+                  ? 'Root Interface'
+                  : mode === 'jsonpath-tester'
+                  ? 'JSONPath'
+                  : mode === 'hmac-generator'
+                  ? 'HMAC Secret'
+                  : 'Passphrase'}
+              </span>
+              <input
+                type={mode === 'aes-encrypt-decrypt' ? 'password' : 'text'}
+                value={secondaryInput}
+                onChange={(e) => setSecondaryInput(e.target.value)}
+                placeholder={
+                  mode === 'jsonpath-tester'
+                    ? '$.items[*].name'
+                    : mode === 'json-to-ts'
+                    ? 'RootObject'
+                    : 'Enter secret...'
+                }
+                className="w-full bg-transparent font-mono fk-text-primary focus:outline-none"
+              />
+            </label>
+
+            {mode === 'hmac-generator' && (
+              <div className="glass-pill p-1 inline-flex items-center gap-1">
+                {(['SHA-256', 'SHA-512', 'SHA-1'] as const).map((alg) => (
+                  <button
+                    key={alg}
+                    type="button"
+                    onClick={() => setHashAlgo(alg)}
+                    className={`px-3 py-1 rounded-full text-xs font-semibold border transition-colors ${
+                      hashAlgo === alg ? 'fk-active-surface' : 'border-transparent fk-text-secondary'
+                    }`}
+                  >
+                    {alg}
+                  </button>
+                ))}
+              </div>
+            )}
+          </div>
+        )}
+
+        {mode === 'code-formatter-minifier' && (
+          <div className="flex flex-wrap items-center justify-between gap-3">
+            <div className="glass-pill p-1 inline-flex items-center gap-1">
+              {([
+                { id: 'html', label: 'HTML' },
+                { id: 'css', label: 'CSS' },
+                { id: 'js', label: 'JS' }
+              ] as const).map((l) => (
+                <button
+                  key={l.id}
+                  type="button"
+                  onClick={() => setCodeLang(l.id)}
+                  className={`px-3.5 py-1.5 rounded-full text-xs font-semibold border transition-colors ${
+                    codeLang === l.id ? 'fk-active-surface' : 'border-transparent fk-text-secondary'
+                  }`}
+                >
+                  {l.label}
+                </button>
+              ))}
+            </div>
+            <div className="glass-pill p-1 inline-flex items-center gap-1">
+              {(['beautify', 'minify'] as const).map((act) => (
+                <button
+                  key={act}
+                  type="button"
+                  onClick={() => setCodeAction(act)}
+                  className={`px-3.5 py-1.5 rounded-full text-xs font-semibold capitalize border transition-colors ${
+                    codeAction === act ? 'fk-active-surface' : 'border-transparent fk-text-secondary'
+                  }`}
+                >
+                  {act}
+                </button>
+              ))}
+            </div>
+          </div>
+        )}
+
+        {mode === 'sql-formatter' && (
+          <div className="glass-pill p-1 inline-flex items-center gap-1 w-fit">
+            {[
+              { minify: false, label: 'Format SQL' },
+              { minify: true, label: 'Minify SQL' }
+            ].map((opt) => (
+              <button
+                key={opt.label}
+                type="button"
+                onClick={() => setSqlMinify(opt.minify)}
+                className={`px-3.5 py-1.5 rounded-full text-xs font-semibold border transition-colors ${
+                  sqlMinify === opt.minify ? 'fk-active-surface' : 'border-transparent fk-text-secondary'
+                }`}
+              >
+                {opt.label}
+              </button>
+            ))}
           </div>
         )}
 
@@ -797,6 +1123,257 @@ export function CodecEngine({ tool }: CodecEngineProps) {
             </div>
             <div className="glass p-5 font-mono text-lg font-bold fk-text-accent">
               {currentOutputText}
+            </div>
+          </div>
+        ) : mode === 'ip-cidr-calculator' && cidrResult ? (
+          <div className="space-y-4">
+            <div className="flex flex-wrap items-center gap-3">
+              <input
+                type="text"
+                value={input}
+                onChange={(e) => setInput(e.target.value)}
+                placeholder="e.g. 192.168.1.42/24"
+                aria-label="IPv4 CIDR block"
+                className="glass-input flex-1 min-w-[220px] px-4 py-3 font-mono text-base font-bold"
+              />
+              {(['192.168.1.1/24', '10.0.0.0/8', '172.16.0.0/16', '192.168.10.5/28'] as const).map(
+                (preset) => (
+                  <button
+                    key={preset}
+                    type="button"
+                    onClick={() => setInput(preset)}
+                    className={`glass-pill px-3 py-1.5 text-xs font-mono font-semibold ${
+                      input.trim() === preset ? 'fk-active-surface' : 'fk-text-secondary'
+                    }`}
+                  >
+                    {preset}
+                  </button>
+                )
+              )}
+            </div>
+
+            {!cidrResult.valid ? (
+              <div className="glass px-4 py-3 border-rose-500/40 text-rose-700 dark:text-rose-200 text-sm">
+                {cidrResult.error}
+              </div>
+            ) : (
+              <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3">
+                {[
+                  { label: 'CIDR Notation', value: `${cidrResult.networkAddress ?? ''}/${cidrResult.prefix ?? 24}` },
+                  { label: 'Network Address', value: cidrResult.networkAddress ?? '' },
+                  { label: 'Broadcast Address', value: cidrResult.broadcastAddress ?? '' },
+                  { label: 'First Usable Host', value: cidrResult.firstHost ?? '' },
+                  { label: 'Last Usable Host', value: cidrResult.lastHost ?? '' },
+                  { label: 'Subnet Mask', value: cidrResult.subnetMask ?? '' },
+                  { label: 'Wildcard Mask', value: cidrResult.wildcardMask ?? '' },
+                  {
+                    label: 'Usable / Total Hosts',
+                    value: `${(cidrResult.usableHosts ?? 0).toLocaleString()} / ${(cidrResult.totalAddresses ?? 0).toLocaleString()}`
+                  },
+                  { label: 'IP Class & Scope', value: `${cidrResult.ipClass ?? ''} (${cidrResult.scope ?? ''})` }
+                ].map((item) => (
+                  <button
+                    key={item.label}
+                    type="button"
+                    onClick={() => copyText(item.value, item.label, item.label)}
+                    className="glass-interactive p-3.5 rounded-2xl text-left flex items-center justify-between gap-2 min-w-0"
+                  >
+                    <div className="min-w-0">
+                      <div className="text-[11px] font-semibold uppercase tracking-wider fk-text-muted">
+                        {item.label}
+                      </div>
+                      <div className="font-mono font-bold text-sm fk-text-primary truncate">
+                        {item.value}
+                      </div>
+                    </div>
+                    <Copy className="w-3.5 h-3.5 fk-icon-accent shrink-0" />
+                  </button>
+                ))}
+              </div>
+            )}
+          </div>
+        ) : mode === 'user-agent-parser' && uaResult ? (
+          <div className="space-y-4">
+            <textarea
+              rows={3}
+              value={input}
+              onChange={(e) => setInput(e.target.value)}
+              placeholder="Paste User-Agent string..."
+              className="glass-input w-full p-4 font-mono text-xs sm:text-sm resize-y"
+            />
+            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3">
+              {[
+                { label: 'Browser', value: uaResult.browser },
+                { label: 'Operating System', value: uaResult.os },
+                { label: 'Rendering Engine', value: uaResult.engine },
+                { label: 'Device Type', value: uaResult.device }
+              ].map((stat) => (
+                <div key={stat.label} className="glass p-4 space-y-1">
+                  <div className="text-[11px] font-semibold uppercase tracking-wider fk-text-muted">
+                    {stat.label}
+                  </div>
+                  <div className="font-display font-bold text-base fk-text-primary truncate">
+                    {stat.value}
+                  </div>
+                </div>
+              ))}
+            </div>
+          </div>
+        ) : mode === 'fake-data-generator' ? (
+          <div className="space-y-4">
+            <div className="flex flex-wrap items-center gap-3">
+              <label className="glass-pill px-3.5 py-1.5 inline-flex items-center gap-2 text-xs font-semibold fk-text-primary">
+                <span>Rows</span>
+                <input
+                  type="number"
+                  min={1}
+                  max={50}
+                  value={fakeCount}
+                  onChange={(e) =>
+                    setFakeCount(Math.max(1, Math.min(50, Number(e.target.value) || 1)))
+                  }
+                  className="w-12 bg-transparent font-bold text-center focus:outline-none"
+                />
+              </label>
+              <div className="glass-pill p-1 inline-flex items-center gap-1">
+                {(['json', 'csv'] as const).map((fmt) => (
+                  <button
+                    key={fmt}
+                    type="button"
+                    onClick={() => setFakeFormat(fmt)}
+                    className={`px-3.5 py-1 rounded-full text-xs font-semibold uppercase border transition-colors ${
+                      fakeFormat === fmt ? 'fk-active-surface' : 'border-transparent fk-text-secondary'
+                    }`}
+                  >
+                    {fmt}
+                  </button>
+                ))}
+              </div>
+              <button
+                type="button"
+                onClick={() => setFakeSeed((s) => s + 1)}
+                className="fk-btn-primary px-4 py-1.5 inline-flex items-center gap-1.5 text-xs font-semibold"
+              >
+                <RefreshCw className="w-3.5 h-3.5" />
+                <span>Regenerate</span>
+              </button>
+            </div>
+            <textarea
+              rows={11}
+              readOnly
+              value={fakeDataOutput}
+              className="glass-input w-full p-4 font-mono text-xs sm:text-sm resize-y"
+            />
+          </div>
+        ) : mode === 'ascii-unicode-table' ? (
+          <div className="space-y-4">
+            <input
+              type="text"
+              value={input}
+              onChange={(e) => setInput(e.target.value)}
+              placeholder="Filter ASCII (e.g. LF, 65, @) or paste any Unicode/emoji to inspect..."
+              className="glass-input w-full px-4 py-3 text-sm font-mono"
+            />
+            {input && Array.from(input).length <= 8 && (
+              <div className="flex flex-wrap gap-2">
+                {Array.from(input).map((ch, idx) => {
+                  const cp = ch.codePointAt(0) ?? 0;
+                  const hex = `U+${cp.toString(16).toUpperCase().padStart(4, '0')}`;
+                  return (
+                    <button
+                      key={`${ch}-${idx}`}
+                      type="button"
+                      onClick={() => copyText(hex, 'Unicode point', `cp-${idx}`)}
+                      className="glass-pill px-3 py-1.5 text-xs font-mono fk-text-primary inline-flex items-center gap-2"
+                    >
+                      <span className="font-bold text-base">{ch}</span>
+                      <span className="fk-text-accent">{hex}</span>
+                      <span className="fk-text-muted">dec {cp}</span>
+                    </button>
+                  );
+                })}
+              </div>
+            )}
+            <div className="glass overflow-x-auto max-h-96 overflow-y-auto rounded-2xl">
+              <table className="w-full text-left border-collapse text-xs font-mono">
+                <thead className="sticky top-0 fk-active-surface">
+                  <tr>
+                    <th className="px-3 py-2.5">Dec</th>
+                    <th className="px-3 py-2.5">Hex</th>
+                    <th className="px-3 py-2.5">Oct</th>
+                    <th className="px-3 py-2.5">Char</th>
+                    <th className="px-3 py-2.5">Description</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  {ASCII_TABLE.filter((row) => {
+                    const q = input.trim().toLowerCase();
+                    if (!q) return true;
+                    return (
+                      String(row.dec).includes(q) ||
+                      row.hex.toLowerCase().includes(q) ||
+                      row.char.toLowerCase().includes(q) ||
+                      row.description.toLowerCase().includes(q)
+                    );
+                  }).map((row) => (
+                    <tr
+                      key={row.dec}
+                      onClick={() => copyText(row.char, row.description, `ascii-${row.dec}`)}
+                      className="border-t border-white/10 hover:bg-white/5 cursor-pointer"
+                    >
+                      <td className="px-3 py-2">{row.dec}</td>
+                      <td className="px-3 py-2 fk-text-accent">0x{row.hex}</td>
+                      <td className="px-3 py-2 fk-text-muted">{row.oct}</td>
+                      <td className="px-3 py-2 font-bold">{row.char}</td>
+                      <td className="px-3 py-2 fk-text-secondary">{row.description}</td>
+                    </tr>
+                  ))}
+                </tbody>
+              </table>
+            </div>
+          </div>
+        ) : mode === 'curl-to-code' && curlResult ? (
+          <div className="space-y-4">
+            <div className="space-y-2">
+              <label
+                htmlFor="fk-curl-input"
+                className="block text-xs font-semibold uppercase tracking-wider fk-text-muted"
+              >
+                cURL Command
+              </label>
+              <textarea
+                id="fk-curl-input"
+                rows={4}
+                value={input}
+                onChange={(e) => setInput(e.target.value)}
+                placeholder="curl -X POST https://api.example.com/items -H 'Content-Type: application/json' -d '{...}'"
+                className="glass-input w-full p-4 font-mono text-xs sm:text-sm resize-y"
+              />
+            </div>
+            <div className="grid grid-cols-1 lg:grid-cols-2 gap-4">
+              {([
+                { id: 'fetch', label: 'JavaScript Fetch', code: curlResult.fetchCode },
+                { id: 'axios', label: 'Axios Snippet', code: curlResult.axiosCode }
+              ]).map((card) => (
+                <div key={card.id} className="glass p-4 space-y-2 min-w-0">
+                  <div className="flex items-center justify-between gap-2">
+                    <span className="text-xs font-semibold uppercase tracking-wider fk-text-muted">
+                      {card.label}
+                    </span>
+                    <button
+                      type="button"
+                      onClick={() => copyText(card.code, card.label, card.id)}
+                      className="fk-btn-primary px-3 py-1 text-xs inline-flex items-center gap-1"
+                    >
+                      {copiedId === card.id ? <Check className="w-3.5 h-3.5" /> : <Copy className="w-3.5 h-3.5" />}
+                      <span>Copy</span>
+                    </button>
+                  </div>
+                  <pre className="glass-input p-3 text-xs font-mono overflow-x-auto whitespace-pre-wrap break-words">
+                    {card.code}
+                  </pre>
+                </div>
+              ))}
             </div>
           </div>
         ) : (

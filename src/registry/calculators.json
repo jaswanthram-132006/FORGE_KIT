@@ -78,7 +78,7 @@
       "title": "EMI Calculator – ForgeKit",
       "description": "Calculate monthly loan EMI, total interest payable, principal vs. interest visual split, and yearly amortization schedule."
     },
-    "disclaimer": "loan"
+    "disclaimer": "finance"
   },
   {
     "id": "sip-calculator",
@@ -143,7 +143,7 @@
       "title": "SIP Calculator – ForgeKit",
       "description": "Project Systematic Investment Plan (SIP) mutual fund wealth, total invested amount, estimated returns, and yearly growth."
     },
-    "disclaimer": "investment"
+    "disclaimer": "finance"
   },
   {
     "id": "compound-interest-calculator",
@@ -284,8 +284,7 @@
     "seo": {
       "title": "BMI & Body Composition Calculator – ForgeKit",
       "description": "Compute Body Mass Index (BMI), WHO classification, healthy weight range, BMI Prime, and Ponderal Index."
-    },
-    "disclaimer": "health"
+    }
   },
   {
     "id": "home-loan-emi-calculator",
@@ -361,7 +360,7 @@
       "title": "Home Loan EMI Calculator – ForgeKit",
       "description": "Calculate monthly Home Loan EMI, total interest payable, and full yearly amortization schedule."
     },
-    "disclaimer": "loan"
+    "disclaimer": "finance"
   },
   {
     "id": "car-loan-emi-calculator",
@@ -437,7 +436,7 @@
       "title": "Car Loan EMI Calculator – ForgeKit",
       "description": "Calculate monthly Car Loan EMI, total interest payable, and full yearly amortization schedule."
     },
-    "disclaimer": "loan"
+    "disclaimer": "finance"
   },
   {
     "id": "personal-loan-emi-calculator",
@@ -513,7 +512,7 @@
       "title": "Personal Loan EMI Calculator – ForgeKit",
       "description": "Calculate monthly Personal Loan EMI, total interest payable, and full yearly amortization schedule."
     },
-    "disclaimer": "loan"
+    "disclaimer": "finance"
   },
   {
     "id": "education-loan-emi-calculator",
@@ -589,7 +588,7 @@
       "title": "Education Loan EMI Calculator – ForgeKit",
       "description": "Calculate monthly Education Loan EMI, total interest payable, and full yearly amortization schedule."
     },
-    "disclaimer": "loan"
+    "disclaimer": "finance"
   },
   {
     "id": "bike-loan-emi-calculator",
@@ -665,7 +664,7 @@
       "title": "Two-Wheeler / Bike Loan EMI Calculator – ForgeKit",
       "description": "Calculate monthly Two-Wheeler / Bike Loan EMI, total interest payable, and full yearly amortization schedule."
     },
-    "disclaimer": "loan"
+    "disclaimer": "finance"
   },
   {
     "id": "gold-loan-emi-calculator",
@@ -741,7 +740,7 @@
       "title": "Gold Loan EMI Calculator – ForgeKit",
       "description": "Calculate monthly Gold Loan EMI, total interest payable, and full yearly amortization schedule."
     },
-    "disclaimer": "loan"
+    "disclaimer": "finance"
   },
   {
     "id": "business-loan-emi-calculator",
@@ -817,7 +816,7 @@
       "title": "Business Loan EMI Calculator – ForgeKit",
       "description": "Calculate monthly Business Loan EMI, total interest payable, and full yearly amortization schedule."
     },
-    "disclaimer": "loan"
+    "disclaimer": "finance"
   },
   {
     "id": "mortgage-emi-calculator",
@@ -893,7 +892,7 @@
       "title": "USD Mortgage Payment Calculator – ForgeKit",
       "description": "Calculate monthly USD Mortgage Payment, total interest payable, and full yearly amortization schedule."
     },
-    "disclaimer": "loan"
+    "disclaimer": "finance"
   },
   {
     "id": "15-year-mortgage-emi",
@@ -969,7 +968,7 @@
       "title": "15-Year Mortgage EMI Calculator – ForgeKit",
       "description": "Calculate monthly 15-Year Mortgage EMI, total interest payable, and full yearly amortization schedule."
     },
-    "disclaimer": "loan"
+    "disclaimer": "finance"
   },
   {
     "id": "30-year-mortgage-emi",
@@ -1045,7 +1044,7 @@
       "title": "30-Year Mortgage EMI Calculator – ForgeKit",
       "description": "Calculate monthly 30-Year Mortgage EMI, total interest payable, and full yearly amortization schedule."
     },
-    "disclaimer": "loan"
+    "disclaimer": "finance"
   },
   {
     "id": "mutual-fund-sip-calculator",
@@ -1106,15 +1105,15 @@
       "title": "Mutual Fund Wealth SIP Calculator – ForgeKit",
       "description": "Estimate future corpus, invested capital, and yearly returns for Mutual Fund Wealth SIP."
     },
-    "disclaimer": "investment"
+    "disclaimer": "finance"
   },
   {
     "id": "elss-sip-calculator",
-    "name": "ELSS Tax Saver SIP Calculator",
+    "name": "ELSS SIP Calculator",
     "slug": "elss-sip-calculator",
     "category": "calculators",
     "engine": "formula",
-    "description": "Estimate future corpus, invested capital, and yearly returns for ELSS Tax Saver SIP.",
+    "description": "Estimate future corpus, invested capital, and yearly returns for an equity-linked systematic investment plan.",
     "tags": [
       "sip",
       "investment",
@@ -1123,7 +1122,8 @@
       "returns"
     ],
     "aliases": [
-      "elss tax saver sip calculator"
+      "elss sip calculator",
+      "elss mutual fund sip"
     ],
     "icon": "TrendingUp",
     "popular": false,
@@ -1164,10 +1164,10 @@
       ]
     },
     "seo": {
-      "title": "ELSS Tax Saver SIP Calculator – ForgeKit",
-      "description": "Estimate future corpus, invested capital, and yearly returns for ELSS Tax Saver SIP."
+      "title": "ELSS SIP Calculator – ForgeKit",
+      "description": "Estimate future corpus, invested capital, and yearly returns for an equity-linked systematic investment plan."
     },
-    "disclaimer": "investment"
+    "disclaimer": "finance"
   },
   {
     "id": "crorepati-sip-calculator",
@@ -1228,7 +1228,7 @@
       "title": "Crorepati Target SIP Planner – ForgeKit",
       "description": "Estimate future corpus, invested capital, and yearly returns for Crorepati Target SIP Planner."
     },
-    "disclaimer": "investment"
+    "disclaimer": "finance"
   },
   {
     "id": "usd-sip-calculator",
@@ -1289,7 +1289,7 @@
       "title": "USD Monthly Investment Calculator – ForgeKit",
       "description": "Estimate future corpus, invested capital, and yearly returns for USD Monthly Investment."
     },
-    "disclaimer": "investment"
+    "disclaimer": "finance"
   },
   {
     "id": "fd-calculator",
@@ -1374,7 +1374,7 @@
       "title": "Fixed Deposit (FD) Quarterly Compounding Calculator – ForgeKit",
       "description": "Project maturity value and accrued compound interest for Fixed Deposit (FD) Quarterly Compounding."
     },
-    "disclaimer": "investment"
+    "disclaimer": "finance"
   },
   {
     "id": "lumpsum-calculator",
@@ -1459,7 +1459,7 @@
       "title": "Lumpsum Mutual Fund Calculator – ForgeKit",
       "description": "Project maturity value and accrued compound interest for Lumpsum Mutual Fund."
     },
-    "disclaimer": "investment"
+    "disclaimer": "finance"
   },
   {
     "id": "monthly-compounding-calculator",
@@ -1957,7 +1957,7 @@
       "title": "Recurring Deposit (RD) Calculator – ForgeKit",
       "description": "Estimate Recurring Deposit maturity amount and interest earned with quarterly compounding."
     },
-    "disclaimer": "investment"
+    "disclaimer": "finance"
   },
   {
     "id": "step-up-sip-calculator",
@@ -2027,7 +2027,7 @@
       "title": "Step-Up SIP Estimator – ForgeKit",
       "description": "Approximate SIP corpus with an annual step-up percentage boost."
     },
-    "disclaimer": "investment"
+    "disclaimer": "finance"
   },
   {
     "id": "swp-sustainability-calculator",
@@ -2104,7 +2104,7 @@
       "title": "SWP (Systematic Withdrawal) Calculator – ForgeKit",
       "description": "Estimate remaining corpus after regular monthly withdrawals and annual portfolio returns."
     },
-    "disclaimer": "investment"
+    "disclaimer": "finance"
   },
   {
     "id": "inflation-calculator",
@@ -2174,7 +2174,7 @@
       "title": "Inflation Purchasing Power Calculator – ForgeKit",
       "description": "Calculate future cost of today’s expenses adjusted for annual inflation."
     },
-    "disclaimer": "investment"
+    "disclaimer": "finance"
   },
   {
     "id": "retirement-corpus-calculator",
@@ -2236,7 +2236,7 @@
       "title": "FIRE / Retirement Corpus Calculator (25× Rule) – ForgeKit",
       "description": "Calculate your Financial Independence (FIRE) target corpus from monthly expenses and withdrawal rate."
     },
-    "disclaimer": "investment"
+    "disclaimer": "finance"
   },
   {
     "id": "loan-prepayment-calculator",
@@ -2297,7 +2297,7 @@
       "title": "Loan Prepayment Interest Impact Estimator – ForgeKit",
       "description": "Estimate interest saved when making a lump-sum principal prepayment on a loan."
     },
-    "disclaimer": "loan"
+    "disclaimer": "finance"
   },
   {
     "id": "credit-card-interest-calculator",
@@ -2359,7 +2359,7 @@
       "title": "Credit Card Revolving Interest Calculator – ForgeKit",
       "description": "Calculate monthly and annualized interest charges on an unpaid credit card balance."
     },
-    "disclaimer": "loan"
+    "disclaimer": "finance"
   },
   {
     "id": "break-even-calculator",
@@ -3081,8 +3081,7 @@
     "seo": {
       "title": "BMR (Basal Metabolic Rate) Calculator – ForgeKit",
       "description": "Calculate resting Basal Metabolic Rate (Mifflin-St Jeor equation) in kcal/day."
-    },
-    "disclaimer": "health"
+    }
   },
   {
     "id": "tdee-calculator",
@@ -3184,8 +3183,7 @@
     "seo": {
       "title": "TDEE (Total Daily Energy Expenditure) Calculator – ForgeKit",
       "description": "Estimate daily maintenance calories based on BMR and weekly physical activity level."
-    },
-    "disclaimer": "health"
+    }
   },
   {
     "id": "daily-water-intake-calculator",
@@ -3302,8 +3300,7 @@
     "seo": {
       "title": "Ideal Body Weight Calculator (Devine Formula) – ForgeKit",
       "description": "Estimate ideal body weight range based on height in centimeters."
-    },
-    "disclaimer": "health"
+    }
   },
   {
     "id": "protein-intake-calculator",
@@ -3635,8 +3632,7 @@
     "seo": {
       "title": "Waist-to-Height Ratio (WHtR) Calculator – ForgeKit",
       "description": "Check central adiposity health index (target < 0.50) from waist circumference and height."
-    },
-    "disclaimer": "health"
+    }
   },
   {
     "id": "one-rep-max-calculator",
@@ -3701,8 +3697,7 @@
     "seo": {
       "title": "1RM (One-Rep Max) Strength Calculator – ForgeKit",
       "description": "Estimate your barbell one-rep maximum using Epley formula from lifted weight and reps."
-    },
-    "disclaimer": "health"
+    }
   },
   {
     "id": "sleep-cycle-duration-calculator",
@@ -3811,7 +3806,8 @@
     "seo": {
       "title": "Daily Steps to Distance & Calories Calculator – ForgeKit",
       "description": "Convert daily step count into kilometers walked and estimated calories burned."
-    }
+    },
+    "disclaimer": "health"
   },
   {
     "id": "cgpa-to-percentage-calculator",
@@ -3865,7 +3861,8 @@
     "seo": {
       "title": "CGPA to Percentage Calculator (CBSE / Univ) – ForgeKit",
       "description": "Convert 10-point CGPA to Percentage using standard 9.5× multiplier or custom university scale."
-    }
+    },
+    "disclaimer": "university"
   },
   {
     "id": "percentage-to-cgpa-calculator",
@@ -3917,7 +3914,8 @@
     "seo": {
       "title": "Percentage to CGPA Calculator – ForgeKit",
       "description": "Convert academic percentage marks back into 10-point CGPA."
-    }
+    },
+    "disclaimer": "university"
   },
   {
     "id": "attendance-calculator",
@@ -5538,8 +5536,7 @@
     "seo": {
       "title": "Solar Panel Daily Output Estimator – ForgeKit",
       "description": "Estimate daily kWh generated from solar system kW size and peak sun hours."
-    },
-    "disclaimer": "hardware"
+    }
   },
   {
     "id": "freelance-project-rate-calculator",
@@ -5976,7 +5973,8 @@
     "seo": {
       "title": "Gross Rental Yield Calculator – ForgeKit",
       "description": "Calculate annual gross rental yield % for a real estate property."
-    }
+    },
+    "disclaimer": "finance"
   },
   {
     "id": "price-to-rent-ratio",
@@ -6074,7 +6072,7 @@
       "title": "Debt-to-Income (DTI) Ratio Calculator – ForgeKit",
       "description": "Calculate monthly Debt-to-Income percentage for loan eligibility checks."
     },
-    "disclaimer": "loan"
+    "disclaimer": "finance"
   },
   {
     "id": "emergency-fund-calculator",
@@ -6122,7 +6120,8 @@
     "seo": {
       "title": "Emergency Fund Target Calculator – ForgeKit",
       "description": "Determine your 6-to-12 month emergency cash reserve goal."
-    }
+    },
+    "disclaimer": "finance"
   },
   {
     "id": "savings-rate-calculator",
@@ -6232,7 +6231,7 @@
       "title": "Stock Average Price Calculator – ForgeKit",
       "description": "Calculate new average buy price after averaging down or up across two stock purchases."
     },
-    "disclaimer": "stock"
+    "disclaimer": "finance"
   },
   {
     "id": "dividend-yield-calculator",
@@ -6282,7 +6281,7 @@
       "title": "Dividend Yield Calculator – ForgeKit",
       "description": "Compute annual dividend yield % from annual dividend per share and share price."
     },
-    "disclaimer": "stock"
+    "disclaimer": "finance"
   },
   {
     "id": "pe-ratio-calculator",
@@ -6332,7 +6331,7 @@
       "title": "PE Ratio Calculator – ForgeKit",
       "description": "Compute Price-to-Earnings (P/E) multiple from stock price and EPS."
     },
-    "disclaimer": "stock"
+    "disclaimer": "finance"
   },
   {
     "id": "force-ma-calculator",
@@ -6670,8 +6669,7 @@
     "seo": {
       "title": "BMI Imperial (lbs & inches) Calculator – ForgeKit",
       "description": "Compute Body Mass Index using US pounds and inches."
-    },
-    "disclaimer": "health"
+    }
   },
   {
     "id": "calorie-deficit-weight-loss",
@@ -6759,8 +6757,7 @@
     "seo": {
       "title": "Lean Body Mass (Boer Formula) Calculator – ForgeKit",
       "description": "Estimate fat-free lean body mass in kg from weight and height."
-    },
-    "disclaimer": "health"
+    }
   },
   {
     "id": "waist-to-hip-ratio-calculator",
@@ -6809,8 +6806,7 @@
     "seo": {
       "title": "Waist-to-Hip Ratio (WHR) Calculator – ForgeKit",
       "description": "Compute waist-to-hip ratio from waist and hip circumferences."
-    },
-    "disclaimer": "health"
+    }
   },
   {
     "id": "marathon-finish-time-calculator",
@@ -7868,8 +7864,7 @@
     "seo": {
       "title": "AC Tonnage Room Size Estimator – ForgeKit",
       "description": "Estimate recommended Air Conditioner tonnage from room area in square feet."
-    },
-    "disclaimer": "hardware"
+    }
   },
   {
     "id": "ups-backup-time-calculator",
@@ -7925,8 +7920,7 @@
     "seo": {
       "title": "UPS / Inverter Battery Backup Calculator – ForgeKit",
       "description": "Estimate inverter/UPS backup hours from battery Ah, voltage, and connected load watts."
-    },
-    "disclaimer": "hardware"
+    }
   },
   {
     "id": "cloud-server-cost-calculator",
@@ -7975,6 +7969,820 @@
     "seo": {
       "title": "Cloud Server Monthly Cost Estimator – ForgeKit",
       "description": "Compute monthly cloud VM cost from hourly instance price ($/hr) × 730 hours."
+    }
+  },
+  {
+    "id": "scientific-calculator",
+    "name": "Scientific Calculator",
+    "slug": "scientific-calculator",
+    "category": "calculators",
+    "engine": "sci-cs",
+    "description": "Full browser scientific calculator with trig, logarithms, powers, Deg/Rad toggle, memory, and keyboard input.",
+    "tags": [
+      "scientific",
+      "calculator",
+      "trig",
+      "sin",
+      "cos",
+      "log",
+      "math"
+    ],
+    "aliases": [
+      "sci calc",
+      "trigonometry calculator"
+    ],
+    "icon": "Calculator",
+    "popular": true,
+    "config": {
+      "mode": "scientific-calc"
+    },
+    "seo": {
+      "title": "Scientific Calculator – ForgeKit",
+      "description": "Full browser scientific calculator with trig, logarithms, powers, Deg/Rad toggle, memory, and keyboard input. 100% private and free offline browser utility."
+    }
+  },
+  {
+    "id": "anna-university-cgpa-calculator",
+    "name": "Anna University CGPA & SGPA Calculator",
+    "slug": "anna-university-cgpa-calculator",
+    "category": "calculators",
+    "engine": "sci-cs",
+    "description": "Calculate SGPA and CGPA using Anna University 10-point letter grades (O, A+, A, B+, B, C) and subject credits.",
+    "tags": [
+      "anna university",
+      "cgpa",
+      "sgpa",
+      "gpa",
+      "grades"
+    ],
+    "aliases": [
+      "au cgpa",
+      "anna university gpa"
+    ],
+    "icon": "GraduationCap",
+    "popular": true,
+    "config": {
+      "mode": "anna-cgpa"
+    },
+    "seo": {
+      "title": "Anna University CGPA & SGPA Calculator – ForgeKit",
+      "description": "Calculate SGPA and CGPA using Anna University 10-point letter grades (O, A+, A, B+, B, C) and subject credits. 100% private and free offline browser utility."
+    }
+  },
+  {
+    "id": "gpa-4-0-calculator",
+    "name": "4.0 Scale GPA Calculator",
+    "slug": "gpa-4-0-calculator",
+    "category": "calculators",
+    "engine": "sci-cs",
+    "description": "Compute semester or cumulative US 4.0 GPA weighted by course credit hours.",
+    "tags": [
+      "gpa",
+      "4.0 scale",
+      "college",
+      "grades",
+      "credits"
+    ],
+    "aliases": [
+      "4.0 gpa",
+      "semester gpa"
+    ],
+    "icon": "GraduationCap",
+    "config": {
+      "mode": "gpa-4-calc"
+    },
+    "seo": {
+      "title": "4.0 Scale GPA Calculator – ForgeKit",
+      "description": "Compute semester or cumulative US 4.0 GPA weighted by course credit hours. 100% private and free offline browser utility."
+    }
+  },
+  {
+    "id": "fraction-calculator",
+    "name": "Fraction Calculator",
+    "slug": "fraction-calculator",
+    "category": "calculators",
+    "engine": "sci-cs",
+    "description": "Add, subtract, multiply, and divide fractions with automatic simplification and mixed numbers.",
+    "tags": [
+      "fraction",
+      "math",
+      "simplify",
+      "numerator",
+      "denominator"
+    ],
+    "aliases": [
+      "simplify fraction",
+      "fraction math"
+    ],
+    "icon": "Calculator",
+    "config": {
+      "mode": "fraction-calc"
+    },
+    "seo": {
+      "title": "Fraction Calculator – ForgeKit",
+      "description": "Add, subtract, multiply, and divide fractions with automatic simplification and mixed numbers. 100% private and free offline browser utility."
+    }
+  },
+  {
+    "id": "gcd-lcm-calculator",
+    "name": "GCD & LCM Calculator",
+    "slug": "gcd-lcm-calculator",
+    "category": "calculators",
+    "engine": "sci-cs",
+    "description": "Compute Greatest Common Divisor (HCF) and Least Common Multiple for two or more integers.",
+    "tags": [
+      "gcd",
+      "lcm",
+      "hcf",
+      "factors",
+      "math"
+    ],
+    "aliases": [
+      "hcf calculator",
+      "greatest common divisor"
+    ],
+    "icon": "Calculator",
+    "config": {
+      "mode": "gcd-lcm"
+    },
+    "seo": {
+      "title": "GCD & LCM Calculator – ForgeKit",
+      "description": "Compute Greatest Common Divisor (HCF) and Least Common Multiple for two or more integers. 100% private and free offline browser utility."
+    }
+  },
+  {
+    "id": "prime-factorizer",
+    "name": "Prime Checker & Factorizer",
+    "slug": "prime-factorizer",
+    "category": "calculators",
+    "engine": "sci-cs",
+    "description": "Test primality, compute prime factorization, and list all positive divisors for any integer.",
+    "tags": [
+      "prime",
+      "factorization",
+      "divisors",
+      "number theory"
+    ],
+    "aliases": [
+      "is prime",
+      "prime factors"
+    ],
+    "icon": "Hash",
+    "config": {
+      "mode": "prime-factorizer"
+    },
+    "seo": {
+      "title": "Prime Checker & Factorizer – ForgeKit",
+      "description": "Test primality, compute prime factorization, and list all positive divisors for any integer. 100% private and free offline browser utility."
+    }
+  },
+  {
+    "id": "matrix-calculator",
+    "name": "Matrix Calculator (2x2 & 3x3)",
+    "slug": "matrix-calculator",
+    "category": "calculators",
+    "engine": "sci-cs",
+    "description": "Add, subtract, multiply matrices and compute determinants and transposes locally.",
+    "tags": [
+      "matrix",
+      "determinant",
+      "transpose",
+      "linear algebra"
+    ],
+    "aliases": [
+      "matrix multiplication",
+      "determinant calculator"
+    ],
+    "icon": "Grid",
+    "config": {
+      "mode": "matrix-calc"
+    },
+    "seo": {
+      "title": "Matrix Calculator (2x2 & 3x3) – ForgeKit",
+      "description": "Add, subtract, multiply matrices and compute determinants and transposes locally. 100% private and free offline browser utility."
+    }
+  },
+  {
+    "id": "truth-table-generator",
+    "name": "Boolean Truth Table Generator",
+    "slug": "truth-table-generator",
+    "category": "calculators",
+    "engine": "sci-cs",
+    "description": "Generate complete Boolean truth tables from expressions using AND, OR, NOT, XOR, ->, and <->.",
+    "tags": [
+      "truth table",
+      "boolean",
+      "logic",
+      "digital logic",
+      "cs"
+    ],
+    "aliases": [
+      "boolean table"
+    ],
+    "icon": "Table",
+    "popular": true,
+    "config": {
+      "mode": "truth-table"
+    },
+    "seo": {
+      "title": "Boolean Truth Table Generator – ForgeKit",
+      "description": "Generate complete Boolean truth tables from expressions using AND, OR, NOT, XOR, ->, and <->. 100% private and free offline browser utility."
+    }
+  },
+  {
+    "id": "kmap-solver",
+    "name": "Karnaugh Map (K-Map) Solver",
+    "slug": "kmap-solver",
+    "category": "calculators",
+    "engine": "sci-cs",
+    "description": "Interactive 2, 3, and 4-variable K-Map grid with automatic SOP Boolean minimization.",
+    "tags": [
+      "k-map",
+      "karnaugh",
+      "boolean minimization",
+      "sop",
+      "digital logic"
+    ],
+    "aliases": [
+      "karnaugh map solver",
+      "4 variable kmap"
+    ],
+    "icon": "Grid",
+    "popular": true,
+    "config": {
+      "mode": "kmap-solver"
+    },
+    "seo": {
+      "title": "Karnaugh Map (K-Map) Solver – ForgeKit",
+      "description": "Interactive 2, 3, and 4-variable K-Map grid with automatic SOP Boolean minimization. 100% private and free offline browser utility."
+    }
+  },
+  {
+    "id": "logic-gate-simulator",
+    "name": "Digital Logic Gate Simulator",
+    "slug": "logic-gate-simulator",
+    "category": "calculators",
+    "engine": "sci-cs",
+    "description": "Test AND, OR, XOR, NAND, NOR, XNOR, and NOT logic gates with interactive binary inputs.",
+    "tags": [
+      "logic gate",
+      "nand",
+      "nor",
+      "xor",
+      "digital"
+    ],
+    "aliases": [
+      "gate simulator"
+    ],
+    "icon": "Cpu",
+    "config": {
+      "mode": "logic-gate-sim"
+    },
+    "seo": {
+      "title": "Digital Logic Gate Simulator – ForgeKit",
+      "description": "Test AND, OR, XOR, NAND, NOR, XNOR, and NOT logic gates with interactive binary inputs. 100% private and free offline browser utility."
+    }
+  },
+  {
+    "id": "twos-complement-calculator",
+    "name": "Two's Complement Calculator",
+    "slug": "twos-complement-calculator",
+    "category": "calculators",
+    "engine": "sci-cs",
+    "description": "Convert signed decimal numbers to 4, 8, 16, or 32-bit two's complement binary and hex.",
+    "tags": [
+      "twos complement",
+      "binary",
+      "signed integer",
+      "computer architecture"
+    ],
+    "aliases": [
+      "2s complement"
+    ],
+    "icon": "Binary",
+    "config": {
+      "mode": "twos-complement"
+    },
+    "seo": {
+      "title": "Two's Complement Calculator – ForgeKit",
+      "description": "Convert signed decimal numbers to 4, 8, 16, or 32-bit two's complement binary and hex. 100% private and free offline browser utility."
+    }
+  },
+  {
+    "id": "ieee-754-float-converter",
+    "name": "IEEE 754 Float Converter",
+    "slug": "ieee-754-float-converter",
+    "category": "calculators",
+    "engine": "sci-cs",
+    "description": "Inspect Sign, Exponent, Mantissa bits, and 32-bit hex layout for IEEE 754 single floats.",
+    "tags": [
+      "ieee 754",
+      "float",
+      "binary",
+      "mantissa",
+      "exponent"
+    ],
+    "aliases": [
+      "float to binary"
+    ],
+    "icon": "Cpu",
+    "config": {
+      "mode": "ieee-754"
+    },
+    "seo": {
+      "title": "IEEE 754 Float Converter – ForgeKit",
+      "description": "Inspect Sign, Exponent, Mantissa bits, and 32-bit hex layout for IEEE 754 single floats. 100% private and free offline browser utility."
+    }
+  },
+  {
+    "id": "bitwise-calculator",
+    "name": "Bitwise Operations Calculator",
+    "slug": "bitwise-calculator",
+    "category": "calculators",
+    "engine": "sci-cs",
+    "description": "Compute AND, OR, XOR, NOT, left shift, and right shift across decimal, hex, and binary.",
+    "tags": [
+      "bitwise",
+      "and",
+      "or",
+      "xor",
+      "shift",
+      "binary"
+    ],
+    "aliases": [
+      "bit shift calculator"
+    ],
+    "icon": "Binary",
+    "config": {
+      "mode": "bitwise-calc"
+    },
+    "seo": {
+      "title": "Bitwise Operations Calculator – ForgeKit",
+      "description": "Compute AND, OR, XOR, NOT, left shift, and right shift across decimal, hex, and binary. 100% private and free offline browser utility."
+    }
+  },
+  {
+    "id": "gray-hamming-code-converter",
+    "name": "Gray Code & Hamming(7,4) Code",
+    "slug": "gray-hamming-code-converter",
+    "category": "calculators",
+    "engine": "sci-cs",
+    "description": "Convert Binary ↔ Gray code and encode/detect/correct single-bit errors in Hamming(7,4).",
+    "tags": [
+      "gray code",
+      "hamming code",
+      "error correction",
+      "digital"
+    ],
+    "aliases": [
+      "binary to gray",
+      "hamming 7 4"
+    ],
+    "icon": "Cpu",
+    "config": {
+      "mode": "gray-hamming"
+    },
+    "seo": {
+      "title": "Gray Code & Hamming(7,4) Code – ForgeKit",
+      "description": "Convert Binary ↔ Gray code and encode/detect/correct single-bit errors in Hamming(7,4). 100% private and free offline browser utility."
+    }
+  },
+  {
+    "id": "big-o-complexity-cheatsheet",
+    "name": "Big-O Algorithm Cheat Sheet",
+    "slug": "big-o-complexity-cheatsheet",
+    "category": "calculators",
+    "engine": "sci-cs",
+    "description": "Searchable time and space complexity reference across sorting, graph, and data-structure algorithms.",
+    "tags": [
+      "big-o",
+      "algorithms",
+      "time complexity",
+      "space complexity",
+      "dsa"
+    ],
+    "aliases": [
+      "time complexity chart"
+    ],
+    "icon": "BookOpen",
+    "config": {
+      "mode": "big-o-cheatsheet"
+    },
+    "seo": {
+      "title": "Big-O Algorithm Cheat Sheet – ForgeKit",
+      "description": "Searchable time and space complexity reference across sorting, graph, and data-structure algorithms. 100% private and free offline browser utility."
+    }
+  },
+  {
+    "id": "resistor-color-code-calculator",
+    "name": "4-Band Resistor Colour Code",
+    "slug": "resistor-color-code-calculator",
+    "category": "calculators",
+    "engine": "sci-cs",
+    "description": "Decode 4-band resistor colour stripes into resistance in Ohms/kOhms/MOhms and tolerance.",
+    "tags": [
+      "resistor",
+      "ohms",
+      "electronics",
+      "color code"
+    ],
+    "aliases": [
+      "resistor calculator"
+    ],
+    "icon": "Zap",
+    "config": {
+      "mode": "resistor-color-code"
+    },
+    "seo": {
+      "title": "4-Band Resistor Colour Code – ForgeKit",
+      "description": "Decode 4-band resistor colour stripes into resistance in Ohms/kOhms/MOhms and tolerance. 100% private and free offline browser utility."
+    }
+  },
+  {
+    "id": "gst-calculator",
+    "name": "GST Calculator",
+    "slug": "gst-calculator",
+    "category": "calculators",
+    "engine": "formula",
+    "description": "Add or extract tax from a base or gross amount using your own custom user-entered tax percentage.",
+    "tags": [
+      "gst",
+      "tax",
+      "inclusive",
+      "exclusive",
+      "percentage"
+    ],
+    "aliases": [
+      "gst inclusive exclusive",
+      "custom gst calculator"
+    ],
+    "icon": "Receipt",
+    "popular": false,
+    "disclaimer": "finance",
+    "config": {
+      "formula": "gst",
+      "currencySymbol": "₹",
+      "fields": [
+        {
+          "id": "amount",
+          "label": "Amount",
+          "type": "number",
+          "defaultValue": 1000,
+          "min": 0,
+          "max": 1000000000,
+          "step": 10,
+          "prefix": "₹"
+        },
+        {
+          "id": "gstRate",
+          "label": "Custom Rate (% — User Entered)",
+          "type": "number",
+          "defaultValue": "",
+          "placeholder": "Enter custom %",
+          "min": 0,
+          "max": 100,
+          "step": 0.1,
+          "suffix": "%"
+        },
+        {
+          "id": "mode",
+          "label": "Calculation Mode",
+          "type": "toggle",
+          "defaultValue": "add",
+          "options": [
+            {
+              "label": "Add Tax",
+              "value": "add"
+            },
+            {
+              "label": "Remove Tax",
+              "value": "remove"
+            }
+          ]
+        }
+      ]
+    },
+    "seo": {
+      "title": "GST Calculator – ForgeKit",
+      "description": "Add or extract GST from any amount using a custom user-entered tax rate."
+    }
+  },
+  {
+    "id": "vat-sales-tax-calculator",
+    "name": "VAT / Sales Tax Calculator",
+    "slug": "vat-sales-tax-calculator",
+    "category": "calculators",
+    "engine": "formula",
+    "description": "Compute tax amount and gross invoice total from a net price using your entered VAT or sales tax rate.",
+    "tags": [
+      "vat",
+      "sales tax",
+      "invoice",
+      "tax",
+      "percentage"
+    ],
+    "aliases": [
+      "sales tax calculator",
+      "vat adder"
+    ],
+    "icon": "Receipt",
+    "popular": false,
+    "disclaimer": "finance",
+    "config": {
+      "formula": "custom",
+      "customTitle": "Gross Total (Incl. Tax)",
+      "customPrefix": "$",
+      "customDecimals": 2,
+      "customExpression": "netAmount * (1 + taxRate / 100)",
+      "secondaryExpressions": [
+        {
+          "id": "taxAmount",
+          "label": "Tax Amount",
+          "expression": "netAmount * (taxRate / 100)",
+          "prefix": "$",
+          "accent": "pink"
+        }
+      ],
+      "fields": [
+        {
+          "id": "netAmount",
+          "label": "Net Amount",
+          "type": "number",
+          "defaultValue": 1000,
+          "min": 0,
+          "max": 1000000000,
+          "step": 10,
+          "prefix": "$"
+        },
+        {
+          "id": "taxRate",
+          "label": "Custom Tax Rate (% — User Entered)",
+          "type": "number",
+          "defaultValue": "",
+          "placeholder": "Enter custom %",
+          "min": 0,
+          "max": 100,
+          "step": 0.1,
+          "suffix": "%"
+        }
+      ]
+    },
+    "seo": {
+      "title": "VAT / Sales Tax Calculator – ForgeKit",
+      "description": "Calculate VAT or sales tax and total price using a custom user-entered tax percentage."
+    }
+  },
+  {
+    "id": "reverse-vat-extractor",
+    "name": "Reverse VAT / Tax Extractor",
+    "slug": "reverse-vat-extractor",
+    "category": "calculators",
+    "engine": "formula",
+    "description": "Extract pre-tax base price and included tax amount from a gross total using your custom tax rate.",
+    "tags": [
+      "reverse vat",
+      "reverse tax",
+      "extract tax",
+      "gross to net"
+    ],
+    "aliases": [
+      "reverse sales tax calculator",
+      "remove vat"
+    ],
+    "icon": "Receipt",
+    "popular": false,
+    "disclaimer": "finance",
+    "config": {
+      "formula": "custom",
+      "customTitle": "Net Base Price (Excl. Tax)",
+      "customPrefix": "$",
+      "customDecimals": 2,
+      "customExpression": "grossAmount / (1 + taxRate / 100)",
+      "secondaryExpressions": [
+        {
+          "id": "extractedTax",
+          "label": "Included Tax Amount",
+          "expression": "grossAmount - (grossAmount / (1 + taxRate / 100))",
+          "prefix": "$",
+          "accent": "pink"
+        }
+      ],
+      "fields": [
+        {
+          "id": "grossAmount",
+          "label": "Tax-Inclusive Total",
+          "type": "number",
+          "defaultValue": 1000,
+          "min": 0,
+          "max": 1000000000,
+          "step": 10,
+          "prefix": "$"
+        },
+        {
+          "id": "taxRate",
+          "label": "Custom Tax Rate (% — User Entered)",
+          "type": "number",
+          "defaultValue": "",
+          "placeholder": "Enter custom %",
+          "min": 0,
+          "max": 100,
+          "step": 0.1,
+          "suffix": "%"
+        }
+      ]
+    },
+    "seo": {
+      "title": "Reverse VAT / Tax Extractor – ForgeKit",
+      "description": "Extract net pre-tax price and included tax from a gross bill with a custom user-entered rate."
+    }
+  },
+  {
+    "id": "ppf-calculator",
+    "name": "PPF Calculator",
+    "slug": "ppf-calculator",
+    "category": "calculators",
+    "engine": "formula",
+    "description": "Project long-term savings growth from monthly contributions using your own entered annual rate and duration.",
+    "tags": [
+      "ppf",
+      "savings",
+      "compound",
+      "corpus",
+      "calculator"
+    ],
+    "aliases": [
+      "public provident fund calculator",
+      "ppf estimator"
+    ],
+    "icon": "TrendingUp",
+    "popular": false,
+    "disclaimer": "finance",
+    "config": {
+      "formula": "sip",
+      "currencySymbol": "₹",
+      "fields": [
+        {
+          "id": "monthlyInvestment",
+          "label": "Monthly Contribution",
+          "type": "number",
+          "defaultValue": 5000,
+          "min": 100,
+          "max": 10000000,
+          "step": 500,
+          "prefix": "₹"
+        },
+        {
+          "id": "annualReturn",
+          "label": "Annual Interest Rate (% — User Entered)",
+          "type": "number",
+          "defaultValue": "",
+          "placeholder": "Enter custom %",
+          "min": 0,
+          "max": 50,
+          "step": 0.1,
+          "suffix": "%"
+        },
+        {
+          "id": "tenureYears",
+          "label": "Duration",
+          "type": "number",
+          "defaultValue": 15,
+          "min": 1,
+          "max": 50,
+          "step": 1,
+          "suffix": "yrs"
+        }
+      ]
+    },
+    "seo": {
+      "title": "PPF Calculator – ForgeKit",
+      "description": "Estimate PPF savings maturity and yearly balance from your entered deposit and custom annual rate."
+    }
+  },
+  {
+    "id": "epf-calculator",
+    "name": "EPF Calculator",
+    "slug": "epf-calculator",
+    "category": "calculators",
+    "engine": "formula",
+    "description": "Estimate cumulative provident savings from combined monthly contributions using a user-entered interest rate.",
+    "tags": [
+      "epf",
+      "provident fund",
+      "savings",
+      "corpus",
+      "calculator"
+    ],
+    "aliases": [
+      "employee provident fund calculator",
+      "epf estimator"
+    ],
+    "icon": "TrendingUp",
+    "popular": false,
+    "disclaimer": "finance",
+    "config": {
+      "formula": "sip",
+      "currencySymbol": "₹",
+      "fields": [
+        {
+          "id": "monthlyInvestment",
+          "label": "Combined Monthly Contribution",
+          "type": "number",
+          "defaultValue": 6000,
+          "min": 100,
+          "max": 10000000,
+          "step": 500,
+          "prefix": "₹"
+        },
+        {
+          "id": "annualReturn",
+          "label": "Annual Interest Rate (% — User Entered)",
+          "type": "number",
+          "defaultValue": "",
+          "placeholder": "Enter custom %",
+          "min": 0,
+          "max": 50,
+          "step": 0.1,
+          "suffix": "%"
+        },
+        {
+          "id": "tenureYears",
+          "label": "Duration",
+          "type": "number",
+          "defaultValue": 20,
+          "min": 1,
+          "max": 50,
+          "step": 1,
+          "suffix": "yrs"
+        }
+      ]
+    },
+    "seo": {
+      "title": "EPF Calculator – ForgeKit",
+      "description": "Project provident fund growth over time using your entered monthly contribution and custom annual rate."
+    }
+  },
+  {
+    "id": "nps-calculator",
+    "name": "NPS Calculator",
+    "slug": "nps-calculator",
+    "category": "calculators",
+    "engine": "formula",
+    "description": "Simulate long-term pension savings growth from monthly investments using your entered expected return rate.",
+    "tags": [
+      "nps",
+      "pension",
+      "corpus",
+      "sip",
+      "calculator"
+    ],
+    "aliases": [
+      "national pension scheme calculator",
+      "nps estimator"
+    ],
+    "icon": "TrendingUp",
+    "popular": false,
+    "disclaimer": "finance",
+    "config": {
+      "formula": "sip",
+      "currencySymbol": "₹",
+      "fields": [
+        {
+          "id": "monthlyInvestment",
+          "label": "Monthly Contribution",
+          "type": "number",
+          "defaultValue": 5000,
+          "min": 100,
+          "max": 10000000,
+          "step": 500,
+          "prefix": "₹"
+        },
+        {
+          "id": "annualReturn",
+          "label": "Expected Annual Return (% — User Entered)",
+          "type": "number",
+          "defaultValue": "",
+          "placeholder": "Enter custom %",
+          "min": 0,
+          "max": 50,
+          "step": 0.1,
+          "suffix": "%"
+        },
+        {
+          "id": "tenureYears",
+          "label": "Duration",
+          "type": "number",
+          "defaultValue": 25,
+          "min": 1,
+          "max": 50,
+          "step": 1,
+          "suffix": "yrs"
+        }
+      ]
+    },
+    "seo": {
+      "title": "NPS Calculator – ForgeKit",
+      "description": "Estimate long-term NPS savings corpus from your entered monthly contribution and custom return rate."
     }
   }
 ]

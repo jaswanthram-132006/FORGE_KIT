@@ -1,6 +1,6 @@
 import { useEffect, useMemo, useState } from 'react';
 import { useSearchParams } from 'react-router-dom';
-import { Check, Copy, RotateCcw, Share2, Sparkles } from 'lucide-react';
+import { Check, Copy, Pause, Play, RotateCcw, Share2, Sparkles, Square, Volume2 } from 'lucide-react';
 import type { ToolDefinition } from '@/types/tool';
 import { useToast } from '@/components/Toast';
 import {
@@ -24,6 +24,12 @@ import {
   type CaseStyle,
   type TextToolMode
 } from './logic/text';
+import {
+  computeFleschReadability,
+  computeWordFrequency,
+  generateFancyTexts,
+  removeLineBreaksText
+} from './logic/extras';
 
 interface TextEngineConfig {
   mode: TextToolMode;
@@ -105,7 +111,36 @@ export function TextEngine({ tool }: TextEngineProps) {
   const [repeatCount, setRepeatCount] = useState<number>(config.defaultRepeatCount ?? 3);
   const [repeatSep, setRepeatSep] = useState<string>('\n');
   const [lineStart, setLineStart] = useState<number>(1);
+  const [lineBreakSep, setLineBreakSep] = useState<string>(' ');
+  const [preserveParagraphs, setPreserveParagraphs] = useState<boolean>(true);
+  const [ttsRate, setTtsRate] = useState<number>(1);
+  const [ttsPitch, setTtsPitch] = useState<number>(1);
+  const [ttsSpeaking, setTtsSpeaking] = useState<boolean>(false);
+  const [ttsVoices, setTtsVoices] = useState<Array<{ name: string; lang: string }>>([]);
+  const [ttsVoiceName, setTtsVoiceName] = useState<string>('');
   const [copied, setCopied] = useState(false);
+
+  useEffect(() => {
+    if (mode !== 'text-to-speech' || typeof window === 'undefined' || !('speechSynthesis' in window)) {
+      return;
+    }
+    const loadVoices = () => {
+      const list = window.speechSynthesis
+        .getVoices()
+        .map((v) => ({ name: v.name, lang: v.lang }));
+      setTtsVoices(list);
+      if (list.length > 0 && !ttsVoiceName) {
+        setTtsVoiceName(list[0].name);
+      }
+    };
+    loadVoices();
+    window.speechSynthesis.onvoiceschanged = loadVoices;
+    return () => {
+      window.speechSynthesis.cancel();
+      window.speechSynthesis.onvoiceschanged = null;
+    };
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [mode, tool.id]);
 
   useEffect(() => {
     setInput(searchParams.get('text') ?? defaultInput);
@@ -153,9 +188,24 @@ export function TextEngine({ tool }: TextEngineProps) {
     });
   }, [mode, input, findPattern, replaceWith, useRegex, caseInsensitive]);
 
-  const invisibleResult = useMemo(() => {
+    const invisibleResult = useMemo(() => {
     if (mode !== 'invisible-clean') return null;
     return removeInvisibleChars(input);
+  }, [mode, input]);
+
+  const wordFreqRows = useMemo(() => {
+    if (mode !== 'word-frequency') return [];
+    return computeWordFrequency(input, 40);
+  }, [mode, input]);
+
+  const readabilityResult = useMemo(() => {
+    if (mode !== 'readability-score') return null;
+    return computeFleschReadability(input);
+  }, [mode, input]);
+
+  const fancyVariants = useMemo(() => {
+    if (mode !== 'fancy-text') return [];
+    return generateFancyTexts(input);
   }, [mode, input]);
 
   const transformedOutput = useMemo(() => {
@@ -194,6 +244,25 @@ export function TextEngine({ tool }: TextEngineProps) {
         return invisibleResult?.output ?? input;
       case 'csv-to-markdown':
         return csvToMarkdownTable(input);
+      case 'markdown-preview':
+        return markdownToHtml(input);
+      case 'remove-line-breaks':
+        return preserveParagraphs
+          ? input
+              .split(/\r?\n\s*\r?\n/)
+              .map((para) => removeLineBreaksText(para, lineBreakSep))
+              .join('\n\n')
+          : removeLineBreaksText(input, lineBreakSep);
+      case 'word-frequency':
+        return wordFreqRows.map((r) => `${r.word}: ${r.count} (${r.percent}%)`).join('\n');
+      case 'readability-score':
+        return readabilityResult
+          ? `Flesch Reading Ease: ${readabilityResult.readingEase} (${readabilityResult.difficultyLabel})\nGrade Level: ${readabilityResult.gradeLevel}`
+          : '';
+      case 'fancy-text':
+        return fancyVariants.map((f) => `${f.label}: ${f.value}`).join('\n');
+      case 'text-to-speech':
+        return input;
       default:
         return input;
     }
@@ -212,8 +281,38 @@ export function TextEngine({ tool }: TextEngineProps) {
     lineStart,
     repeatCount,
     repeatSep,
-    invisibleResult
+    invisibleResult,
+    lineBreakSep,
+    preserveParagraphs,
+    wordFreqRows,
+    readabilityResult,
+    fancyVariants
   ]);
+
+  const handleSpeak = () => {
+    if (typeof window === 'undefined' || !('speechSynthesis' in window)) {
+      showToast('Text-to-Speech is not supported in this browser', 'info');
+      return;
+    }
+    if (!input.trim()) return;
+    window.speechSynthesis.cancel();
+    const utter = new SpeechSynthesisUtterance(input);
+    utter.rate = ttsRate;
+    utter.pitch = ttsPitch;
+    const match = window.speechSynthesis.getVoices().find((v) => v.name === ttsVoiceName);
+    if (match) utter.voice = match;
+    utter.onend = () => setTtsSpeaking(false);
+    utter.onerror = () => setTtsSpeaking(false);
+    setTtsSpeaking(true);
+    window.speechSynthesis.speak(utter);
+  };
+
+  const handleStopSpeech = () => {
+    if (typeof window !== 'undefined' && 'speechSynthesis' in window) {
+      window.speechSynthesis.cancel();
+    }
+    setTtsSpeaking(false);
+  };
 
   const handleCopyOutput = async () => {
     const textToCopy =
@@ -759,49 +858,323 @@ export function TextEngine({ tool }: TextEngineProps) {
               </div>
             </div>
           </div>
-        ) : (
-          <div className="grid grid-cols-1 lg:grid-cols-2 gap-4">
-            {mode !== 'lorem-ipsum' && (
-              <div className="space-y-2">
-                <label
-                  htmlFor="fk-text-input"
-                  className="block text-xs font-semibold uppercase tracking-wider fk-text-muted"
+        ) : mode === 'word-frequency' ? (
+          <div className="grid grid-cols-1 lg:grid-cols-12 gap-5">
+            <div className="lg:col-span-6 space-y-2">
+              <label
+                htmlFor="fk-freq-input"
+                className="block text-xs font-semibold uppercase tracking-wider fk-text-muted"
+              >
+                Input Text
+              </label>
+              <textarea
+                id="fk-freq-input"
+                rows={12}
+                value={input}
+                onChange={(e) => setInput(e.target.value)}
+                placeholder="Paste text to analyze word frequency..."
+                className="glass-input w-full p-4 text-sm leading-relaxed resize-y"
+              />
+            </div>
+            <div className="lg:col-span-6 glass p-4 space-y-3 max-h-[360px] overflow-y-auto">
+              <div className="text-xs font-semibold uppercase tracking-wider fk-text-muted">
+                Top Repeated Words ({wordFreqRows.length})
+              </div>
+              {wordFreqRows.length === 0 ? (
+                <p className="text-sm fk-text-muted">Type or paste words to see frequency counts.</p>
+              ) : (
+                <div className="space-y-2">
+                  {wordFreqRows.map((row) => (
+                    <div key={row.word} className="space-y-1">
+                      <div className="flex items-center justify-between text-xs font-medium">
+                        <span className="font-mono font-bold fk-text-primary">{row.word}</span>
+                        <span className="fk-text-secondary">
+                          {row.count}x ({row.percent}%)
+                        </span>
+                      </div>
+                      <div className="h-1.5 rounded-full bg-black/10 dark:bg-white/10 overflow-hidden">
+                        <div
+                          className="h-full rounded-full fk-btn-primary"
+                          style={{ width: `${Math.min(100, row.percent * 2)}%` }}
+                        />
+                      </div>
+                    </div>
+                  ))}
+                </div>
+              )}
+            </div>
+          </div>
+        ) : mode === 'readability-score' && readabilityResult ? (
+          <div className="grid grid-cols-1 lg:grid-cols-12 gap-5">
+            <div className="lg:col-span-7 space-y-2">
+              <label
+                htmlFor="fk-readability-input"
+                className="block text-xs font-semibold uppercase tracking-wider fk-text-muted"
+              >
+                Article / Essay Text
+              </label>
+              <textarea
+                id="fk-readability-input"
+                rows={11}
+                value={input}
+                onChange={(e) => setInput(e.target.value)}
+                placeholder="Paste text to compute Flesch-Kincaid readability..."
+                className="glass-input w-full p-4 text-sm leading-relaxed resize-y"
+              />
+            </div>
+            <div className="lg:col-span-5 grid grid-cols-2 gap-3 content-start">
+              {[
+                { label: 'Flesch Reading Ease', value: readabilityResult.readingEase, accent: 'fk-text-accent' },
+                { label: 'Grade Level', value: `Grade ${readabilityResult.gradeLevel}`, accent: 'fk-text-primary' },
+                { label: 'Difficulty', value: readabilityResult.difficultyLabel, accent: 'fk-text-primary' },
+                {
+                  label: 'Words / Sentence',
+                  value: readabilityResult.sentences > 0 ? (readabilityResult.words / readabilityResult.sentences).toFixed(1) : '0',
+                  accent: 'fk-text-primary'
+                },
+                {
+                  label: 'Syllables / Word',
+                  value: readabilityResult.words > 0 ? (readabilityResult.syllables / readabilityResult.words).toFixed(2) : '0',
+                  accent: 'fk-text-primary'
+                },
+                { label: 'Reading Time', value: stats.readingTimeLabel, accent: 'fk-text-accent' }
+              ].map((card) => (
+                <div key={card.label} className="glass p-4 space-y-1">
+                  <div className="text-[11px] font-semibold uppercase tracking-wider fk-text-muted">
+                    {card.label}
+                  </div>
+                  <div className={`font-display text-xl font-bold ${card.accent}`}>
+                    {card.value}
+                  </div>
+                </div>
+              ))}
+            </div>
+          </div>
+        ) : mode === 'fancy-text' ? (
+          <div className="space-y-4">
+            <input
+              type="text"
+              value={input}
+              onChange={(e) => setInput(e.target.value)}
+              placeholder="Type text to style with Unicode fonts..."
+              className="glass-input w-full px-4 py-3 text-base font-medium"
+            />
+            <div className="grid grid-cols-1 md:grid-cols-2 gap-3">
+              {fancyVariants.map((variant) => (
+                <button
+                  key={variant.label}
+                  type="button"
+                  onClick={async () => {
+                    try {
+                      await navigator.clipboard.writeText(variant.value);
+                      showToast(`Copied ${variant.label}`, 'success');
+                    } catch {
+                      showToast('Clipboard permission denied', 'info');
+                    }
+                  }}
+                  className="glass-interactive p-4 rounded-2xl text-left flex items-center justify-between gap-3"
                 >
-                  Input Text
-                </label>
-                <textarea
-                  id="fk-text-input"
-                  rows={10}
-                  value={input}
-                  onChange={(e) => setInput(e.target.value)}
-                  placeholder={config.placeholder ?? 'Paste or type text here...'}
-                  className="glass-input w-full p-4 text-sm leading-relaxed resize-y"
+                  <div className="min-w-0">
+                    <div className="text-[11px] font-semibold uppercase tracking-wider fk-text-muted">
+                      {variant.label}
+                    </div>
+                    <div className="text-base font-medium fk-text-primary break-words mt-0.5">
+                      {variant.value || '—'}
+                    </div>
+                  </div>
+                  <Copy className="w-4 h-4 fk-icon-accent shrink-0" />
+                </button>
+              ))}
+            </div>
+          </div>
+        ) : mode === 'markdown-preview' ? (
+          <div className="grid grid-cols-1 lg:grid-cols-2 gap-4">
+            <div className="space-y-2">
+              <label
+                htmlFor="fk-md-input"
+                className="block text-xs font-semibold uppercase tracking-wider fk-text-muted"
+              >
+                Markdown Source
+              </label>
+              <textarea
+                id="fk-md-input"
+                rows={12}
+                value={input}
+                onChange={(e) => setInput(e.target.value)}
+                placeholder="# Heading\n\nWrite **Markdown** here..."
+                className="glass-input w-full p-4 font-mono text-xs sm:text-sm resize-y"
+              />
+            </div>
+            <div className="space-y-2">
+              <span className="block text-xs font-semibold uppercase tracking-wider fk-text-muted">
+                Live Rendered Preview
+              </span>
+              <div
+                className="glass p-5 min-h-[280px] max-h-[420px] overflow-y-auto space-y-2 text-sm leading-relaxed fk-text-primary [&_h1]:text-2xl [&_h1]:font-bold [&_h2]:text-xl [&_h2]:font-bold [&_h3]:text-lg [&_h3]:font-semibold [&_code]:font-mono [&_code]:px-1.5 [&_code]:py-0.5 [&_code]:rounded [&_code]:bg-black/15 [&_pre]:p-3 [&_pre]:rounded-xl [&_pre]:overflow-x-auto [&_ul]:list-disc [&_ul]:pl-5"
+                dangerouslySetInnerHTML={{ __html: markdownToHtml(input) }}
+              />
+            </div>
+          </div>
+        ) : mode === 'text-to-speech' ? (
+          <div className="space-y-4">
+            <div className="flex flex-wrap items-center gap-3">
+              {ttsVoices.length > 0 && (
+                <select
+                  value={ttsVoiceName}
+                  onChange={(e) => setTtsVoiceName(e.target.value)}
+                  aria-label="Speech voice"
+                  className="glass-input px-3.5 py-2 text-xs font-semibold max-w-xs"
+                >
+                  {ttsVoices.map((v) => (
+                    <option key={v.name} value={v.name} className="fk-select-option">
+                      {v.name} ({v.lang})
+                    </option>
+                  ))}
+                </select>
+              )}
+              <label className="glass-pill px-3 py-1.5 inline-flex items-center gap-2 text-xs font-semibold">
+                <span>Speed {ttsRate.toFixed(1)}x</span>
+                <input
+                  type="range"
+                  min={0.5}
+                  max={2}
+                  step={0.1}
+                  value={ttsRate}
+                  onChange={(e) => setTtsRate(Number(e.target.value))}
+                  className="w-20"
                 />
+              </label>
+              <label className="glass-pill px-3 py-1.5 inline-flex items-center gap-2 text-xs font-semibold">
+                <span>Pitch {ttsPitch.toFixed(1)}</span>
+                <input
+                  type="range"
+                  min={0.5}
+                  max={2}
+                  step={0.1}
+                  value={ttsPitch}
+                  onChange={(e) => setTtsPitch(Number(e.target.value))}
+                  className="w-20"
+                />
+              </label>
+              <div className="flex items-center gap-2">
+                <button
+                  type="button"
+                  onClick={handleSpeak}
+                  className="fk-btn-primary px-4 py-2 text-xs font-semibold inline-flex items-center gap-1.5 min-h-[38px]"
+                >
+                  {ttsSpeaking ? <Volume2 className="w-4 h-4" /> : <Play className="w-4 h-4" />}
+                  <span>{ttsSpeaking ? 'Restart' : 'Speak'}</span>
+                </button>
+                <button
+                  type="button"
+                  onClick={() => {
+                    if (typeof window !== 'undefined' && 'speechSynthesis' in window) {
+                      if (window.speechSynthesis.paused) window.speechSynthesis.resume();
+                      else window.speechSynthesis.pause();
+                    }
+                  }}
+                  className="glass-pill px-3.5 py-2 text-xs font-semibold inline-flex items-center gap-1.5 min-h-[38px]"
+                >
+                  <Pause className="w-3.5 h-3.5" />
+                  <span>Pause / Resume</span>
+                </button>
+                <button
+                  type="button"
+                  onClick={handleStopSpeech}
+                  className="glass-pill px-3.5 py-2 text-xs font-semibold inline-flex items-center gap-1.5 min-h-[38px]"
+                >
+                  <Square className="w-3.5 h-3.5" />
+                  <span>Stop</span>
+                </button>
+              </div>
+            </div>
+            <textarea
+              rows={8}
+              value={input}
+              onChange={(e) => setInput(e.target.value)}
+              placeholder="Enter text to read aloud using your browser speech engine..."
+              className="glass-input w-full p-4 text-sm sm:text-base leading-relaxed resize-y"
+            />
+          </div>
+        ) : (
+          <div className="space-y-4">
+            {mode === 'remove-line-breaks' && (
+              <div className="flex flex-wrap items-center gap-3">
+                <div className="glass-pill p-1 inline-flex items-center gap-1">
+                  {[
+                    { label: 'Join with Space', val: ' ' },
+                    { label: 'Join with Comma', val: ', ' },
+                    { label: 'Join Directly', val: '' }
+                  ].map((opt) => (
+                    <button
+                      key={opt.label}
+                      type="button"
+                      onClick={() => setLineBreakSep(opt.val)}
+                      className={`px-3 py-1 rounded-full text-xs font-semibold border transition-colors ${
+                        lineBreakSep === opt.val
+                          ? 'fk-active-surface'
+                          : 'border-transparent fk-text-secondary'
+                      }`}
+                    >
+                      {opt.label}
+                    </button>
+                  ))}
+                </div>
+                <button
+                  type="button"
+                  onClick={() => setPreserveParagraphs((p) => !p)}
+                  className={`glass-pill px-3.5 py-1.5 text-xs font-semibold ${
+                    preserveParagraphs ? 'fk-active-surface' : 'fk-text-secondary'
+                  }`}
+                >
+                  Preserve Paragraphs: {preserveParagraphs ? 'On' : 'Off'}
+                </button>
               </div>
             )}
 
-            <div className={`space-y-2 ${mode === 'lorem-ipsum' ? 'lg:col-span-2' : ''}`}>
-              <div className="flex items-center justify-between">
-                <label
-                  htmlFor="fk-text-output"
-                  className="block text-xs font-semibold uppercase tracking-wider fk-text-muted"
-                >
-                  Transformed Output
-                </label>
-                {findReplaceResult?.error && (
-                  <span className="text-xs font-medium text-rose-600 dark:text-rose-400">
-                    {findReplaceResult.error}
-                  </span>
-                )}
+            <div className="grid grid-cols-1 lg:grid-cols-2 gap-4">
+              {mode !== 'lorem-ipsum' && (
+                <div className="space-y-2">
+                  <label
+                    htmlFor="fk-text-input"
+                    className="block text-xs font-semibold uppercase tracking-wider fk-text-muted"
+                  >
+                    Input Text
+                  </label>
+                  <textarea
+                    id="fk-text-input"
+                    rows={10}
+                    value={input}
+                    onChange={(e) => setInput(e.target.value)}
+                    placeholder={config.placeholder ?? 'Paste or type text here...'}
+                    className="glass-input w-full p-4 text-sm leading-relaxed resize-y"
+                  />
+                </div>
+              )}
+
+              <div className={`space-y-2 ${mode === 'lorem-ipsum' ? 'lg:col-span-2' : ''}`}>
+                <div className="flex items-center justify-between">
+                  <label
+                    htmlFor="fk-text-output"
+                    className="block text-xs font-semibold uppercase tracking-wider fk-text-muted"
+                  >
+                    Transformed Output
+                  </label>
+                  {findReplaceResult?.error && (
+                    <span className="text-xs font-medium text-rose-600 dark:text-rose-400">
+                      {findReplaceResult.error}
+                    </span>
+                  )}
+                </div>
+                <textarea
+                  id="fk-text-output"
+                  rows={10}
+                  readOnly
+                  value={transformedOutput}
+                  placeholder="Live output appears here..."
+                  className="glass-input w-full p-4 text-sm leading-relaxed resize-y"
+                />
               </div>
-              <textarea
-                id="fk-text-output"
-                rows={10}
-                readOnly
-                value={transformedOutput}
-                placeholder="Live output appears here..."
-                className="glass-input w-full p-4 text-sm leading-relaxed resize-y"
-              />
             </div>
           </div>
         )}

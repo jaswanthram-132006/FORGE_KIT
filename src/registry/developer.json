@@ -66,7 +66,7 @@
       "title": "Base64 Encoder / Decoder – ForgeKit",
       "description": "Encode and decode UTF-8 text safely to and from Base64, including Unicode and emoji characters."
     },
-    "disclaimer": "security"
+    "privacyBadge": true
   },
   {
     "id": "jwt-decoder",
@@ -98,7 +98,8 @@
     "seo": {
       "title": "JWT Decoder – ForgeKit",
       "description": "Inspect JSON Web Token (JWT) header, payload claims, and expiration status locally without sending tokens to any server."
-    }
+    },
+    "privacyBadge": true
   },
   {
     "id": "regex-tester",
@@ -185,7 +186,7 @@
     "config": {
       "mode": "url-codec",
       "defaultDirection": "encode",
-      "defaultInput": "https://forgekit.dev/?q=liquid glass&phase=5"
+      "defaultInput": "https://forgekit.dev/?q=Glassmorphism&phase=5"
     },
     "seo": {
       "title": "URL Encoder (encodeURIComponent) – ForgeKit",
@@ -798,7 +799,8 @@
     "seo": {
       "title": "SHA-256 Hash Generator – ForgeKit",
       "description": "SHA-256 Hash Generator running 100% locally in your browser."
-    }
+    },
+    "privacyBadge": true
   },
   {
     "id": "sha512-hash-generator",
@@ -825,7 +827,8 @@
     "seo": {
       "title": "SHA-512 Hash Generator – ForgeKit",
       "description": "SHA-512 Hash Generator running 100% locally in your browser."
-    }
+    },
+    "privacyBadge": true
   },
   {
     "id": "sha1-hash-generator",
@@ -852,7 +855,9 @@
     "seo": {
       "title": "SHA-1 Checksum Generator – ForgeKit",
       "description": "SHA-1 Checksum Generator running 100% locally in your browser."
-    }
+    },
+    "disclaimer": "sha1",
+    "privacyBadge": true
   },
   {
     "id": "unix-timestamp-converter",
@@ -1012,7 +1017,7 @@
       "title": "Chmod Permission Calculator – ForgeKit",
       "description": "Chmod Permission Calculator running 100% locally in your browser."
     },
-    "disclaimer": "security"
+    "privacyBadge": true
   },
   {
     "id": "query-string-parser",
@@ -1064,7 +1069,8 @@
     "seo": {
       "title": ".env to JSON Converter – ForgeKit",
       "description": ".env to JSON Converter running 100% locally in your browser."
-    }
+    },
+    "privacyBadge": true
   },
   {
     "id": "cron-expression-explainer",
@@ -1172,6 +1178,403 @@
     "seo": {
       "title": "Semver Version Comparator – ForgeKit",
       "description": "Semver Version Comparator running 100% locally in your browser."
+    }
+  },
+  {
+    "id": "md5-hash-generator",
+    "name": "MD5 Hash Generator",
+    "slug": "md5-hash-generator",
+    "category": "developer",
+    "engine": "codec",
+    "description": "Compute RFC 1321 MD5 128-bit hexadecimal checksums instantly for any input string.",
+    "tags": [
+      "md5",
+      "hash",
+      "checksum",
+      "digest"
+    ],
+    "aliases": [
+      "md5 checksum"
+    ],
+    "icon": "Lock",
+    "config": {
+      "mode": "md5-hash",
+      "defaultInput": "ForgeKit"
+    },
+    "seo": {
+      "title": "MD5 Hash Generator – ForgeKit",
+      "description": "Compute RFC 1321 MD5 128-bit hexadecimal checksums instantly for any input string. 100% private and free offline browser utility."
+    },
+    "privacyBadge": true
+  },
+  {
+    "id": "hmac-generator",
+    "name": "HMAC Signature Generator",
+    "slug": "hmac-generator",
+    "category": "developer",
+    "engine": "codec",
+    "description": "Generate keyed HMAC-SHA256, HMAC-SHA512, and HMAC-SHA1 signatures locally via Web Crypto.",
+    "tags": [
+      "hmac",
+      "sha256",
+      "signature",
+      "auth",
+      "webhook"
+    ],
+    "aliases": [
+      "hmac sha256"
+    ],
+    "icon": "ShieldCheck",
+    "config": {
+      "mode": "hmac-generator",
+      "defaultInput": "payload-to-sign",
+      "defaultSecondaryInput": "secret-key",
+      "defaultAlgo": "SHA-256"
+    },
+    "seo": {
+      "title": "HMAC Signature Generator – ForgeKit",
+      "description": "Generate keyed HMAC-SHA256, HMAC-SHA512, and HMAC-SHA1 signatures locally via Web Crypto. 100% private and free offline browser utility."
+    },
+    "privacyBadge": true
+  },
+  {
+    "id": "aes-encrypt-decrypt",
+    "name": "AES-256 Encrypt & Decrypt",
+    "slug": "aes-encrypt-decrypt",
+    "category": "developer",
+    "engine": "codec",
+    "description": "Encrypt and decrypt sensitive text locally with AES-GCM and PBKDF2 passphrase derivation.",
+    "tags": [
+      "aes",
+      "encrypt",
+      "decrypt",
+      "cipher",
+      "webcrypto"
+    ],
+    "aliases": [
+      "aes encryption",
+      "aes decryption"
+    ],
+    "icon": "Lock",
+    "config": {
+      "mode": "aes-encrypt-decrypt",
+      "defaultInput": "Confidential text",
+      "defaultSecondaryInput": "passphrase-123"
+    },
+    "seo": {
+      "title": "AES-256 Encrypt & Decrypt – ForgeKit",
+      "description": "Encrypt and decrypt sensitive text locally with AES-GCM and PBKDF2 passphrase derivation. 100% private and free offline browser utility."
+    },
+    "privacyBadge": true
+  },
+  {
+    "id": "json-yaml-converter",
+    "name": "JSON ↔ YAML Converter",
+    "slug": "json-yaml-converter",
+    "category": "developer",
+    "engine": "codec",
+    "description": "Convert between JSON objects and clean YAML configuration files bidirectionally.",
+    "tags": [
+      "json",
+      "yaml",
+      "yml",
+      "kubernetes",
+      "config"
+    ],
+    "aliases": [
+      "yaml to json",
+      "json to yaml"
+    ],
+    "icon": "Code2",
+    "popular": true,
+    "config": {
+      "mode": "json-yaml",
+      "defaultInput": "{\n  \"name\": \"forgekit\",\n  \"offline\": true\n}"
+    },
+    "seo": {
+      "title": "JSON ↔ YAML Converter – ForgeKit",
+      "description": "Convert between JSON objects and clean YAML configuration files bidirectionally. 100% private and free offline browser utility."
+    }
+  },
+  {
+    "id": "xml-json-converter",
+    "name": "XML ↔ JSON Converter",
+    "slug": "xml-json-converter",
+    "category": "developer",
+    "engine": "codec",
+    "description": "Transform XML feeds and config documents to JSON and back cleanly inside the browser.",
+    "tags": [
+      "xml",
+      "json",
+      "convert",
+      "parser"
+    ],
+    "aliases": [
+      "xml to json",
+      "json to xml"
+    ],
+    "icon": "Code2",
+    "config": {
+      "mode": "xml-json",
+      "defaultInput": "<tool name=\"ForgeKit\"><offline>true</offline></tool>"
+    },
+    "seo": {
+      "title": "XML ↔ JSON Converter – ForgeKit",
+      "description": "Transform XML feeds and config documents to JSON and back cleanly inside the browser. 100% private and free offline browser utility."
+    }
+  },
+  {
+    "id": "json-to-typescript",
+    "name": "JSON to TypeScript Interface",
+    "slug": "json-to-typescript",
+    "category": "developer",
+    "engine": "codec",
+    "description": "Infer typed TypeScript interfaces automatically from sample JSON payloads.",
+    "tags": [
+      "json",
+      "typescript",
+      "interface",
+      "types",
+      "codegen"
+    ],
+    "aliases": [
+      "json2ts",
+      "ts interface generator"
+    ],
+    "icon": "Braces",
+    "popular": true,
+    "config": {
+      "mode": "json-to-ts",
+      "defaultInput": "{\n  \"id\": 1,\n  \"title\": \"ForgeKit\",\n  \"tags\": [\"offline\", \"pwa\"]\n}",
+      "defaultSecondaryInput": "ToolPayload"
+    },
+    "seo": {
+      "title": "JSON to TypeScript Interface – ForgeKit",
+      "description": "Infer typed TypeScript interfaces automatically from sample JSON payloads. 100% private and free offline browser utility."
+    }
+  },
+  {
+    "id": "jsonpath-tester",
+    "name": "JSONPath Expression Tester",
+    "slug": "jsonpath-tester",
+    "category": "developer",
+    "engine": "codec",
+    "description": "Evaluate JSONPath queries like $.items[*].name live against any JSON payload.",
+    "tags": [
+      "jsonpath",
+      "query",
+      "json",
+      "filter"
+    ],
+    "aliases": [
+      "json path evaluator"
+    ],
+    "icon": "Search",
+    "config": {
+      "mode": "jsonpath-tester",
+      "defaultInput": "{\n  \"items\": [\n    { \"name\": \"Alpha\", \"ok\": true },\n    { \"name\": \"Beta\", \"ok\": false }\n  ]\n}",
+      "defaultSecondaryInput": "$.items[*].name"
+    },
+    "seo": {
+      "title": "JSONPath Expression Tester – ForgeKit",
+      "description": "Evaluate JSONPath queries like $.items[*].name live against any JSON payload. 100% private and free offline browser utility."
+    }
+  },
+  {
+    "id": "code-minifier-beautifier",
+    "name": "HTML / CSS / JS Formatter & Minifier",
+    "slug": "code-minifier-beautifier",
+    "category": "developer",
+    "engine": "codec",
+    "description": "Beautify or minify HTML, CSS, and JavaScript snippets in one offline workspace.",
+    "tags": [
+      "html",
+      "css",
+      "js",
+      "minify",
+      "beautify",
+      "format"
+    ],
+    "aliases": [
+      "css minifier",
+      "js minifier",
+      "html formatter"
+    ],
+    "icon": "Code2",
+    "config": {
+      "mode": "code-formatter-minifier",
+      "defaultLang": "css",
+      "defaultFormatAction": "beautify",
+      "defaultInput": ".glass{backdrop-filter:blur(16px);padding:16px;}"
+    },
+    "seo": {
+      "title": "HTML / CSS / JS Formatter & Minifier – ForgeKit",
+      "description": "Beautify or minify HTML, CSS, and JavaScript snippets in one offline workspace. 100% private and free offline browser utility."
+    }
+  },
+  {
+    "id": "sql-formatter",
+    "name": "SQL Query Formatter",
+    "slug": "sql-formatter",
+    "category": "developer",
+    "engine": "codec",
+    "description": "Format, uppercase keywords, indent clauses, or minify SQL queries instantly.",
+    "tags": [
+      "sql",
+      "format",
+      "beautify",
+      "minify",
+      "database"
+    ],
+    "aliases": [
+      "format sql",
+      "sql beautifier"
+    ],
+    "icon": "Database",
+    "config": {
+      "mode": "sql-formatter",
+      "defaultInput": "select id, name from tools where offline = true order by name asc;"
+    },
+    "seo": {
+      "title": "SQL Query Formatter – ForgeKit",
+      "description": "Format, uppercase keywords, indent clauses, or minify SQL queries instantly. 100% private and free offline browser utility."
+    }
+  },
+  {
+    "id": "curl-to-fetch-axios",
+    "name": "cURL to Fetch / Axios Converter",
+    "slug": "curl-to-fetch-axios",
+    "category": "developer",
+    "engine": "codec",
+    "description": "Convert cURL terminal commands into ready-to-paste JavaScript Fetch and Axios code.",
+    "tags": [
+      "curl",
+      "fetch",
+      "axios",
+      "http",
+      "api"
+    ],
+    "aliases": [
+      "curl to fetch",
+      "curl to js"
+    ],
+    "icon": "Terminal",
+    "config": {
+      "mode": "curl-to-code",
+      "defaultInput": "curl -X POST https://api.example.com/v1/items -H 'Content-Type: application/json' -d '{\"active\":true}'"
+    },
+    "seo": {
+      "title": "cURL to Fetch / Axios Converter – ForgeKit",
+      "description": "Convert cURL terminal commands into ready-to-paste JavaScript Fetch and Axios code. 100% private and free offline browser utility."
+    }
+  },
+  {
+    "id": "user-agent-parser",
+    "name": "User-Agent Parser",
+    "slug": "user-agent-parser",
+    "category": "developer",
+    "engine": "codec",
+    "description": "Decode browser, OS, rendering engine, and device type from any User-Agent header.",
+    "tags": [
+      "user-agent",
+      "browser",
+      "device",
+      "parser"
+    ],
+    "aliases": [
+      "ua parser",
+      "what is my user agent"
+    ],
+    "icon": "Globe",
+    "config": {
+      "mode": "user-agent-parser"
+    },
+    "seo": {
+      "title": "User-Agent Parser – ForgeKit",
+      "description": "Decode browser, OS, rendering engine, and device type from any User-Agent header. 100% private and free offline browser utility."
+    }
+  },
+  {
+    "id": "fake-data-generator",
+    "name": "Fake Test Data Generator",
+    "slug": "fake-data-generator",
+    "category": "developer",
+    "engine": "codec",
+    "description": "Generate sample user records, emails, roles, and UUIDs in JSON or CSV format offline.",
+    "tags": [
+      "mock",
+      "fake data",
+      "json",
+      "csv",
+      "seed"
+    ],
+    "aliases": [
+      "mock json generator",
+      "test data"
+    ],
+    "icon": "Database",
+    "config": {
+      "mode": "fake-data-generator",
+      "defaultCount": 5
+    },
+    "seo": {
+      "title": "Fake Test Data Generator – ForgeKit",
+      "description": "Generate sample user records, emails, roles, and UUIDs in JSON or CSV format offline. 100% private and free offline browser utility."
+    }
+  },
+  {
+    "id": "ip-cidr-subnet-calculator",
+    "name": "IP / CIDR Subnet Calculator",
+    "slug": "ip-cidr-subnet-calculator",
+    "category": "developer",
+    "engine": "codec",
+    "description": "Compute network, broadcast, usable host range, subnet mask, and wildcard from IPv4 CIDR.",
+    "tags": [
+      "ip",
+      "cidr",
+      "subnet",
+      "network",
+      "netmask"
+    ],
+    "aliases": [
+      "subnet calculator",
+      "ipv4 cidr"
+    ],
+    "icon": "Network",
+    "config": {
+      "mode": "ip-cidr-calculator",
+      "defaultInput": "192.168.1.42/24"
+    },
+    "seo": {
+      "title": "IP / CIDR Subnet Calculator – ForgeKit",
+      "description": "Compute network, broadcast, usable host range, subnet mask, and wildcard from IPv4 CIDR. 100% private and free offline browser utility."
+    }
+  },
+  {
+    "id": "ascii-unicode-table",
+    "name": "ASCII & Unicode Reference Table",
+    "slug": "ascii-unicode-table",
+    "category": "developer",
+    "engine": "codec",
+    "description": "Searchable ASCII 0–127 table (Dec/Hex/Oct) plus instant Unicode U+ code-point inspector.",
+    "tags": [
+      "ascii",
+      "unicode",
+      "hex",
+      "character table",
+      "utf8"
+    ],
+    "aliases": [
+      "ascii chart",
+      "unicode lookup"
+    ],
+    "icon": "Table",
+    "config": {
+      "mode": "ascii-unicode-table"
+    },
+    "seo": {
+      "title": "ASCII & Unicode Reference Table – ForgeKit",
+      "description": "Searchable ASCII 0–127 table (Dec/Hex/Oct) plus instant Unicode U+ code-point inspector. 100% private and free offline browser utility."
     }
   }
 ]

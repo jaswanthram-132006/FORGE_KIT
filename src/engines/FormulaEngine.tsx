@@ -70,6 +70,9 @@ export function FormulaEngine({ tool }: FormulaEngineProps) {
     for (const field of fields) {
       if (field.type !== 'number') continue;
       const raw = String(inputs[field.id] ?? '').trim();
+      if (raw === '' && field.placeholder) {
+        continue;
+      }
       const num = Number(raw);
       if (raw === '' || !Number.isFinite(num)) {
         errors[field.id] = 'Enter a valid number';
@@ -272,11 +275,15 @@ export function FormulaEngine({ tool }: FormulaEngineProps) {
                     >
                       {field.label}
                     </label>
-                    {error && (
+                    {error ? (
                       <span className="text-[11px] font-medium text-rose-600 dark:text-rose-400">
                         {error}
                       </span>
-                    )}
+                    ) : String(value).trim() === '' && field.placeholder ? (
+                      <span className="text-[11px] font-medium fk-text-muted">
+                        User-entered
+                      </span>
+                    ) : null}
                   </div>
 
                   <div className="glass-input flex items-center gap-2 px-3.5 py-2.5">
@@ -291,6 +298,7 @@ export function FormulaEngine({ tool }: FormulaEngineProps) {
                       min={field.min}
                       max={field.max}
                       step={field.step ?? 'any'}
+                      placeholder={field.placeholder}
                       value={String(value)}
                       onChange={(e) => updateField(field.id, e.target.value)}
                       className="w-full bg-transparent text-base font-display font-bold fk-text-primary focus:outline-none"

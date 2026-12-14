@@ -90,8 +90,8 @@
     "popular": false,
     "config": {
       "mode": "text-diff",
-      "defaultInput": "ForgeKit Phase 1\nLiquid Glass UI\n2 Starter Tools\nClient-side PWA",
-      "defaultSecondaryInput": "ForgeKit Phase 5\nLiquid Glass UI\n525+ Browser Tools\nClient-side PWA\nZero Backend"
+      "defaultInput": "ForgeKit Phase 1\nGlassmorphism UI\n2 Starter Tools\nClient-side PWA",
+      "defaultSecondaryInput": "ForgeKit Phase 5\nGlassmorphism UI\n525+ Browser Tools\nClient-side PWA\nZero Backend"
     },
     "seo": {
       "title": "Text Diff Checker – ForgeKit",
@@ -965,7 +965,7 @@
     "popular": false,
     "config": {
       "mode": "markdown-html",
-      "defaultInput": "# ForgeKit\n\nBuild **fast** utilities in `TypeScript`.\n\n- Zero backend\n- Liquid Glass UI"
+      "defaultInput": "# ForgeKit\n\nBuild **fast** utilities in `TypeScript`.\n\n- Zero backend\n- Glassmorphism UI"
     },
     "seo": {
       "title": "Markdown to HTML Converter – ForgeKit",
@@ -1242,6 +1242,168 @@
     "seo": {
       "title": "Extract Phone & Numeric IDs – ForgeKit",
       "description": "Extract Phone & Numeric IDs 100% privately in your browser with live stats and one-click copy."
+    }
+  },
+  {
+    "id": "word-frequency-counter",
+    "name": "Word Frequency Counter",
+    "slug": "word-frequency-counter",
+    "category": "text",
+    "engine": "text",
+    "description": "Rank the most frequently used words in your writing with occurrence counts and percentage share.",
+    "tags": [
+      "word frequency",
+      "keyword density",
+      "count",
+      "analytics"
+    ],
+    "aliases": [
+      "keyword density checker"
+    ],
+    "icon": "BarChart3",
+    "config": {
+      "mode": "word-frequency",
+      "defaultInput": "ForgeKit tools run locally in your browser. Browser tools keep data local and fast."
+    },
+    "seo": {
+      "title": "Word Frequency Counter – ForgeKit",
+      "description": "Rank the most frequently used words in your writing with occurrence counts and percentage share. 100% private and free offline browser utility."
+    }
+  },
+  {
+    "id": "readability-score-checker",
+    "name": "Readability Score (Flesch-Kincaid)",
+    "slug": "readability-score-checker",
+    "category": "text",
+    "engine": "text",
+    "description": "Measure Flesch Reading Ease and Kincaid Grade Level to ensure clear, accessible prose.",
+    "tags": [
+      "readability",
+      "flesch",
+      "grade level",
+      "writing"
+    ],
+    "aliases": [
+      "flesch kincaid",
+      "reading level"
+    ],
+    "icon": "BookOpen",
+    "config": {
+      "mode": "readability-score",
+      "defaultInput": "Clear writing helps readers grasp complex ideas quickly. Short sentences improve comprehension across every device."
+    },
+    "seo": {
+      "title": "Readability Score (Flesch-Kincaid) – ForgeKit",
+      "description": "Measure Flesch Reading Ease and Kincaid Grade Level to ensure clear, accessible prose. 100% private and free offline browser utility."
+    }
+  },
+  {
+    "id": "fancy-text-generator",
+    "name": "Fancy Unicode Text Generator",
+    "slug": "fancy-text-generator",
+    "category": "text",
+    "engine": "text",
+    "description": "Convert normal text into Bold, Italic, Monospace, Small Caps, Bubble, and Squared Unicode styles.",
+    "tags": [
+      "fancy text",
+      "unicode fonts",
+      "instagram bio",
+      "stylish text"
+    ],
+    "aliases": [
+      "unicode font generator"
+    ],
+    "icon": "Sparkles",
+    "config": {
+      "mode": "fancy-text",
+      "defaultInput": "ForgeKit Tools"
+    },
+    "seo": {
+      "title": "Fancy Unicode Text Generator – ForgeKit",
+      "description": "Convert normal text into Bold, Italic, Monospace, Small Caps, Bubble, and Squared Unicode styles. 100% private and free offline browser utility."
+    }
+  },
+  {
+    "id": "markdown-live-previewer",
+    "name": "Markdown Live Previewer",
+    "slug": "markdown-live-previewer",
+    "category": "text",
+    "engine": "text",
+    "description": "Write Markdown on the left and inspect styled headings, code blocks, lists, and HTML output live.",
+    "tags": [
+      "markdown",
+      "preview",
+      "html",
+      "editor"
+    ],
+    "aliases": [
+      "md preview",
+      "markdown editor"
+    ],
+    "icon": "FileCode",
+    "popular": true,
+    "config": {
+      "mode": "markdown-preview",
+      "defaultInput": "# ForgeKit Notes\n\nWrite **bold**, `inline code`, or lists:\n- Fast\n- Offline"
+    },
+    "seo": {
+      "title": "Markdown Live Previewer – ForgeKit",
+      "description": "Write Markdown on the left and inspect styled headings, code blocks, lists, and HTML output live. 100% private and free offline browser utility."
+    }
+  },
+  {
+    "id": "remove-line-breaks",
+    "name": "Remove Line Breaks",
+    "slug": "remove-line-breaks",
+    "category": "text",
+    "engine": "text",
+    "description": "Join wrapped PDF or email lines into clean paragraphs using spaces, commas, or direct joins.",
+    "tags": [
+      "line breaks",
+      "newlines",
+      "unwrap",
+      "clean text"
+    ],
+    "aliases": [
+      "unwrap text",
+      "remove newlines"
+    ],
+    "icon": "WrapText",
+    "config": {
+      "mode": "remove-line-breaks",
+      "defaultInput": "Line one wrapped\nin a PDF copy\npaste."
+    },
+    "seo": {
+      "title": "Remove Line Breaks – ForgeKit",
+      "description": "Join wrapped PDF or email lines into clean paragraphs using spaces, commas, or direct joins. 100% private and free offline browser utility."
+    }
+  },
+  {
+    "id": "text-to-speech",
+    "name": "Text-to-Speech Reader",
+    "slug": "text-to-speech",
+    "category": "text",
+    "engine": "text",
+    "description": "Listen to any article or note read aloud locally via your browser Web Speech API with speed and pitch controls.",
+    "tags": [
+      "tts",
+      "text to speech",
+      "voice",
+      "audio",
+      "accessibility"
+    ],
+    "aliases": [
+      "read aloud",
+      "speech synthesizer"
+    ],
+    "icon": "Volume2",
+    "config": {
+      "mode": "text-to-speech",
+      "defaultInput": "Welcome to ForgeKit. All utilities run privately inside your browser."
+    },
+    "seo": {
+      "title": "Text-to-Speech Reader – ForgeKit",
+      "description": "Listen to any article or note read aloud locally via your browser Web Speech API with speed and pitch controls. 100% private and free offline browser utility."
     }
   }
 ]

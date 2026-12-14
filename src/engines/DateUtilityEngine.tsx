@@ -33,6 +33,7 @@ import {
   type DateUtilityMode,
   type PomodoroPhase
 } from './logic/dateUtility';
+import { calculateWeekAndDayInfo, checkLeapYearInfo } from './logic/extras';
 
 interface DateUtilityConfig {
   mode: DateUtilityMode;
@@ -150,6 +151,52 @@ export function DateUtilityEngine({ tool }: DateUtilityEngineProps) {
   );
   const [teamCount, setTeamCount] = useState<number>(2);
   const [teamsResult, setTeamsResult] = useState<string[][]>([]);
+
+  // Timezone Meeting Planner state
+  const [plannerHourUtc, setPlannerHourUtc] = useState<number>(14);
+  const [plannerDate, setPlannerDate] = useState<string>(getTodayIso);
+
+  // Typing Speed Test state
+  const TYPING_PROMPTS = [
+    'The quick brown fox jumps over the lazy dog while developers ship clean software straight from the browser.',
+    'Client side utilities run fast and privately without uploading personal documents or secrets across remote servers.',
+    'Practice builds speed and accuracy because steady rhythm beats rushed typing errors every single time.'
+  ];
+  const [typingPromptIdx, setTypingPromptIdx] = useState<number>(0);
+  const [typingInput, setTypingInput] = useState<string>('');
+  const [typingStartMs, setTypingStartMs] = useState<number | null>(null);
+  const [typingEndMs, setTypingEndMs] = useState<number | null>(null);
+
+  // Week & Day / Leap Year state
+  const [finderDate, setFinderDate] = useState<string>(getTodayIso);
+  const [leapYearInput, setLeapYearInput] = useState<number>(() => new Date().getFullYear());
+
+  // Spin the Wheel state
+  const [wheelEntriesRaw, setWheelEntriesRaw] = useState<string>(
+    'Pizza\nTacos\nSushi\nPasta\nBurger\nSalad'
+  );
+  const [wheelRotation, setWheelRotation] = useState<number>(0);
+  const [wheelWinner, setWheelWinner] = useState<string>('');
+
+  // Local Notes / To-Do state
+  const [localNotes, setLocalNotes] = useState<string>(() => {
+    if (typeof window === 'undefined') return '';
+    try {
+      return window.localStorage.getItem('forgekit_local_notes') ?? '';
+    } catch {
+      return '';
+    }
+  });
+  const [todoDraft, setTodoDraft] = useState<string>('');
+  const [todos, setTodos] = useState<Array<{ id: string; text: string; done: boolean }>>(() => {
+    if (typeof window === 'undefined') return [];
+    try {
+      const raw = window.localStorage.getItem('forgekit_local_todos');
+      return raw ? JSON.parse(raw) : [];
+    } catch {
+      return [];
+    }
+  });
 
   const [copiedId, setCopiedId] = useState<string | null>(null);
 
@@ -283,10 +330,38 @@ export function DateUtilityEngine({ tool }: DateUtilityEngineProps) {
     return calculateAge(birthDate, targetDate);
   }, [mode, birthDate, targetDate]);
 
-  const diffResult = useMemo(() => {
+    const diffResult = useMemo(() => {
     if (mode !== 'date-diff') return null;
     return calculateDateDiff(startDate, endDate, includeEndDate);
   }, [mode, startDate, endDate, includeEndDate]);
+
+  const weekInfo = useMemo(() => {
+    if (mode !== 'week-day-finder') return null;
+    return calculateWeekAndDayInfo(finderDate);
+  }, [mode, finderDate]);
+
+  const leapInfo = useMemo(() => {
+    if (mode !== 'leap-year-checker') return null;
+    return checkLeapYearInfo(leapYearInput);
+  }, [mode, leapYearInput]);
+
+  useEffect(() => {
+    if (mode !== 'local-notes-todo' || typeof window === 'undefined') return;
+    try {
+      window.localStorage.setItem('forgekit_local_notes', localNotes);
+    } catch {
+      // ignore storage quota errors
+    }
+  }, [mode, localNotes]);
+
+  useEffect(() => {
+    if (mode !== 'local-notes-todo' || typeof window === 'undefined') return;
+    try {
+      window.localStorage.setItem('forgekit_local_todos', JSON.stringify(todos));
+    } catch {
+      // ignore storage quota errors
+    }
+  }, [mode, todos]);
 
   const dateMathResult = useMemo(() => {
     if (mode !== 'date-math') return null;
@@ -1279,6 +1354,448 @@ export function DateUtilityEngine({ tool }: DateUtilityEngineProps) {
                 ))}
               </div>
             )}
+          </div>
+        )}
+
+        {/* Timezone Meeting Planner */}
+        {mode === 'timezone-planner' && (
+          <div className="space-y-5">
+            <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 items-center">
+              <label className="glass p-4 space-y-1.5">
+                <span className="text-xs font-semibold uppercase tracking-wider fk-text-muted">
+                  Reference Date
+                </span>
+                <input
+                  type="date"
+                  value={plannerDate}
+                  onChange={(e) => setPlannerDate(e.target.value)}
+                  className="glass-input w-full px-3 py-2 text-sm font-semibold"
+                />
+              </label>
+              <label className="glass p-4 space-y-1.5">
+                <span className="text-xs font-semibold uppercase tracking-wider fk-text-muted">
+                  UTC Hour ({String(Math.floor(plannerHourUtc)).padStart(2, '0')}:
+                  {plannerHourUtc % 1 === 0.5 ? '30' : '00'} UTC)
+                </span>
+                <input
+                  type="range"
+                  min={0}
+                  max={23.5}
+                  step={0.5}
+                  value={plannerHourUtc}
+                  onChange={(e) => setPlannerHourUtc(Number(e.target.value))}
+                  className="w-full"
+                />
+              </label>
+            </div>
+            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3">
+              {DEFAULT_WORLD_CLOCK_CITIES.map((city) => {
+                const wholeH = Math.floor(plannerHourUtc);
+                const mins = plannerHourUtc % 1 === 0.5 ? 30 : 0;
+                const ref = new Date(
+                  `${plannerDate || getTodayIso()}T${String(wholeH).padStart(2, '0')}:${String(mins).padStart(2, '0')}:00Z`
+                );
+                const formatted = Number.isNaN(ref.getTime())
+                  ? { time: '—', date: '—', weekday: '', tzName: '' }
+                  : formatWorldClock(ref, city.timeZone);
+                const localHourStr = new Intl.DateTimeFormat('en-US', {
+                  timeZone: city.timeZone,
+                  hour: 'numeric',
+                  hour12: false
+                }).format(Number.isNaN(ref.getTime()) ? new Date() : ref);
+                const hr = Number(localHourStr);
+                const inWorkHours = hr >= 9 && hr < 18;
+                return (
+                  <div
+                    key={city.timeZone}
+                    className={`glass p-4 space-y-1 ${inWorkHours ? 'fk-active-surface' : ''}`}
+                  >
+                    <div className="flex items-center justify-between gap-2">
+                      <span className="font-display font-bold text-sm fk-text-primary">
+                        {city.label}
+                      </span>
+                      <span className="fk-badge-secondary px-2 py-0.5 text-[10px] font-semibold">
+                        {inWorkHours ? 'Work Hours' : 'Off Hours'}
+                      </span>
+                    </div>
+                    <div className="font-mono text-xl font-bold fk-text-accent">
+                      {formatted.time}
+                    </div>
+                    <div className="text-xs fk-text-muted">
+                      {formatted.weekday}, {formatted.date} · {city.region}
+                    </div>
+                  </div>
+                );
+              })}
+            </div>
+          </div>
+        )}
+
+        {/* Typing Speed Test */}
+        {mode === 'typing-speed-test' && (
+          <div className="space-y-4">
+            {(() => {
+              const target = TYPING_PROMPTS[typingPromptIdx % TYPING_PROMPTS.length];
+              const elapsedSec =
+                typingStartMs !== null
+                  ? Math.max(0.5, ((typingEndMs ?? Date.now()) - typingStartMs) / 1000)
+                  : 0;
+              let correctChars = 0;
+              for (let i = 0; i < typingInput.length; i += 1) {
+                if (typingInput[i] === target[i]) correctChars += 1;
+              }
+              const accuracy =
+                typingInput.length > 0
+                  ? Math.round((correctChars / typingInput.length) * 100)
+                  : 100;
+              const wpm =
+                elapsedSec > 0 ? Math.round(correctChars / 5 / (elapsedSec / 60)) : 0;
+
+              return (
+                <>
+                  <div className="grid grid-cols-3 gap-3">
+                    <div className="glass p-4">
+                      <div className="text-xs font-semibold fk-text-muted">WPM</div>
+                      <div className="font-display text-2xl font-bold fk-text-accent">{wpm}</div>
+                    </div>
+                    <div className="glass p-4">
+                      <div className="text-xs font-semibold fk-text-muted">Accuracy</div>
+                      <div className="font-display text-2xl font-bold fk-text-primary">
+                        {accuracy}%
+                      </div>
+                    </div>
+                    <div className="glass p-4">
+                      <div className="text-xs font-semibold fk-text-muted">Progress</div>
+                      <div className="font-display text-2xl font-bold fk-text-primary">
+                        {Math.min(100, Math.round((typingInput.length / target.length) * 100))}%
+                      </div>
+                    </div>
+                  </div>
+
+                  <div className="glass p-5 font-mono text-sm sm:text-base leading-relaxed select-none">
+                    {Array.from(target).map((ch, idx) => {
+                      const typed = typingInput[idx];
+                      const cls =
+                        typed === undefined
+                          ? 'fk-text-muted'
+                          : typed === ch
+                          ? 'text-emerald-600 dark:text-[#39FF14] font-semibold'
+                          : 'text-rose-500 underline';
+                      return (
+                        <span key={idx} className={cls}>
+                          {ch}
+                        </span>
+                      );
+                    })}
+                  </div>
+
+                  <textarea
+                    rows={3}
+                    value={typingInput}
+                    onChange={(e) => {
+                      const val = e.target.value;
+                      if (typingStartMs === null && val.length > 0) {
+                        setTypingStartMs(Date.now());
+                      }
+                      if (val.length >= target.length && typingEndMs === null) {
+                        setTypingEndMs(Date.now());
+                      }
+                      setTypingInput(val);
+                    }}
+                    placeholder="Start typing the prompt above..."
+                    className="glass-input w-full p-4 font-mono text-sm resize-y"
+                  />
+
+                  <div className="flex flex-wrap gap-2">
+                    <button
+                      type="button"
+                      onClick={() => {
+                        setTypingInput('');
+                        setTypingStartMs(null);
+                        setTypingEndMs(null);
+                      }}
+                      className="fk-btn-primary px-4 py-2 text-xs font-semibold inline-flex items-center gap-1.5"
+                    >
+                      <RotateCcw className="w-3.5 h-3.5" />
+                      <span>Restart Test</span>
+                    </button>
+                    <button
+                      type="button"
+                      onClick={() => {
+                        setTypingPromptIdx((i) => i + 1);
+                        setTypingInput('');
+                        setTypingStartMs(null);
+                        setTypingEndMs(null);
+                      }}
+                      className="glass-pill px-4 py-2 text-xs font-semibold fk-text-primary"
+                    >
+                      Next Paragraph
+                    </button>
+                  </div>
+                </>
+              );
+            })()}
+          </div>
+        )}
+
+        {/* Week Number & Day-of-Week Finder */}
+        {mode === 'week-day-finder' && (
+          <div className="space-y-5">
+            <label className="glass p-4 block max-w-xs space-y-1.5">
+              <span className="text-xs font-semibold uppercase tracking-wider fk-text-muted">
+                Select Date
+              </span>
+              <input
+                type="date"
+                value={finderDate}
+                onChange={(e) => setFinderDate(e.target.value)}
+                className="glass-input w-full px-3.5 py-2.5 text-base font-bold"
+              />
+            </label>
+            {weekInfo?.valid && (
+              <div className="grid grid-cols-2 sm:grid-cols-3 gap-3">
+                {[
+                  { label: 'Day of Week', value: weekInfo.weekday },
+                  { label: 'ISO Week Number', value: `Week ${weekInfo.isoWeek}` },
+                  { label: 'Day of Year', value: `Day ${weekInfo.dayOfYear}` },
+                  { label: 'Days Left in Year', value: weekInfo.daysLeftInYear },
+                  { label: 'Quarter', value: `Q${weekInfo.quarter}` },
+                  {
+                    label: 'Day Type',
+                    value:
+                      weekInfo.weekday === 'Saturday' || weekInfo.weekday === 'Sunday'
+                        ? 'Weekend'
+                        : 'Weekday'
+                  }
+                ].map((stat) => (
+                  <div key={stat.label} className="glass p-4 space-y-1">
+                    <div className="text-xs font-semibold fk-text-muted">{stat.label}</div>
+                    <div className="font-display text-xl font-bold fk-text-primary">
+                      {stat.value}
+                    </div>
+                  </div>
+                ))}
+              </div>
+            )}
+          </div>
+        )}
+
+        {/* Leap Year Checker */}
+        {mode === 'leap-year-checker' && leapInfo && (
+          <div className="space-y-5">
+            <label className="glass p-4 block max-w-xs space-y-1.5">
+              <span className="text-xs font-semibold uppercase tracking-wider fk-text-muted">
+                Enter Year
+              </span>
+              <input
+                type="number"
+                value={leapYearInput}
+                onChange={(e) => setLeapYearInput(Number(e.target.value) || 2024)}
+                className="glass-input w-full px-3.5 py-2.5 text-2xl font-display font-bold"
+              />
+            </label>
+            <div className="grid grid-cols-1 sm:grid-cols-3 gap-3">
+              <div className="glass fk-active-surface p-4 space-y-1">
+                <div className="text-xs font-semibold fk-text-muted">Status</div>
+                <div className="font-display text-2xl font-bold fk-text-accent">
+                  {leapInfo.isLeap ? 'Leap Year' : 'Common Year'}
+                </div>
+              </div>
+              <div className="glass p-4 space-y-1">
+                <div className="text-xs font-semibold fk-text-muted">Days / Feb</div>
+                <div className="font-display text-xl font-bold fk-text-primary">
+                  {leapInfo.daysInYear} days ({leapInfo.isLeap ? 29 : 28} in Feb)
+                </div>
+              </div>
+              <div className="glass p-4 space-y-1">
+                <div className="text-xs font-semibold fk-text-muted">Next Leap Year</div>
+                <div className="font-display text-xl font-bold fk-text-primary">
+                  {leapInfo.nextLeapYear}
+                </div>
+              </div>
+            </div>
+            <div className="glass p-4 text-sm fk-text-secondary">{leapInfo.reason}</div>
+          </div>
+        )}
+
+        {/* Spin the Wheel */}
+        {mode === 'spin-wheel' && (
+          <div className="grid grid-cols-1 lg:grid-cols-12 gap-5 items-center">
+            <div className="lg:col-span-5 space-y-3">
+              <label className="block text-xs font-semibold uppercase tracking-wider fk-text-muted">
+                Wheel Options (one per line)
+              </label>
+              <textarea
+                rows={7}
+                value={wheelEntriesRaw}
+                onChange={(e) => setWheelEntriesRaw(e.target.value)}
+                className="glass-input w-full p-3.5 text-sm resize-y"
+              />
+              <button
+                type="button"
+                onClick={() => {
+                  const items = wheelEntriesRaw
+                    .split(/\r?\n/)
+                    .map((s) => s.trim())
+                    .filter(Boolean);
+                  if (items.length === 0) return;
+                  const winIdx = randomIntInclusive(0, items.length - 1);
+                  const sliceAngle = 360 / items.length;
+                  const extraSpins = 360 * 4 + (360 - winIdx * sliceAngle - sliceAngle / 2);
+                  setWheelRotation((prev) => prev + extraSpins);
+                  setWheelWinner(items[winIdx]);
+                }}
+                className="fk-btn-primary w-full py-2.5 text-sm font-semibold"
+              >
+                Spin the Wheel
+              </button>
+            </div>
+            <div className="lg:col-span-7 glass p-6 flex flex-col items-center justify-center gap-4">
+              {(() => {
+                const items = wheelEntriesRaw
+                  .split(/\r?\n/)
+                  .map((s) => s.trim())
+                  .filter(Boolean);
+                const safeItems = items.length > 0 ? items : ['Option 1', 'Option 2'];
+                const palette = ['#38bdf8', '#a855f7', '#f472b6', '#34d399', '#fbbf24', '#f87171'];
+                const stops = safeItems
+                  .map((_, idx) => {
+                    const a1 = (idx / safeItems.length) * 100;
+                    const a2 = ((idx + 1) / safeItems.length) * 100;
+                    return `${palette[idx % palette.length]} ${a1}% ${a2}%`;
+                  })
+                  .join(', ');
+                return (
+                  <>
+                    <div className="relative flex flex-col items-center">
+                      <div className="text-lg font-bold fk-text-accent mb-1">▼</div>
+                      <div
+                        className="w-56 h-56 sm:w-64 sm:h-64 rounded-full border-4 border-white/30 shadow-2xl transition-transform duration-1000 ease-out"
+                        style={{
+                          background: `conic-gradient(${stops})`,
+                          transform: `rotate(${wheelRotation}deg)`
+                        }}
+                      />
+                    </div>
+                    <div className="glass fk-active-surface px-5 py-2.5 rounded-full font-display font-bold text-base fk-text-accent">
+                      {wheelWinner ? `Winner: ${wheelWinner}` : `${safeItems.length} choices ready`}
+                    </div>
+                  </>
+                );
+              })()}
+            </div>
+          </div>
+        )}
+
+        {/* Local Notes & To-Do List */}
+        {mode === 'local-notes-todo' && (
+          <div className="grid grid-cols-1 lg:grid-cols-2 gap-5">
+            <div className="glass p-5 space-y-3">
+              <div className="flex items-center justify-between">
+                <span className="text-xs font-semibold uppercase tracking-wider fk-text-muted">
+                  Offline Scratchpad (Auto-saved in Browser)
+                </span>
+                <button
+                  type="button"
+                  onClick={() => copyValue(localNotes, 'notes', 'Notes')}
+                  className="glass-pill px-3 py-1 text-xs font-semibold fk-text-primary inline-flex items-center gap-1"
+                >
+                  <Copy className="w-3.5 h-3.5" />
+                  <span>Copy</span>
+                </button>
+              </div>
+              <textarea
+                rows={11}
+                value={localNotes}
+                onChange={(e) => setLocalNotes(e.target.value)}
+                placeholder="Write quick notes, snippets, or meeting reminders..."
+                className="glass-input w-full p-4 text-sm leading-relaxed resize-y"
+              />
+            </div>
+
+            <div className="glass p-5 space-y-4">
+              <div className="flex items-center justify-between">
+                <span className="text-xs font-semibold uppercase tracking-wider fk-text-muted">
+                  Local To-Do Checklist ({todos.filter((t) => !t.done).length} remaining)
+                </span>
+                {todos.some((t) => t.done) && (
+                  <button
+                    type="button"
+                    onClick={() => setTodos((prev) => prev.filter((t) => !t.done))}
+                    className="glass-pill px-3 py-1 text-xs font-semibold fk-text-secondary"
+                  >
+                    Clear Done
+                  </button>
+                )}
+              </div>
+
+              <form
+                onSubmit={(e) => {
+                  e.preventDefault();
+                  const txt = todoDraft.trim();
+                  if (!txt) return;
+                  setTodos((prev) => [
+                    { id: crypto.randomUUID(), text: txt, done: false },
+                    ...prev
+                  ]);
+                  setTodoDraft('');
+                }}
+                className="flex gap-2"
+              >
+                <input
+                  type="text"
+                  value={todoDraft}
+                  onChange={(e) => setTodoDraft(e.target.value)}
+                  placeholder="Add a task..."
+                  className="glass-input flex-1 px-3.5 py-2 text-sm"
+                />
+                <button type="submit" className="fk-btn-primary px-4 py-2 text-xs font-semibold">
+                  Add
+                </button>
+              </form>
+
+              <div className="space-y-2 max-h-72 overflow-y-auto">
+                {todos.length === 0 ? (
+                  <p className="text-xs fk-text-muted py-4 text-center">
+                    No tasks yet. Saved automatically to localStorage.
+                  </p>
+                ) : (
+                  todos.map((item) => (
+                    <div
+                      key={item.id}
+                      className="glass px-3.5 py-2.5 flex items-center justify-between gap-2"
+                    >
+                      <label className="flex items-center gap-2.5 flex-1 cursor-pointer min-w-0">
+                        <input
+                          type="checkbox"
+                          checked={item.done}
+                          onChange={() =>
+                            setTodos((prev) =>
+                              prev.map((t) => (t.id === item.id ? { ...t, done: !t.done } : t))
+                            )
+                          }
+                          className="w-4 h-4 accent-current"
+                        />
+                        <span
+                          className={`text-sm truncate ${
+                            item.done ? 'line-through opacity-55' : 'fk-text-primary'
+                          }`}
+                        >
+                          {item.text}
+                        </span>
+                      </label>
+                      <button
+                        type="button"
+                        onClick={() => setTodos((prev) => prev.filter((t) => t.id !== item.id))}
+                        className="text-xs fk-text-muted hover:text-rose-500 px-1.5"
+                      >
+                        ✕
+                      </button>
+                    </div>
+                  ))
+                )}
+              </div>
+            </div>
           </div>
         )}
       </section>

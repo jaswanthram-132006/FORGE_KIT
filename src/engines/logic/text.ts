@@ -15,7 +15,13 @@ export type TextToolMode =
   | 'whitespace-clean'
   | 'text-repeat'
   | 'invisible-clean'
-  | 'csv-to-markdown';
+  | 'csv-to-markdown'
+  | 'word-frequency'
+  | 'readability-score'
+  | 'fancy-text'
+  | 'markdown-preview'
+  | 'remove-line-breaks'
+  | 'text-to-speech';
 
 export interface TextStats {
   words: number;

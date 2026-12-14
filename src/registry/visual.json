@@ -96,19 +96,19 @@
     }
   },
   {
-    "id": "liquid-glass-generator",
-    "name": "Liquid Glass / Glassmorphism Generator",
-    "slug": "liquid-glass-generator",
+    "id": "glassmorphism-generator",
+    "name": "Glassmorphism Generator",
+    "slug": "glassmorphism-generator",
     "category": "visual",
     "engine": "visual",
-    "description": "Craft frosted Liquid Glass CSS cards with live backdrop blur, saturation, fill opacity, border highlight, and radius controls.",
+    "description": "Craft frosted glassmorphism CSS cards with live backdrop blur, saturation, fill opacity, border highlight, and radius controls.",
     "tags": [
       "glassmorphism",
-      "liquid glass",
       "backdrop-filter",
       "blur",
       "css",
-      "frosted"
+      "frosted",
+      "glass"
     ],
     "aliases": [
       "glass css generator",
@@ -121,8 +121,8 @@
       "mode": "glassmorphism-generator"
     },
     "seo": {
-      "title": "Liquid Glass / Glassmorphism Generator – ForgeKit",
-      "description": "Craft frosted Liquid Glass CSS cards with live backdrop blur, saturation, fill opacity, border highlight, and radius controls."
+      "title": "Glassmorphism Generator – ForgeKit",
+      "description": "Craft frosted glassmorphism CSS cards with live backdrop blur, saturation, fill opacity, border highlight, and radius controls."
     }
   },
   {
@@ -390,6 +390,189 @@
     "seo": {
       "title": "Aspect Ratio Calculator (16:9 / 4:3 / CSS) – ForgeKit",
       "description": "Aspect Ratio Calculator (16:9 / 4:3 / CSS) with real-time preview and one-click CSS export."
+    }
+  },
+  {
+    "id": "color-palette-generator",
+    "name": "Colour Palette Generator",
+    "slug": "color-palette-generator",
+    "category": "visual",
+    "engine": "visual",
+    "description": "Generate harmonious Complementary, Analogous, Triadic, Tetradic, and Monochromatic palettes.",
+    "tags": [
+      "color palette",
+      "harmony",
+      "scheme",
+      "design"
+    ],
+    "aliases": [
+      "color scheme generator"
+    ],
+    "icon": "Palette",
+    "popular": true,
+    "config": {
+      "mode": "palette-generator",
+      "defaultHex": "#38bdf8"
+    },
+    "seo": {
+      "title": "Colour Palette Generator – ForgeKit",
+      "description": "Generate harmonious Complementary, Analogous, Triadic, Tetradic, and Monochromatic palettes. 100% private and free offline browser utility."
+    }
+  },
+  {
+    "id": "palette-from-image",
+    "name": "Colour Palette from Image",
+    "slug": "palette-from-image",
+    "category": "visual",
+    "engine": "visual",
+    "description": "Extract dominant colour swatches from any uploaded photo locally using an HTML5 Canvas.",
+    "tags": [
+      "image palette",
+      "eyedropper",
+      "dominant colors",
+      "photo"
+    ],
+    "aliases": [
+      "extract colors from image"
+    ],
+    "icon": "Image",
+    "config": {
+      "mode": "image-palette"
+    },
+    "seo": {
+      "title": "Colour Palette from Image – ForgeKit",
+      "description": "Extract dominant colour swatches from any uploaded photo locally using an HTML5 Canvas. 100% private and free offline browser utility."
+    }
+  },
+  {
+    "id": "css-grid-flexbox-generator",
+    "name": "CSS Grid & Flexbox Generator",
+    "slug": "css-grid-flexbox-generator",
+    "category": "visual",
+    "engine": "visual",
+    "description": "Interactively configure CSS Grid columns or Flexbox alignment with live preview and copyable CSS.",
+    "tags": [
+      "css grid",
+      "flexbox",
+      "layout",
+      "css generator"
+    ],
+    "aliases": [
+      "flexbox generator",
+      "grid layout"
+    ],
+    "icon": "LayoutGrid",
+    "config": {
+      "mode": "grid-flex-generator"
+    },
+    "seo": {
+      "title": "CSS Grid & Flexbox Generator – ForgeKit",
+      "description": "Interactively configure CSS Grid columns or Flexbox alignment with live preview and copyable CSS. 100% private and free offline browser utility."
+    }
+  },
+  {
+    "id": "css-clip-path-animation-generator",
+    "name": "Clip-Path & Keyframe Generator",
+    "slug": "css-clip-path-animation-generator",
+    "category": "visual",
+    "engine": "visual",
+    "description": "Pick polygon clip-path shapes and @keyframes motion presets with instant CSS export.",
+    "tags": [
+      "clip-path",
+      "keyframes",
+      "animation",
+      "css"
+    ],
+    "aliases": [
+      "css animation generator"
+    ],
+    "icon": "Sparkles",
+    "config": {
+      "mode": "clip-animation-generator"
+    },
+    "seo": {
+      "title": "Clip-Path & Keyframe Generator – ForgeKit",
+      "description": "Pick polygon clip-path shapes and @keyframes motion presets with instant CSS export. 100% private and free offline browser utility."
+    }
+  },
+  {
+    "id": "svg-blob-wave-generator",
+    "name": "SVG Blob & Wave Generator",
+    "slug": "svg-blob-wave-generator",
+    "category": "visual",
+    "engine": "visual",
+    "description": "Create organic SVG blobs and layered section waves with randomization and one-click SVG download.",
+    "tags": [
+      "svg",
+      "blob",
+      "wave",
+      "background",
+      "vector"
+    ],
+    "aliases": [
+      "blob maker",
+      "svg wave"
+    ],
+    "icon": "Sparkles",
+    "config": {
+      "mode": "svg-blob-wave",
+      "defaultHex": "#38bdf8"
+    },
+    "seo": {
+      "title": "SVG Blob & Wave Generator – ForgeKit",
+      "description": "Create organic SVG blobs and layered section waves with randomization and one-click SVG download. 100% private and free offline browser utility."
+    }
+  },
+  {
+    "id": "tailwind-color-shades",
+    "name": "Tailwind Colour Shade Generator",
+    "slug": "tailwind-color-shades",
+    "category": "visual",
+    "engine": "visual",
+    "description": "Generate a full 50–950 Tailwind CSS tint and shade scale from any brand HEX colour.",
+    "tags": [
+      "tailwind",
+      "shades",
+      "color scale",
+      "50-950"
+    ],
+    "aliases": [
+      "tailwind palette"
+    ],
+    "icon": "Palette",
+    "config": {
+      "mode": "tailwind-shades",
+      "defaultHex": "#38bdf8"
+    },
+    "seo": {
+      "title": "Tailwind Colour Shade Generator – ForgeKit",
+      "description": "Generate a full 50–950 Tailwind CSS tint and shade scale from any brand HEX colour. 100% private and free offline browser utility."
+    }
+  },
+  {
+    "id": "color-blindness-simulator",
+    "name": "Colour-Blindness Simulator",
+    "slug": "color-blindness-simulator",
+    "category": "visual",
+    "engine": "visual",
+    "description": "Preview how colours appear under Protanopia, Deuteranopia, Tritanopia, and Achromatopsia.",
+    "tags": [
+      "accessibility",
+      "color blindness",
+      "a11y",
+      "simulation"
+    ],
+    "aliases": [
+      "colorblind test"
+    ],
+    "icon": "Eye",
+    "config": {
+      "mode": "color-blindness-sim",
+      "defaultHex": "#f472b6"
+    },
+    "seo": {
+      "title": "Colour-Blindness Simulator – ForgeKit",
+      "description": "Preview how colours appear under Protanopia, Deuteranopia, Tritanopia, and Achromatopsia. 100% private and free offline browser utility."
     }
   }
 ]

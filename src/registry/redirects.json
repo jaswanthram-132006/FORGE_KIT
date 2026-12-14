@@ -4,9 +4,9 @@
   "amber-color-converter": "color-converter",
   "rose-color-converter": "color-converter",
   "oklch-color-picker": "color-converter",
-  "light-glass-card-generator": "liquid-glass-generator",
-  "dark-glass-card-generator": "liquid-glass-generator",
-  "frosted-navbar-glass-maker": "liquid-glass-generator",
+  "light-glass-card-generator": "glassmorphism-generator",
+  "dark-glass-card-generator": "glassmorphism-generator",
+  "frosted-navbar-glass-maker": "glassmorphism-generator",
   "wcag-aa-contrast-checker": "wcag-color-contrast-checker",
   "wcag-aaa-contrast-checker": "wcag-color-contrast-checker",
   "light-mode-contrast-checker": "wcag-color-contrast-checker",
@@ -158,5 +158,6 @@
   "extract-pdf-pages": "pdf-splitter",
   "pdf-first-pages-extractor": "pdf-splitter",
   "mean-average-calculator": "statistics-calculator",
-  "random-number-generator": "randomizer"
+  "random-number-generator": "randomizer",
+  "liquid-glass-generator": "glassmorphism-generator"
 }

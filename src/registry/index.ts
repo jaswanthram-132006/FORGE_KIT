@@ -58,7 +58,7 @@ export const CATEGORIES: CategoryMeta[] = [
     id: 'visual',
     name: 'Visual & CSS',
     shortName: 'Visual',
-    description: 'Color palettes, liquid glass CSS, gradients, shadows, and SVG tools.',
+    description: 'Color palettes, frosted glassmorphism CSS, gradients, shadows, and SVG tools.',
     icon: 'Palette',
     accentFrom: '#c084fc',
     accentTo: '#f472b6'

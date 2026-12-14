@@ -7,7 +7,13 @@ export type DateUtilityMode =
   | 'countdown'
   | 'stopwatch'
   | 'password-generator'
-  | 'randomizer';
+  | 'randomizer'
+  | 'timezone-planner'
+  | 'typing-speed-test'
+  | 'week-day-finder'
+  | 'leap-year-checker'
+  | 'spin-wheel'
+  | 'local-notes-todo';
 
 export interface WorldClockCity {
   label: string;

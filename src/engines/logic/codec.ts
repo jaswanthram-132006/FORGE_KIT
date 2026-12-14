@@ -15,7 +15,21 @@ export type CodecToolMode =
   | 'cron-explainer'
   | 'http-status'
   | 'mime-types'
-  | 'semver-compare';
+  | 'semver-compare'
+  | 'md5-hash'
+  | 'hmac-generator'
+  | 'aes-encrypt-decrypt'
+  | 'json-yaml'
+  | 'xml-json'
+  | 'json-to-ts'
+  | 'jsonpath-tester'
+  | 'code-formatter-minifier'
+  | 'sql-formatter'
+  | 'curl-to-code'
+  | 'user-agent-parser'
+  | 'fake-data-generator'
+  | 'ip-cidr-calculator'
+  | 'ascii-unicode-table';
 
 export interface JsonFormatResult {
   valid: boolean;

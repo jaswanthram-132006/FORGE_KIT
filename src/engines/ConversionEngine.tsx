@@ -19,6 +19,14 @@ import {
   formatNumericValue,
   type ConversionConfig
 } from './math/conversion';
+import {
+  applyCaesarCipher,
+  binaryOrHexToText,
+  decodeMorse,
+  encodeMorse,
+  numberToWordsSystems,
+  textToEncodingDetails
+} from './logic/extras';
 
 interface ConversionEngineProps {
   tool: ToolDefinition;
@@ -27,6 +35,14 @@ interface ConversionEngineProps {
 const PRECISION_OPTIONS = [0, 2, 4, 6, 8, 10] as const;
 
 export function ConversionEngine({ tool }: ConversionEngineProps) {
+  const rawConfig = (tool.config ?? {}) as Record<string, unknown>;
+  const extraMode = typeof rawConfig.mode === 'string' ? rawConfig.mode : '';
+  const isExtraTextConverter =
+    extraMode === 'number-to-words' ||
+    extraMode === 'text-binary-hex' ||
+    extraMode === 'morse-code' ||
+    extraMode === 'caesar-cipher';
+
   const config = tool.config as unknown as ConversionConfig;
   const units = config.units ?? [];
   const mode = config.mode ?? 'linear';
@@ -63,6 +79,12 @@ export function ConversionEngine({ tool }: ConversionEngineProps) {
   const [swapping, setSwapping] = useState(false);
   const [tableOpen, setTableOpen] = useState(true);
   const [copiedId, setCopiedId] = useState<string | null>(null);
+  const [textDir, setTextDir] = useState<'encode' | 'decode'>('encode');
+  const [binaryRadix, setBinaryRadix] = useState<2 | 16>(2);
+  const [caesarShift, setCaesarShift] = useState<number>(
+    typeof rawConfig.defaultShift === 'number' ? rawConfig.defaultShift : 13
+  );
+  const [showAllShifts, setShowAllShifts] = useState(false);
 
   // Reset state if user navigates to a different converter tool
   useEffect(() => {
@@ -71,12 +93,27 @@ export function ConversionEngine({ tool }: ConversionEngineProps) {
     const paramTo = searchParams.get('to');
     const paramP = searchParams.get('p');
 
-    setInputValue(paramVal !== null ? paramVal : defaultValue);
+    setInputValue(
+      paramVal !== null
+        ? paramVal
+        : isExtraTextConverter
+        ? String(
+            rawConfig.defaultValue ??
+              (extraMode === 'number-to-words'
+                ? '1254321'
+                : extraMode === 'morse-code'
+                ? 'HELLO FORGEKIT'
+                : 'ForgeKit')
+          )
+        : defaultValue
+    );
     setFromId(paramFrom && units.some((u) => u.id === paramFrom) ? paramFrom : defaultFrom);
     setToId(paramTo && units.some((u) => u.id === paramTo) ? paramTo : defaultTo);
     setPrecision(
       paramP !== null && Number.isInteger(Number(paramP)) ? Number(paramP) : defaultPrecision
     );
+    setTextDir('encode');
+    setCaesarShift(typeof rawConfig.defaultShift === 'number' ? rawConfig.defaultShift : 13);
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [tool.id]);
 
@@ -151,9 +188,11 @@ export function ConversionEngine({ tool }: ConversionEngineProps) {
   const handleShareUrl = async () => {
     const nextParams = new URLSearchParams();
     nextParams.set('v', inputValue);
-    nextParams.set('from', fromId);
-    nextParams.set('to', toId);
-    nextParams.set('p', String(precision));
+    if (!isExtraTextConverter) {
+      nextParams.set('from', fromId);
+      nextParams.set('to', toId);
+      nextParams.set('p', String(precision));
+    }
     setSearchParams(nextParams, { replace: true });
 
     const url = `${window.location.origin}${window.location.pathname}?${nextParams.toString()}`;
@@ -164,6 +203,337 @@ export function ConversionEngine({ tool }: ConversionEngineProps) {
       showToast('URL updated in address bar', 'info');
     }
   };
+
+  if (isExtraTextConverter) {
+    const wordsResult =
+      extraMode === 'number-to-words' ? numberToWordsSystems(inputValue) : null;
+    const encodingResult =
+      extraMode === 'text-binary-hex' ? textToEncodingDetails(inputValue) : null;
+    const decodedFromBinHex =
+      extraMode === 'text-binary-hex' && textDir === 'decode'
+        ? binaryOrHexToText(inputValue, binaryRadix)
+        : '';
+    const morseOutput =
+      extraMode === 'morse-code'
+        ? textDir === 'encode'
+          ? encodeMorse(inputValue)
+          : decodeMorse(inputValue)
+        : '';
+    const caesarOutput =
+      extraMode === 'caesar-cipher'
+        ? applyCaesarCipher(inputValue, textDir === 'encode' ? caesarShift : -caesarShift)
+        : '';
+
+    return (
+      <div className="space-y-5">
+        <section aria-label={`${tool.name} workspace`} className="glass p-5 sm:p-7 space-y-5">
+          <div className="flex flex-wrap items-center justify-between gap-3">
+            <span className="glass-pill fk-active-surface px-3 py-1 text-xs font-semibold uppercase">
+              {extraMode.replace(/-/g, ' ')}
+            </span>
+
+            <div className="flex flex-wrap items-center gap-2">
+              <button
+                type="button"
+                onClick={() => {
+                  const def = String(
+                    rawConfig.defaultValue ??
+                      (extraMode === 'number-to-words'
+                        ? '1254321'
+                        : extraMode === 'morse-code'
+                        ? 'HELLO FORGEKIT'
+                        : 'ForgeKit')
+                  );
+                  setInputValue(def);
+                  setTextDir('encode');
+                  setCaesarShift(
+                    typeof rawConfig.defaultShift === 'number' ? rawConfig.defaultShift : 13
+                  );
+                  setSearchParams({}, { replace: true });
+                  showToast('Reset converter', 'info');
+                }}
+                className="glass-pill px-3 py-1.5 inline-flex items-center gap-1.5 text-xs font-medium fk-text-primary min-h-[36px]"
+              >
+                <RotateCcw className="w-3.5 h-3.5" />
+                <span>Reset</span>
+              </button>
+
+              <button
+                type="button"
+                onClick={handleShareUrl}
+                className="glass-pill px-3 py-1.5 inline-flex items-center gap-1.5 text-xs font-semibold fk-text-accent min-h-[36px]"
+              >
+                <Share2 className="w-3.5 h-3.5 fk-icon-accent" />
+                <span>Share URL</span>
+              </button>
+            </div>
+          </div>
+
+          {extraMode !== 'number-to-words' && (
+            <div className="flex flex-wrap items-center gap-3">
+              <div className="glass-pill p-1 inline-flex items-center gap-1">
+                {(['encode', 'decode'] as const).map((dir) => (
+                  <button
+                    key={dir}
+                    type="button"
+                    onClick={() => setTextDir(dir)}
+                    className={`px-3.5 py-1.5 rounded-full text-xs font-semibold capitalize border transition-colors ${
+                      textDir === dir
+                        ? 'fk-active-surface'
+                        : 'border-transparent fk-text-secondary'
+                    }`}
+                  >
+                    {extraMode === 'morse-code'
+                      ? dir === 'encode'
+                        ? 'Text → Morse'
+                        : 'Morse → Text'
+                      : extraMode === 'text-binary-hex'
+                      ? dir === 'encode'
+                        ? 'Text → Binary / Hex'
+                        : 'Binary / Hex → Text'
+                      : dir === 'encode'
+                      ? 'Encrypt'
+                      : 'Decrypt'}
+                  </button>
+                ))}
+              </div>
+
+              {extraMode === 'text-binary-hex' && textDir === 'decode' && (
+                <div className="glass-pill p-1 inline-flex items-center gap-1">
+                  {([
+                    { r: 2 as const, label: 'Binary' },
+                    { r: 16 as const, label: 'Hexadecimal' }
+                  ]).map((opt) => (
+                    <button
+                      key={opt.r}
+                      type="button"
+                      onClick={() => setBinaryRadix(opt.r)}
+                      className={`px-3 py-1 rounded-full text-xs font-semibold border transition-colors ${
+                        binaryRadix === opt.r
+                          ? 'fk-active-surface'
+                          : 'border-transparent fk-text-secondary'
+                      }`}
+                    >
+                      {opt.label}
+                    </button>
+                  ))}
+                </div>
+              )}
+
+              {extraMode === 'caesar-cipher' && (
+                <label className="glass-pill px-3.5 py-1.5 inline-flex items-center gap-2 text-xs font-semibold fk-text-primary">
+                  <span>Shift: {caesarShift}</span>
+                  <input
+                    type="range"
+                    min={0}
+                    max={25}
+                    value={caesarShift}
+                    onChange={(e) => setCaesarShift(Number(e.target.value))}
+                    className="w-24 accent-current"
+                  />
+                </label>
+              )}
+            </div>
+          )}
+
+          <div>
+            <label
+              htmlFor="fk-extra-conv-input"
+              className="block text-xs font-semibold uppercase tracking-wider fk-text-muted mb-2"
+            >
+              {extraMode === 'number-to-words' ? 'Enter Number' : 'Input'}
+            </label>
+            {extraMode === 'number-to-words' ? (
+              <input
+                id="fk-extra-conv-input"
+                type="text"
+                inputMode="decimal"
+                value={inputValue}
+                onChange={(e) => setInputValue(e.target.value)}
+                placeholder="e.g. 1254321.50"
+                className="glass-input w-full px-4 py-3 text-xl sm:text-2xl font-display font-bold"
+              />
+            ) : (
+              <textarea
+                id="fk-extra-conv-input"
+                rows={4}
+                value={inputValue}
+                onChange={(e) => setInputValue(e.target.value)}
+                placeholder="Type or paste content..."
+                className="glass-input w-full px-4 py-3 text-sm sm:text-base font-mono resize-y"
+              />
+            )}
+          </div>
+
+          {extraMode === 'number-to-words' && wordsResult && (
+            <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+              {([
+                { id: 'indian', label: 'Indian Numbering System (Lakh / Crore)', text: wordsResult.indian },
+                { id: 'intl', label: 'International System (Million / Billion)', text: wordsResult.international }
+              ]).map((card) => (
+                <div key={card.id} className="glass p-4 sm:p-5 space-y-3 min-w-0">
+                  <div className="flex items-center justify-between gap-2">
+                    <span className="text-xs font-semibold uppercase tracking-wider fk-text-muted">
+                      {card.label}
+                    </span>
+                    <button
+                      type="button"
+                      disabled={!wordsResult.valid}
+                      onClick={() => handleCopyValue(card.text, card.id, card.id)}
+                      className="fk-btn-primary px-3 py-1 inline-flex items-center gap-1.5 text-xs disabled:opacity-40"
+                    >
+                      {copiedId === card.id ? <Check className="w-3.5 h-3.5" /> : <Copy className="w-3.5 h-3.5" />}
+                      <span>{copiedId === card.id ? 'Copied' : 'Copy'}</span>
+                    </button>
+                  </div>
+                  <p className="font-display font-semibold text-base sm:text-lg fk-text-primary leading-relaxed break-words">
+                    {wordsResult.valid ? card.text : 'Enter a valid number up to 15 digits'}
+                  </p>
+                </div>
+              ))}
+            </div>
+          )}
+
+          {extraMode === 'text-binary-hex' && (
+            textDir === 'encode' && encodingResult ? (
+              <div className="grid grid-cols-1 md:grid-cols-2 gap-3.5">
+                {([
+                  { id: 'bin', label: 'Binary (8-bit UTF-8)', value: encodingResult.binary },
+                  { id: 'hex', label: 'Hexadecimal', value: encodingResult.hex },
+                  { id: 'dec', label: 'Decimal Byte Codes', value: encodingResult.asciiDecimals },
+                  {
+                    id: 'oct',
+                    label: 'Octal',
+                    value: Array.from(new TextEncoder().encode(inputValue))
+                      .map((b) => b.toString(8).padStart(3, '0'))
+                      .join(' ')
+                  }
+                ]).map((item) => (
+                  <div key={item.id} className="glass p-4 space-y-2 min-w-0">
+                    <div className="flex items-center justify-between gap-2">
+                      <span className="text-xs font-semibold uppercase tracking-wider fk-text-muted">
+                        {item.label}
+                      </span>
+                      <button
+                        type="button"
+                        disabled={!item.value}
+                        onClick={() => handleCopyValue(item.value, item.label, item.id)}
+                        className="glass-pill px-2.5 py-1 text-xs font-semibold fk-text-primary inline-flex items-center gap-1"
+                      >
+                        {copiedId === item.id ? <Check className="w-3 h-3 fk-icon-accent" /> : <Copy className="w-3 h-3" />}
+                        <span>Copy</span>
+                      </button>
+                    </div>
+                    <pre className="glass-input p-3 text-xs sm:text-sm font-mono whitespace-pre-wrap break-all max-h-40 overflow-y-auto">
+                      {item.value || '—'}
+                    </pre>
+                  </div>
+                ))}
+              </div>
+            ) : (
+              <div className="glass p-4 space-y-2">
+                <div className="flex items-center justify-between gap-2">
+                  <span className="text-xs font-semibold uppercase tracking-wider fk-text-muted">
+                    Decoded UTF-8 Text
+                  </span>
+                  <button
+                    type="button"
+                    disabled={!decodedFromBinHex}
+                    onClick={() => handleCopyValue(decodedFromBinHex, 'Decoded text', 'bin-dec')}
+                    className="fk-btn-primary px-3 py-1 text-xs inline-flex items-center gap-1.5"
+                  >
+                    <Copy className="w-3.5 h-3.5" />
+                    <span>Copy</span>
+                  </button>
+                </div>
+                <pre className="glass-input p-3 text-sm font-mono whitespace-pre-wrap break-words min-h-[72px]">
+                  {decodedFromBinHex || 'Enter space-separated binary or hex bytes...'}
+                </pre>
+              </div>
+            )
+          )}
+
+          {(extraMode === 'morse-code' || extraMode === 'caesar-cipher') && (
+            <div className="space-y-4">
+              <div className="glass p-4 sm:p-5 space-y-2.5">
+                <div className="flex items-center justify-between gap-2">
+                  <span className="text-xs font-semibold uppercase tracking-wider fk-text-muted">
+                    {extraMode === 'morse-code'
+                      ? textDir === 'encode'
+                        ? 'Morse Code Output'
+                        : 'Decoded Text'
+                      : `Caesar Output (ROT${caesarShift})`}
+                  </span>
+                  <div className="flex items-center gap-2">
+                    <button
+                      type="button"
+                      onClick={() => {
+                        const out = extraMode === 'morse-code' ? morseOutput : caesarOutput;
+                        setInputValue(out);
+                        setTextDir((d) => (d === 'encode' ? 'decode' : 'encode'));
+                      }}
+                      className="glass-pill px-3 py-1 text-xs font-semibold fk-text-primary inline-flex items-center gap-1"
+                    >
+                      <ArrowLeftRight className="w-3.5 h-3.5 fk-icon-accent" />
+                      <span>Swap</span>
+                    </button>
+                    <button
+                      type="button"
+                      onClick={() =>
+                        handleCopyValue(
+                          extraMode === 'morse-code' ? morseOutput : caesarOutput,
+                          'output',
+                          'extra-out'
+                        )
+                      }
+                      className="fk-btn-primary px-3.5 py-1 text-xs inline-flex items-center gap-1.5"
+                    >
+                      {copiedId === 'extra-out' ? <Check className="w-3.5 h-3.5" /> : <Copy className="w-3.5 h-3.5" />}
+                      <span>Copy</span>
+                    </button>
+                  </div>
+                </div>
+                <pre className="glass-input p-4 text-sm sm:text-base font-mono whitespace-pre-wrap break-words min-h-[84px]">
+                  {(extraMode === 'morse-code' ? morseOutput : caesarOutput) || '—'}
+                </pre>
+              </div>
+
+              {extraMode === 'caesar-cipher' && (
+                <div>
+                  <button
+                    type="button"
+                    onClick={() => setShowAllShifts((prev) => !prev)}
+                    className="glass-pill px-3.5 py-1.5 text-xs font-semibold fk-text-primary inline-flex items-center gap-1.5"
+                  >
+                    {showAllShifts ? <ChevronUp className="w-3.5 h-3.5" /> : <ChevronDown className="w-3.5 h-3.5" />}
+                    <span>{showAllShifts ? 'Hide' : 'Show'} All 25 Shift Combinations</span>
+                  </button>
+                  {showAllShifts && (
+                    <div className="mt-3 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-2">
+                      {Array.from({ length: 25 }, (_, i) => i + 1).map((shift) => {
+                        const shifted = applyCaesarCipher(inputValue, shift);
+                        return (
+                          <button
+                            key={shift}
+                            type="button"
+                            onClick={() => handleCopyValue(shifted, `ROT${shift}`, `rot-${shift}`)}
+                            className="glass-interactive text-left px-3 py-2 rounded-xl flex items-center justify-between gap-2 text-xs font-mono"
+                          >
+                            <span className="fk-text-accent font-bold shrink-0">+{shift}</span>
+                            <span className="truncate fk-text-primary flex-1">{shifted}</span>
+                          </button>
+                        );
+                      })}
+                    </div>
+                  )}
+                </div>
+              )}
+            </div>
+          )}
+        </section>
+      </div>
+    );
+  }
 
   return (
     <div className="space-y-5">

@@ -18,6 +18,7 @@ export const VALID_ENGINES = [
   'date-utility',
   'canvas-pdf',
   'visual',
+  'sci-cs',
   'placeholder'
 ] as const;
 
@@ -29,12 +30,15 @@ export interface ToolSeo {
 }
 
 export type ToolDisclaimerType =
-  | 'investment'
-  | 'loan'
+  | 'finance'
   | 'health'
-  | 'stock'
-  | 'hardware'
-  | 'security';
+  | 'university'
+  | 'land'
+  | 'holidays'
+  | 'sizing'
+  | 'verify'
+  | 'sha1'
+  | 'rng';
 
 export interface ToolDefinition {
   id: string;
@@ -48,6 +52,7 @@ export interface ToolDefinition {
   icon: string;
   popular?: boolean;
   disclaimer?: ToolDisclaimerType;
+  privacyBadge?: boolean;
   config: Record<string, unknown>;
   seo: ToolSeo;
 }

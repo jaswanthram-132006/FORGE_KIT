@@ -14,22 +14,24 @@ const rawBaseUrl =
     : 'https://forgekit.vercel.app');
 const baseUrl = rawBaseUrl.replace(/\/+$/, '');
 
-const categoryFiles = [
-  'converters.json',
-  'calculators.json',
-  'text.json',
-  'developer.json',
-  'image-pdf.json',
-  'visual.json',
-  'date-everyday.json'
+const CATEGORY_META = [
+  { file: 'converters.json', id: 'converters', title: 'Converters', subtitle: 'Unit & Data Converters' },
+  { file: 'calculators.json', id: 'calculators', title: 'Calculators', subtitle: 'Math, CS & Finance Calculators' },
+  { file: 'text.json', id: 'text', title: 'Text', subtitle: 'Text & Writing' },
+  { file: 'developer.json', id: 'developer', title: 'Developer', subtitle: 'Developer Utilities' },
+  { file: 'image-pdf.json', id: 'image-pdf', title: 'Image & PDF', subtitle: 'Image & PDF' },
+  { file: 'visual.json', id: 'visual', title: 'Visual', subtitle: 'Visual & CSS' },
+  { file: 'date-everyday.json', id: 'date-everyday', title: 'Date & Everyday', subtitle: 'Date & Everyday' }
 ];
 
-const categoryIds = categoryFiles.map((f) => f.replace(/\.json$/, ''));
+const categoryIds = CATEGORY_META.map((c) => c.id);
 const toolSlugs = [];
+const categoryData = [];
 
-for (const file of categoryFiles) {
-  const fullPath = path.join(registryDir, file);
+for (const meta of CATEGORY_META) {
+  const fullPath = path.join(registryDir, meta.file);
   const items = JSON.parse(fs.readFileSync(fullPath, 'utf8'));
+  categoryData.push({ ...meta, items });
   for (const tool of items) {
     if (tool && typeof tool.slug === 'string') {
       toolSlugs.push(tool.slug);
@@ -37,6 +39,7 @@ for (const file of categoryFiles) {
   }
 }
 
+const totalTools = toolSlugs.length;
 const today = new Date().toISOString().slice(0, 10);
 
 function escapeXml(str) {
@@ -59,6 +62,7 @@ function urlEntry(route, priority, changefreq) {
   ].join('\n');
 }
 
+// 1. Generate public/sitemap.xml
 const entries = [
   urlEntry('/', '1.0', 'weekly'),
   ...categoryIds.map((id) => urlEntry(`/category/${id}`, '0.8', 'weekly')),
@@ -75,6 +79,52 @@ const xml = [
 
 fs.mkdirSync(publicDir, { recursive: true });
 fs.writeFileSync(path.join(publicDir, 'sitemap.xml'), xml, 'utf8');
+
+// 2. Sync live tool count into index.html
+const indexHtmlPath = path.join(rootDir, 'index.html');
+if (fs.existsSync(indexHtmlPath)) {
+  let indexHtml = fs.readFileSync(indexHtmlPath, 'utf8');
+  indexHtml = indexHtml.replace(
+    /<title>.*?<\/title>/,
+    `<title>ForgeKit — ${totalTools} Free Browser Utility Tools</title>`
+  );
+  indexHtml = indexHtml.replace(
+    /(<meta\s+name="description"\s+content=")[^"]*("\s*\/>)/,
+    `$1${totalTools} free client-side utility tools that run 100% in your browser. Fast, private, offline-ready, with no backend.$2`
+  );
+  fs.writeFileSync(indexHtmlPath, indexHtml, 'utf8');
+}
+
+// 3. Regenerate ALL_TOOLS.md automatically
+const mdLines = [
+  `# ForgeKit — Complete Tool Directory (${totalTools} Tools)`,
+  '',
+  `All ${totalTools} utilities run 100% client-side in your browser with zero backend calls and full offline PWA support.`,
+  '',
+  '## Categories Overview',
+  '',
+  '| # | Category | Registry | Tools |',
+  '| ---: | --- | --- | ---: |'
+];
+
+categoryData.forEach((cat, idx) => {
+  const anchor = `${cat.id}-${cat.items.length}`;
+  mdLines.push(
+    `| ${idx + 1} | [${cat.title}](#${anchor}) (${cat.subtitle}) | \`src/registry/${cat.file}\` | ${cat.items.length} |`
+  );
+});
+mdLines.push(`| | **Total** | | **${totalTools}** |`, '');
+
+for (const cat of categoryData) {
+  mdLines.push(`## ${cat.title} (${cat.items.length})`, '');
+  cat.items.forEach((tool, idx) => {
+    mdLines.push(`${idx + 1}. **${tool.name}** — ${tool.description}`);
+  });
+  mdLines.push('');
+}
+
+fs.writeFileSync(path.join(rootDir, 'ALL_TOOLS.md'), `${mdLines.join('\n')}`, 'utf8');
+
 console.log(
-  `Generated public/sitemap.xml with ${entries.length} URLs (1 home + ${categoryIds.length} categories + ${toolSlugs.length} tools)`
+  `Synced live count (${totalTools} tools) to sitemap.xml (${entries.length} URLs), index.html, and ALL_TOOLS.md`
 );

@@ -5,6 +5,7 @@ import { useToolPreferences } from '@/hooks/useToolPreferences';
 import { getRedirectTargetSlug } from '@/registry';
 import type { ToolDefinition } from '@/types/tool';
 import { CommandPaletteProvider } from '@/context/CommandPaletteContext';
+import { AppDownloadProvider } from '@/context/AppDownloadContext';
 import { ToastProvider, useToast } from '@/components/Toast';
 import { AppLayout } from '@/components/AppLayout';
 import { HomePage } from '@/pages/HomePage';
@@ -109,7 +110,9 @@ export function App() {
     <BrowserRouter>
       <ToastProvider>
         <CommandPaletteProvider>
-          <AppRoutes />
+          <AppDownloadProvider>
+            <AppRoutes />
+          </AppDownloadProvider>
         </CommandPaletteProvider>
       </ToastProvider>
     </BrowserRouter>

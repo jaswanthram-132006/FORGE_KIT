@@ -8,6 +8,7 @@ const CodecEngine = lazy(() => import('@/engines/CodecEngine'));
 const DateUtilityEngine = lazy(() => import('@/engines/DateUtilityEngine'));
 const CanvasPdfEngine = lazy(() => import('@/engines/CanvasPdfEngine'));
 const VisualEngine = lazy(() => import('@/engines/VisualEngine'));
+const SciCsEngine = lazy(() => import('@/engines/SciCsEngine'));
 
 interface EngineMountProps {
   tool: ToolDefinition;
@@ -77,6 +78,12 @@ export function EngineMount({ tool }: EngineMountProps) {
       return (
         <Suspense fallback={<EngineSkeleton />}>
           <VisualEngine tool={tool} />
+        </Suspense>
+      );
+    case 'sci-cs':
+      return (
+        <Suspense fallback={<EngineSkeleton />}>
+          <SciCsEngine tool={tool} />
         </Suspense>
       );
     default:

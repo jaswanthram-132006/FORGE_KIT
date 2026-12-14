@@ -1,14 +1,16 @@
-import { useEffect, useMemo, useState } from 'react';
+import { useEffect, useMemo, useRef, useState } from 'react';
 import { useSearchParams } from 'react-router-dom';
 import {
   ArrowLeftRight,
   Check,
   Copy,
+  Download,
   Palette,
   Plus,
   RotateCcw,
   Share2,
   Trash2,
+  Upload,
   XCircle
 } from 'lucide-react';
 import type { ToolDefinition } from '@/types/tool';
@@ -35,6 +37,16 @@ import {
   rgbToOklch,
   type GradientStop
 } from './logic/visual';
+import {
+  extractDominantColorsFromRgba,
+  generateColorPalette,
+  generateSvgBlobPath,
+  generateSvgWavePath,
+  generateTailwindScale,
+  simulateColorBlindnessHex,
+  type ColorBlindType,
+  type PaletteScheme
+} from './logic/extras';
 
 export type VisualToolMode =
   | 'color-converter'
@@ -46,7 +58,14 @@ export type VisualToolMode =
   | 'clamp-generator'
   | 'text-shadow-generator'
   | 'css-filter-generator'
-  | 'aspect-ratio-calculator';
+  | 'aspect-ratio-calculator'
+  | 'palette-generator'
+  | 'image-palette'
+  | 'grid-flex-generator'
+  | 'clip-animation-generator'
+  | 'svg-blob-wave'
+  | 'tailwind-shades'
+  | 'color-blindness-sim';
 
 interface VisualEngineConfig {
   mode: VisualToolMode;
@@ -132,6 +151,38 @@ export function VisualEngine({ tool }: VisualEngineProps) {
   const [arWidth, setArWidth] = useState<number>(1920);
   const [arHeight, setArHeight] = useState<number>(1080);
 
+  // Palette & Image Palette state
+  const [paletteScheme, setPaletteScheme] = useState<PaletteScheme>('analogous');
+  const [imagePaletteColors, setImagePaletteColors] = useState<string[]>([
+    '#38bdf8',
+    '#818cf8',
+    '#c084fc',
+    '#f472b6',
+    '#0f172a'
+  ]);
+  const [imagePreviewUrl, setImagePreviewUrl] = useState<string | null>(null);
+  const imageInputRef = useRef<HTMLInputElement | null>(null);
+
+  // CSS Grid / Flexbox state
+  const [layoutKind, setLayoutKind] = useState<'grid' | 'flex'>('grid');
+  const [layoutCols, setLayoutCols] = useState<number>(3);
+  const [layoutGap, setLayoutGap] = useState<number>(16);
+  const [layoutJustify, setLayoutJustify] = useState<'flex-start' | 'center' | 'space-between' | 'space-evenly'>('space-between');
+  const [layoutAlign, setLayoutAlign] = useState<'stretch' | 'center' | 'flex-start'>('center');
+
+  // Clip-path & Keyframes state
+  const [clipPreset, setClipPreset] = useState<string>('polygon(50% 0%, 100% 38%, 82% 100%, 18% 100%, 0% 38%)');
+  const [animPreset, setAnimPreset] = useState<'pulse' | 'float' | 'spin' | 'bounce'>('float');
+  const [animDuration, setAnimDuration] = useState<number>(2.4);
+
+  // SVG Blob / Wave state
+  const [svgKind, setSvgKind] = useState<'blob' | 'wave'>('blob');
+  const [blobPoints, setBlobPoints] = useState<number>(8);
+  const [blobVariance, setBlobVariance] = useState<number>(0.25);
+  const [blobSeed, setBlobSeed] = useState<number>(42);
+  const [waveAmplitude, setWaveAmplitude] = useState<number>(48);
+  const [waveFreq, setWaveFreq] = useState<number>(2);
+
   const [copiedId, setCopiedId] = useState<string | null>(null);
 
   useEffect(() => {
@@ -164,6 +215,51 @@ export function VisualEngine({ tool }: VisualEngineProps) {
     () => calculateAspectRatioInfo(arWidth, arHeight),
     [arWidth, arHeight]
   );
+
+  const paletteSwatches = useMemo(() => {
+    if (mode !== 'palette-generator') return [];
+    return generateColorPalette(parsedColor.hex, paletteScheme);
+  }, [mode, parsedColor.hex, paletteScheme]);
+
+  const tailwindShades = useMemo(() => {
+    if (mode !== 'tailwind-shades') return [];
+    return generateTailwindScale(parsedColor.hex);
+  }, [mode, parsedColor.hex]);
+
+  const svgMarkup = useMemo(() => {
+    if (mode !== 'svg-blob-wave') return '';
+    if (svgKind === 'blob') {
+      const d = generateSvgBlobPath(blobPoints, blobVariance, blobSeed);
+      return `<svg viewBox="0 0 200 200" xmlns="http://www.w3.org/2000/svg">\n  <path fill="${parsedColor.hex}" d="${d}" />\n</svg>`;
+    }
+    const d = generateSvgWavePath(waveAmplitude, waveFreq, blobSeed * 0.4);
+    return `<svg viewBox="0 0 1200 220" preserveAspectRatio="none" xmlns="http://www.w3.org/2000/svg">\n  <path fill="${parsedColor.hex}" d="${d}" />\n</svg>`;
+  }, [mode, svgKind, blobPoints, blobVariance, blobSeed, waveAmplitude, waveFreq, parsedColor.hex]);
+
+  const handleImagePaletteUpload = (file: File | undefined) => {
+    if (!file || typeof window === 'undefined') return;
+    const reader = new FileReader();
+    reader.onload = () => {
+      const url = typeof reader.result === 'string' ? reader.result : '';
+      if (!url) return;
+      setImagePreviewUrl(url);
+      const img = new Image();
+      img.onload = () => {
+        const canvas = document.createElement('canvas');
+        const scale = Math.min(1, 96 / Math.max(img.width, img.height, 1));
+        canvas.width = Math.max(1, Math.round(img.width * scale));
+        canvas.height = Math.max(1, Math.round(img.height * scale));
+        const ctx = canvas.getContext('2d');
+        if (!ctx) return;
+        ctx.drawImage(img, 0, 0, canvas.width, canvas.height);
+        const data = ctx.getImageData(0, 0, canvas.width, canvas.height).data;
+        const colors = extractDominantColorsFromRgba(data, 6);
+        if (colors.length > 0) setImagePaletteColors(colors);
+      };
+      img.src = url;
+    };
+    reader.readAsDataURL(file);
+  };
 
   const cssOutput = useMemo(() => {
     switch (mode) {
@@ -235,6 +331,34 @@ export function VisualEngine({ tool }: VisualEngineProps) {
         });
       case 'aspect-ratio-calculator':
         return `${aspectInfo.css} /* ${aspectInfo.ratioText} (${aspectInfo.decimal}) */`;
+      case 'palette-generator':
+        return paletteSwatches.map((hex, i) => `--palette-${i + 1}: ${hex};`).join('\n');
+      case 'image-palette':
+        return imagePaletteColors.map((c, idx) => `--img-color-${idx + 1}: ${c};`).join('\n');
+      case 'grid-flex-generator':
+        return layoutKind === 'grid'
+          ? `display: grid;\ngrid-template-columns: repeat(${layoutCols}, minmax(0, 1fr));\ngap: ${layoutGap}px;\nalign-items: ${layoutAlign};`
+          : `display: flex;\nflex-wrap: wrap;\ngap: ${layoutGap}px;\njustify-content: ${layoutJustify};\nalign-items: ${layoutAlign};`;
+      case 'clip-animation-generator':
+        return `clip-path: ${clipPreset};\nanimation: fk-${animPreset} ${animDuration}s ease-in-out infinite;\n\n@keyframes fk-${animPreset} {\n  0%, 100% { transform: ${animPreset === 'spin' ? 'rotate(0deg)' : 'translateY(0) scale(1)'}; }\n  50% { transform: ${
+          animPreset === 'spin'
+            ? 'rotate(180deg)'
+            : animPreset === 'pulse'
+            ? 'scale(1.06)'
+            : animPreset === 'bounce'
+            ? 'translateY(-14px)'
+            : 'translateY(-8px)'
+        }; }\n}`;
+      case 'svg-blob-wave':
+        return svgMarkup;
+      case 'tailwind-shades':
+        return `// Tailwind v3/v4 color scale for ${parsedColor.hex}\n{\n${tailwindShades
+          .map((s) => `  ${s.stop}: '${s.hex}'`)
+          .join(',\n')}\n}`;
+      case 'color-blindness-sim':
+        return (['normal', 'protanopia', 'deuteranopia', 'tritanopia', 'achromatopsia'] as ColorBlindType[])
+          .map((t) => `${t}: ${simulateColorBlindnessHex(parsedColor.hex, t)}`)
+          .join('\n');
     }
   }, [
     mode,
@@ -277,7 +401,19 @@ export function VisualEngine({ tool }: VisualEngineProps) {
     fSaturate,
     fGrayscale,
     fHue,
-    aspectInfo
+    aspectInfo,
+    paletteSwatches,
+    imagePaletteColors,
+    layoutKind,
+    layoutCols,
+    layoutGap,
+    layoutJustify,
+    layoutAlign,
+    clipPreset,
+    animPreset,
+    animDuration,
+    svgMarkup,
+    tailwindShades
   ]);
 
   const copyText = async (text: string, id = 'css', label = 'CSS') => {
@@ -834,7 +970,7 @@ export function VisualEngine({ tool }: VisualEngineProps) {
                       'inset 0 1px 0 rgba(255,255,255,0.35), 0 12px 40px rgba(0,0,0,0.25)'
                   }}
                 >
-                  <div className="font-display font-bold text-lg">Liquid Glass Preview</div>
+                  <div className="font-display font-bold text-lg">Glassmorphism Preview</div>
                   <p className="text-xs text-white/85 mt-1">
                     Live backdrop-filter blur, specular border, and translucent tint.
                   </p>
@@ -1121,6 +1257,498 @@ export function VisualEngine({ tool }: VisualEngineProps) {
               <div className="font-display text-2xl font-bold fk-text-accent">
                 {aspectInfo.ratioText} ({aspectInfo.decimal})
               </div>
+            </div>
+          </div>
+        )}
+
+        {/* Palette Generator */}
+        {mode === 'palette-generator' && (
+          <div className="space-y-5">
+            <div className="flex flex-wrap items-center gap-3">
+              <label className="glass-pill px-3.5 py-1.5 inline-flex items-center gap-2 text-xs font-semibold">
+                <span>Base Color</span>
+                <input
+                  type="color"
+                  value={parsedColor.hex}
+                  onChange={(e) => setHexInput(e.target.value)}
+                  className="w-7 h-7 rounded cursor-pointer bg-transparent border-0"
+                />
+                <span className="font-mono">{parsedColor.hex}</span>
+              </label>
+              <div className="glass-pill p-1 flex flex-wrap gap-1">
+                {(['complementary', 'analogous', 'triadic', 'tetradic', 'monochromatic'] as PaletteScheme[]).map(
+                  (scheme) => (
+                    <button
+                      key={scheme}
+                      type="button"
+                      onClick={() => setPaletteScheme(scheme)}
+                      className={`px-3 py-1.5 rounded-full text-xs font-semibold capitalize border transition-colors ${
+                        paletteScheme === scheme ? 'fk-active-surface' : 'border-transparent fk-text-secondary'
+                      }`}
+                    >
+                      {scheme}
+                    </button>
+                  )
+                )}
+              </div>
+            </div>
+            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-3">
+              {paletteSwatches.map((hex, idx) => (
+                <button
+                  key={`${hex}-${idx}`}
+                  type="button"
+                  onClick={() => copyText(hex, `pal-${idx}`, `Swatch ${idx + 1}`)}
+                  className="glass-interactive rounded-2xl overflow-hidden text-left"
+                >
+                  <div className="h-24 w-full" style={{ backgroundColor: hex }} />
+                  <div className="p-3 space-y-0.5">
+                    <div className="text-[11px] font-semibold uppercase tracking-wider fk-text-muted">
+                      Swatch {idx + 1}
+                    </div>
+                    <div className="font-mono font-bold text-sm fk-text-primary">{hex}</div>
+                  </div>
+                </button>
+              ))}
+            </div>
+          </div>
+        )}
+
+        {/* Palette from Image */}
+        {mode === 'image-palette' && (
+          <div className="space-y-5">
+            <div className="glass p-5 flex flex-wrap items-center justify-between gap-4">
+              <div className="space-y-1">
+                <div className="font-display font-bold text-base fk-text-primary">
+                  Extract Colors Locally from Image
+                </div>
+                <p className="text-xs fk-text-muted">
+                  Analyzes pixels on an HTML5 Canvas — your photo never leaves the browser.
+                </p>
+              </div>
+              <input
+                ref={imageInputRef}
+                type="file"
+                accept="image/*"
+                className="hidden"
+                onChange={(e) => handleImagePaletteUpload(e.target.files?.[0])}
+              />
+              <button
+                type="button"
+                onClick={() => imageInputRef.current?.click()}
+                className="fk-btn-primary px-4 py-2 text-xs font-semibold inline-flex items-center gap-1.5 min-h-[40px]"
+              >
+                <Upload className="w-4 h-4" />
+                <span>Choose Image</span>
+              </button>
+            </div>
+            {imagePreviewUrl && (
+              <img
+                src={imagePreviewUrl}
+                alt="Uploaded sample"
+                className="max-h-52 rounded-2xl object-contain mx-auto border fk-divider"
+              />
+            )}
+            <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-3">
+              {imagePaletteColors.map((c, idx) => (
+                <button
+                  key={`${c}-${idx}`}
+                  type="button"
+                  onClick={() => copyText(c, `img-${idx}`, 'Color')}
+                  className="glass-interactive rounded-2xl overflow-hidden text-left"
+                >
+                  <div className="h-20 w-full" style={{ backgroundColor: c }} />
+                  <div className="p-2.5 font-mono text-xs font-bold fk-text-primary flex items-center justify-between">
+                    <span>{c}</span>
+                    <Copy className="w-3.5 h-3.5 fk-icon-accent" />
+                  </div>
+                </button>
+              ))}
+            </div>
+          </div>
+        )}
+
+        {/* CSS Grid / Flexbox Generator */}
+        {mode === 'grid-flex-generator' && (
+          <div className="grid grid-cols-1 lg:grid-cols-12 gap-5 items-start">
+            <div className="lg:col-span-5 glass p-5 space-y-4">
+              <div className="glass-pill p-1 inline-flex gap-1">
+                {(['grid', 'flex'] as const).map((kind) => (
+                  <button
+                    key={kind}
+                    type="button"
+                    onClick={() => setLayoutKind(kind)}
+                    className={`px-4 py-1.5 rounded-full text-xs font-semibold uppercase border ${
+                      layoutKind === kind ? 'fk-active-surface' : 'border-transparent fk-text-secondary'
+                    }`}
+                  >
+                    {kind === 'grid' ? 'CSS Grid' : 'Flexbox'}
+                  </button>
+                ))}
+              </div>
+              {layoutKind === 'grid' && (
+                <label className="block space-y-1">
+                  <span className="text-xs font-semibold fk-text-secondary">
+                    Columns ({layoutCols})
+                  </span>
+                  <input
+                    type="range"
+                    min={1}
+                    max={6}
+                    value={layoutCols}
+                    onChange={(e) => setLayoutCols(Number(e.target.value))}
+                    className="w-full"
+                  />
+                </label>
+              )}
+              <label className="block space-y-1">
+                <span className="text-xs font-semibold fk-text-secondary">Gap ({layoutGap}px)</span>
+                <input
+                  type="range"
+                  min={4}
+                  max={40}
+                  value={layoutGap}
+                  onChange={(e) => setLayoutGap(Number(e.target.value))}
+                  className="w-full"
+                />
+              </label>
+              {layoutKind === 'flex' && (
+                <div className="space-y-1">
+                  <span className="text-xs font-semibold fk-text-secondary">Justify Content</span>
+                  <select
+                    value={layoutJustify}
+                    onChange={(e) =>
+                      setLayoutJustify(e.target.value as 'flex-start' | 'center' | 'space-between' | 'space-evenly')
+                    }
+                    className="glass-input w-full px-3 py-2 text-xs font-semibold"
+                  >
+                    {['flex-start', 'center', 'space-between', 'space-evenly'].map((j) => (
+                      <option key={j} value={j} className="fk-select-option">
+                        {j}
+                      </option>
+                    ))}
+                  </select>
+                </div>
+              )}
+              <div className="space-y-1">
+                <span className="text-xs font-semibold fk-text-secondary">Align Items</span>
+                <select
+                  value={layoutAlign}
+                  onChange={(e) => setLayoutAlign(e.target.value as 'stretch' | 'center' | 'flex-start')}
+                  className="glass-input w-full px-3 py-2 text-xs font-semibold"
+                >
+                  {['stretch', 'center', 'flex-start'].map((a) => (
+                    <option key={a} value={a} className="fk-select-option">
+                      {a}
+                    </option>
+                  ))}
+                </select>
+              </div>
+            </div>
+
+            <div className="lg:col-span-7 glass p-5 min-h-[240px]">
+              <div
+                style={
+                  layoutKind === 'grid'
+                    ? {
+                        display: 'grid',
+                        gridTemplateColumns: `repeat(${layoutCols}, minmax(0, 1fr))`,
+                        gap: `${layoutGap}px`,
+                        alignItems: layoutAlign
+                      }
+                    : {
+                        display: 'flex',
+                        flexWrap: 'wrap',
+                        gap: `${layoutGap}px`,
+                        justifyContent: layoutJustify,
+                        alignItems: layoutAlign
+                      }
+                }
+              >
+                {[1, 2, 3, 4, 5, 6].map((n) => (
+                  <div
+                    key={n}
+                    className="glass fk-active-surface px-5 py-4 rounded-2xl text-center font-display font-bold text-sm"
+                  >
+                    Item {n}
+                  </div>
+                ))}
+              </div>
+            </div>
+          </div>
+        )}
+
+        {/* Clip-Path & Keyframe Animation Generator */}
+        {mode === 'clip-animation-generator' && (
+          <div className="grid grid-cols-1 lg:grid-cols-12 gap-5 items-center">
+            <div className="lg:col-span-5 glass p-5 space-y-4">
+              <div className="space-y-2">
+                <span className="text-xs font-semibold uppercase tracking-wider fk-text-muted">
+                  Polygon / Shape Presets
+                </span>
+                <div className="flex flex-wrap gap-2">
+                  {[
+                    { label: 'Triangle', val: 'polygon(50% 0%, 0% 100%, 100% 100%)' },
+                    { label: 'Pentagon', val: 'polygon(50% 0%, 100% 38%, 82% 100%, 18% 100%, 0% 38%)' },
+                    { label: 'Hexagon', val: 'polygon(25% 0%, 75% 0%, 100% 50%, 75% 100%, 25% 100%, 0% 50%)' },
+                    { label: 'Star', val: 'polygon(50% 0%, 61% 35%, 98% 35%, 68% 57%, 79% 91%, 50% 70%, 21% 91%, 32% 57%, 2% 35%, 39% 35%)' },
+                    { label: 'Diamond', val: 'polygon(50% 0%, 100% 50%, 50% 100%, 0% 50%)' }
+                  ].map((sh) => (
+                    <button
+                      key={sh.label}
+                      type="button"
+                      onClick={() => setClipPreset(sh.val)}
+                      className={`glass-pill px-3 py-1.5 text-xs font-semibold ${
+                        clipPreset === sh.val ? 'fk-active-surface' : 'fk-text-secondary'
+                      }`}
+                    >
+                      {sh.label}
+                    </button>
+                  ))}
+                </div>
+              </div>
+              <div className="space-y-2">
+                <span className="text-xs font-semibold uppercase tracking-wider fk-text-muted">
+                  Keyframe Animation
+                </span>
+                <div className="flex flex-wrap gap-2">
+                  {(['float', 'pulse', 'bounce', 'spin'] as const).map((anim) => (
+                    <button
+                      key={anim}
+                      type="button"
+                      onClick={() => setAnimPreset(anim)}
+                      className={`glass-pill px-3 py-1.5 text-xs font-semibold capitalize ${
+                        animPreset === anim ? 'fk-active-surface' : 'fk-text-secondary'
+                      }`}
+                    >
+                      {anim}
+                    </button>
+                  ))}
+                </div>
+              </div>
+              <label className="block space-y-1">
+                <span className="text-xs font-semibold fk-text-secondary">
+                  Duration ({animDuration}s)
+                </span>
+                <input
+                  type="range"
+                  min={0.6}
+                  max={6}
+                  step={0.2}
+                  value={animDuration}
+                  onChange={(e) => setAnimDuration(Number(e.target.value))}
+                  className="w-full"
+                />
+              </label>
+            </div>
+            <div className="lg:col-span-7 glass h-64 flex items-center justify-center p-6">
+              <div
+                className="w-36 h-36 shadow-xl transition-transform"
+                style={{
+                  background: 'linear-gradient(135deg, #38bdf8, #a855f7, #f472b6)',
+                  clipPath: clipPreset
+                }}
+              />
+            </div>
+          </div>
+        )}
+
+        {/* SVG Blob / Wave Generator */}
+        {mode === 'svg-blob-wave' && (
+          <div className="grid grid-cols-1 lg:grid-cols-12 gap-5 items-start">
+            <div className="lg:col-span-5 glass p-5 space-y-4">
+              <div className="glass-pill p-1 inline-flex gap-1">
+                {(['blob', 'wave'] as const).map((kind) => (
+                  <button
+                    key={kind}
+                    type="button"
+                    onClick={() => setSvgKind(kind)}
+                    className={`px-4 py-1.5 rounded-full text-xs font-semibold uppercase border ${
+                      svgKind === kind ? 'fk-active-surface' : 'border-transparent fk-text-secondary'
+                    }`}
+                  >
+                    {kind}
+                  </button>
+                ))}
+              </div>
+              <label className="flex items-center gap-3 text-xs font-semibold">
+                <span>Fill Color</span>
+                <input
+                  type="color"
+                  value={parsedColor.hex}
+                  onChange={(e) => setHexInput(e.target.value)}
+                  className="w-8 h-8 rounded cursor-pointer bg-transparent border-0"
+                />
+              </label>
+              {svgKind === 'blob' ? (
+                <>
+                  <label className="block space-y-1">
+                    <span className="text-xs font-semibold fk-text-secondary">Points ({blobPoints})</span>
+                    <input
+                      type="range"
+                      min={4}
+                      max={14}
+                      value={blobPoints}
+                      onChange={(e) => setBlobPoints(Number(e.target.value))}
+                      className="w-full"
+                    />
+                  </label>
+                  <label className="block space-y-1">
+                    <span className="text-xs font-semibold fk-text-secondary">
+                      Organic Variance ({blobVariance})
+                    </span>
+                    <input
+                      type="range"
+                      min={0.05}
+                      max={0.45}
+                      step={0.05}
+                      value={blobVariance}
+                      onChange={(e) => setBlobVariance(Number(e.target.value))}
+                      className="w-full"
+                    />
+                  </label>
+                </>
+              ) : (
+                <>
+                  <label className="block space-y-1">
+                    <span className="text-xs font-semibold fk-text-secondary">
+                      Amplitude ({waveAmplitude}px)
+                    </span>
+                    <input
+                      type="range"
+                      min={10}
+                      max={85}
+                      value={waveAmplitude}
+                      onChange={(e) => setWaveAmplitude(Number(e.target.value))}
+                      className="w-full"
+                    />
+                  </label>
+                  <label className="block space-y-1">
+                    <span className="text-xs font-semibold fk-text-secondary">
+                      Frequency ({waveFreq})
+                    </span>
+                    <input
+                      type="range"
+                      min={1}
+                      max={6}
+                      value={waveFreq}
+                      onChange={(e) => setWaveFreq(Number(e.target.value))}
+                      className="w-full"
+                    />
+                  </label>
+                </>
+              )}
+              <div className="flex flex-wrap gap-2">
+                <button
+                  type="button"
+                  onClick={() => setBlobSeed((s) => s + 1)}
+                  className="glass-pill px-3.5 py-2 text-xs font-semibold fk-text-primary"
+                >
+                  Randomize Shape
+                </button>
+                <button
+                  type="button"
+                  onClick={() => {
+                    const blob = new Blob([svgMarkup], { type: 'image/svg+xml' });
+                    const url = URL.createObjectURL(blob);
+                    const a = document.createElement('a');
+                    a.href = url;
+                    a.download = `forgekit-${svgKind}.svg`;
+                    a.click();
+                    URL.revokeObjectURL(url);
+                  }}
+                  className="fk-btn-primary px-3.5 py-2 text-xs font-semibold inline-flex items-center gap-1.5"
+                >
+                  <Download className="w-3.5 h-3.5" />
+                  <span>Download SVG</span>
+                </button>
+              </div>
+            </div>
+            <div className="lg:col-span-7 glass p-5 h-64 flex items-center justify-center">
+              {svgKind === 'blob' ? (
+                <svg viewBox="0 0 200 200" className="w-52 h-52">
+                  <path fill={parsedColor.hex} d={generateSvgBlobPath(blobPoints, blobVariance, blobSeed)} />
+                </svg>
+              ) : (
+                <svg viewBox="0 0 1200 220" preserveAspectRatio="none" className="w-full h-44 rounded-xl">
+                  <path
+                    fill={parsedColor.hex}
+                    d={generateSvgWavePath(waveAmplitude, waveFreq, blobSeed * 0.4)}
+                  />
+                </svg>
+              )}
+            </div>
+          </div>
+        )}
+
+        {/* Tailwind Shade Scale */}
+        {mode === 'tailwind-shades' && (
+          <div className="space-y-4">
+            <label className="glass-pill px-3.5 py-1.5 inline-flex items-center gap-2 text-xs font-semibold w-fit">
+              <span>Base Color (500)</span>
+              <input
+                type="color"
+                value={parsedColor.hex}
+                onChange={(e) => setHexInput(e.target.value)}
+                className="w-7 h-7 rounded cursor-pointer bg-transparent border-0"
+              />
+              <span className="font-mono">{parsedColor.hex}</span>
+            </label>
+            <div className="grid grid-cols-2 sm:grid-cols-4 lg:grid-cols-6 gap-2.5">
+              {tailwindShades.map((sh) => (
+                <button
+                  key={sh.stop}
+                  type="button"
+                  onClick={() => copyText(sh.hex, `tw-${sh.stop}`, `Shade ${sh.stop}`)}
+                  className="glass-interactive rounded-2xl overflow-hidden text-left"
+                >
+                  <div className="h-16 w-full" style={{ backgroundColor: sh.hex }} />
+                  <div className="p-2.5">
+                    <div className="text-xs font-bold fk-text-primary">{sh.stop}</div>
+                    <div className="font-mono text-[11px] fk-text-muted">{sh.hex}</div>
+                  </div>
+                </button>
+              ))}
+            </div>
+          </div>
+        )}
+
+        {/* Color-Blindness Simulator */}
+        {mode === 'color-blindness-sim' && (
+          <div className="space-y-4">
+            <label className="glass-pill px-3.5 py-1.5 inline-flex items-center gap-2 text-xs font-semibold w-fit">
+              <span>Test Primary Color</span>
+              <input
+                type="color"
+                value={parsedColor.hex}
+                onChange={(e) => setHexInput(e.target.value)}
+                className="w-7 h-7 rounded cursor-pointer bg-transparent border-0"
+              />
+              <span className="font-mono">{parsedColor.hex}</span>
+            </label>
+            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-3">
+              {([
+                { type: 'normal', label: 'Normal Vision' },
+                { type: 'protanopia', label: 'Protanopia (No Red)' },
+                { type: 'deuteranopia', label: 'Deuteranopia (No Green)' },
+                { type: 'tritanopia', label: 'Tritanopia (No Blue)' },
+                { type: 'achromatopsia', label: 'Achromatopsia (Mono)' }
+              ] as Array<{ type: ColorBlindType; label: string }>).map((item) => {
+                const simHex = simulateColorBlindnessHex(parsedColor.hex, item.type);
+                return (
+                  <button
+                    key={item.type}
+                    type="button"
+                    onClick={() => copyText(simHex, `cb-${item.type}`, item.label)}
+                    className="glass-interactive rounded-2xl overflow-hidden text-left"
+                  >
+                    <div className="h-24 w-full" style={{ backgroundColor: simHex }} />
+                    <div className="p-3 space-y-0.5">
+                      <div className="text-xs font-bold fk-text-primary">{item.label}</div>
+                      <div className="font-mono text-xs fk-text-muted">{simHex}</div>
+                    </div>
+                  </button>
+                );
+              })}
             </div>
           </div>
         )}

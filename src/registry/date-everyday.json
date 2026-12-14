@@ -29,7 +29,7 @@
       "title": "Password Generator – ForgeKit",
       "description": "Generate cryptographically secure passwords with custom length, character sets, entropy bits, and strength rating."
     },
-    "disclaimer": "security"
+    "privacyBadge": true
   },
   {
     "id": "age-calculator",
@@ -181,7 +181,8 @@
     "seo": {
       "title": "Working & Business Days Calculator – ForgeKit",
       "description": "Working & Business Days Calculator running 100% locally in your browser."
-    }
+    },
+    "disclaimer": "holidays"
   },
   {
     "id": "project-sprint-days-counter",
@@ -399,7 +400,7 @@
       "title": "Numeric PIN Code Generator – ForgeKit",
       "description": "Numeric PIN Code Generator running 100% locally in your browser."
     },
-    "disclaimer": "security"
+    "privacyBadge": true
   },
   {
     "id": "memorable-passphrase-generator",
@@ -426,7 +427,7 @@
       "title": "Memorable Passphrase Generator – ForgeKit",
       "description": "Memorable Passphrase Generator running 100% locally in your browser."
     },
-    "disclaimer": "security"
+    "privacyBadge": true
   },
   {
     "id": "randomizer",
@@ -459,7 +460,8 @@
     "seo": {
       "title": "Randomizer (RNG, Dice Roller, Coin Flip & Yes/No) – ForgeKit",
       "description": "Cryptographically fair random numbers, 2d6 dice roll, coin flip, Yes/No decision, and team splitter."
-    }
+    },
+    "disclaimer": "rng"
   },
   {
     "id": "random-name-picker",
@@ -511,6 +513,136 @@
     "seo": {
       "title": "Random Team Splitter – ForgeKit",
       "description": "Random Team Splitter running 100% locally in your browser."
+    }
+  },
+  {
+    "id": "typing-speed-test",
+    "name": "Typing Speed Test (WPM & Accuracy)",
+    "slug": "typing-speed-test",
+    "category": "date-everyday",
+    "engine": "date-utility",
+    "description": "Measure your live words-per-minute (WPM) typing speed and character accuracy offline.",
+    "tags": [
+      "typing test",
+      "wpm",
+      "speed",
+      "keyboard",
+      "accuracy"
+    ],
+    "aliases": [
+      "wpm test"
+    ],
+    "icon": "Keyboard",
+    "popular": true,
+    "config": {
+      "mode": "typing-speed-test"
+    },
+    "seo": {
+      "title": "Typing Speed Test (WPM & Accuracy) – ForgeKit",
+      "description": "Measure your live words-per-minute (WPM) typing speed and character accuracy offline. 100% private and free offline browser utility."
+    }
+  },
+  {
+    "id": "week-number-day-finder",
+    "name": "Week Number & Day-of-Week Finder",
+    "slug": "week-number-day-finder",
+    "category": "date-everyday",
+    "engine": "date-utility",
+    "description": "Find the ISO 8601 week number, day of year, quarter, and weekday for any calendar date.",
+    "tags": [
+      "week number",
+      "iso week",
+      "day of year",
+      "calendar"
+    ],
+    "aliases": [
+      "what week is it"
+    ],
+    "icon": "CalendarDays",
+    "config": {
+      "mode": "week-day-finder"
+    },
+    "seo": {
+      "title": "Week Number & Day-of-Week Finder – ForgeKit",
+      "description": "Find the ISO 8601 week number, day of year, quarter, and weekday for any calendar date. 100% private and free offline browser utility."
+    }
+  },
+  {
+    "id": "leap-year-checker",
+    "name": "Leap Year Checker",
+    "slug": "leap-year-checker",
+    "category": "date-everyday",
+    "engine": "date-utility",
+    "description": "Check if any year is a leap year, inspect Gregorian divisibility rules, and see nearest leap years.",
+    "tags": [
+      "leap year",
+      "calendar",
+      "february 29"
+    ],
+    "aliases": [
+      "is leap year"
+    ],
+    "icon": "Calendar",
+    "config": {
+      "mode": "leap-year-checker"
+    },
+    "seo": {
+      "title": "Leap Year Checker – ForgeKit",
+      "description": "Check if any year is a leap year, inspect Gregorian divisibility rules, and see nearest leap years. 100% private and free offline browser utility."
+    }
+  },
+  {
+    "id": "spin-the-wheel",
+    "name": "Spin the Wheel Decision Maker",
+    "slug": "spin-the-wheel",
+    "category": "date-everyday",
+    "engine": "date-utility",
+    "description": "Add custom choices and spin a colorful interactive prize wheel to pick winners fairly.",
+    "tags": [
+      "spin wheel",
+      "decision",
+      "random picker",
+      "raffle"
+    ],
+    "aliases": [
+      "wheel of names",
+      "random wheel"
+    ],
+    "icon": "Sparkles",
+    "config": {
+      "mode": "spin-wheel"
+    },
+    "seo": {
+      "title": "Spin the Wheel Decision Maker – ForgeKit",
+      "description": "Add custom choices and spin a colorful interactive prize wheel to pick winners fairly. 100% private and free offline browser utility."
+    }
+  },
+  {
+    "id": "local-notes-todo",
+    "name": "Local Offline Notes & To-Do List",
+    "slug": "local-notes-todo",
+    "category": "date-everyday",
+    "engine": "date-utility",
+    "description": "Private scratchpad notes and daily to-do checklist automatically saved in browser localStorage.",
+    "tags": [
+      "notes",
+      "todo",
+      "checklist",
+      "offline",
+      "localstorage"
+    ],
+    "aliases": [
+      "notepad",
+      "todo list"
+    ],
+    "icon": "CheckSquare",
+    "popular": true,
+    "config": {
+      "mode": "local-notes-todo"
+    },
+    "seo": {
+      "title": "Local Offline Notes & To-Do List – ForgeKit",
+      "description": "Private scratchpad notes and daily to-do checklist automatically saved in browser localStorage. 100% private and free offline browser utility."
     }
   }
 ]

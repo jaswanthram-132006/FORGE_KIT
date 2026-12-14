@@ -1,9 +1,10 @@
 import { useEffect, useState, type ReactNode } from 'react';
 import { NavLink, Link, useLocation } from 'react-router-dom';
-import { ArrowRight, Home, LayoutGrid, Menu, Search, ShieldCheck, Sparkles, X } from 'lucide-react';
+import { ArrowRight, Download, Home, LayoutGrid, Menu, Search, ShieldCheck, Sparkles, X } from 'lucide-react';
 import { CATEGORIES, getToolsByCategory, TOOLS } from '@/registry';
 import type { Theme } from '@/hooks/useTheme';
 import { useCommandPalette } from '@/context/CommandPaletteContext';
+import { useAppDownload } from '@/context/AppDownloadContext';
 import { ForgeKitLogo } from './ForgeKitLogo';
 import { DynamicIcon } from './DynamicIcon';
 import { ThemeToggle } from './ThemeToggle';
@@ -31,6 +32,7 @@ export function AppLayout({
   favoriteCount
 }: AppLayoutProps) {
   const { openPalette } = useCommandPalette();
+  const { openDownloadModal } = useAppDownload();
   const [drawerOpen, setDrawerOpen] = useState(false);
   const location = useLocation();
 
@@ -172,8 +174,17 @@ export function AppLayout({
                 ))}
               </nav>
 
-              {/* Right: Theme Toggle + Accent Quick Search Pill CTA */}
+              {/* Right: Compact Download App + Theme Toggle + Accent Quick Search Pill CTA */}
               <div className="flex items-center gap-2 shrink-0">
+                <button
+                  type="button"
+                  onClick={openDownloadModal}
+                  aria-label="Download Mobile App"
+                  title="Download App / Android APK"
+                  className="glass-pill w-10 h-10 sm:w-11 sm:h-11 flex items-center justify-center shrink-0 fk-text-primary hover:fk-active-surface transition-all"
+                >
+                  <Download className="w-4 h-4 fk-icon-accent" />
+                </button>
                 <ThemeToggle theme={theme} onToggle={onToggleTheme} compact />
                 <button
                   type="button"
@@ -192,10 +203,14 @@ export function AppLayout({
           <main
             id="main-content"
             tabIndex={-1}
-            className="flex-1 min-w-0 w-full px-3 sm:px-6 lg:px-8 pt-2 pb-12 sm:pb-16 focus:outline-none"
+            className="flex-1 min-w-0 w-full px-3 sm:px-6 lg:px-8 pt-2 pb-10 sm:pb-12 focus:outline-none"
           >
             <div className="mx-auto w-full max-w-6xl">{children}</div>
           </main>
+
+          <footer className="px-4 pb-8 pt-2 text-center text-xs fk-text-muted">
+            Estimates for information only. Not financial, tax, legal or medical advice.
+          </footer>
         </div>
       ) : (
         /* Workspace Shell (Persistent Sidebar on /category/*, /tool/*) */
@@ -294,6 +309,15 @@ export function AppLayout({
                   <div className="flex items-center gap-2.5 shrink-0">
                     <button
                       type="button"
+                      onClick={openDownloadModal}
+                      aria-label="Download Mobile App"
+                      title="Download App / Android APK"
+                      className="glass-pill w-11 h-11 flex items-center justify-center fk-text-primary hover:fk-active-surface transition-all"
+                    >
+                      <Download className="w-4 h-4 fk-icon-accent" />
+                    </button>
+                    <button
+                      type="button"
                       onClick={openPalette}
                       className="glass-pill px-3.5 py-2 min-h-[44px] inline-flex items-center gap-2 text-xs font-semibold fk-text-primary"
                     >
@@ -311,10 +335,14 @@ export function AppLayout({
               <main
                 id="main-content"
                 tabIndex={-1}
-                className="flex-1 min-w-0 w-full px-3 sm:px-6 xl:px-8 py-4 lg:py-6 pb-24 sm:pb-10 lg:pb-10 focus:outline-none"
+                className="flex-1 min-w-0 w-full px-3 sm:px-6 xl:px-8 py-4 lg:py-6 pb-8 focus:outline-none"
               >
                 <div className="mx-auto w-full max-w-[1120px]">{children}</div>
               </main>
+
+              <footer className="px-4 sm:px-6 xl:px-8 pt-2 pb-24 sm:pb-8 text-center text-xs fk-text-muted">
+                Estimates for information only. Not financial, tax, legal or medical advice.
+              </footer>
             </div>
           </div>
 

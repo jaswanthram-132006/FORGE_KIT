@@ -5,6 +5,7 @@ import {
   Clock,
   Command,
   Compass,
+  Download,
   Flame,
   Layers,
   Search,
@@ -24,6 +25,7 @@ import {
 import type { ToolDefinition } from '@/types/tool';
 import { useSeoMeta } from '@/hooks/useSeoMeta';
 import { useCommandPalette } from '@/context/CommandPaletteContext';
+import { useAppDownload } from '@/context/AppDownloadContext';
 import { DynamicIcon } from '@/components/DynamicIcon';
 import { ToolCard } from '@/components/ToolCard';
 
@@ -43,6 +45,7 @@ export function HomePage({
   onClearRecents
 }: HomePageProps) {
   const { openPalette } = useCommandPalette();
+  const { openDownloadModal } = useAppDownload();
   const popularTools = getPopularTools(6);
 
   useSeoMeta({
@@ -139,6 +142,15 @@ export function HomePage({
             >
               <span>Explore All Categories</span>
             </a>
+
+            <button
+              type="button"
+              onClick={openDownloadModal}
+              className="glass-pill px-6 py-3.5 min-h-[48px] inline-flex items-center justify-center gap-2 text-sm font-semibold fk-text-primary hover:fk-active-surface transition-all"
+            >
+              <Download className="w-4 h-4 fk-icon-accent" />
+              <span>Download App</span>
+            </button>
           </div>
 
           {/* Micro-Feature Strip */}

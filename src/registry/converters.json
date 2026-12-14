@@ -3087,7 +3087,8 @@
     "seo": {
       "title": "Land Area Converter (India & Global) – ForgeKit",
       "description": "Convert real estate and agricultural land units across sq ft, sq m, acre, hectare, cent, guntha, bigha, and ground."
-    }
+    },
+    "disclaimer": "land"
   },
   {
     "id": "sqft-to-cent",
@@ -3169,7 +3170,8 @@
     "seo": {
       "title": "Sq Ft to Cent Converter – ForgeKit",
       "description": "Convert Square Foot (sq ft) to Cent (cent) directly in your browser with full land area comparison table."
-    }
+    },
+    "disclaimer": "land"
   },
   {
     "id": "cent-to-sqft",
@@ -3251,7 +3253,8 @@
     "seo": {
       "title": "Cent to Sq Ft Converter – ForgeKit",
       "description": "Convert Cent (cent) to Square Foot (sq ft) directly in your browser with full land area comparison table."
-    }
+    },
+    "disclaimer": "land"
   },
   {
     "id": "acre-to-hectare",
@@ -3743,7 +3746,8 @@
     "seo": {
       "title": "Guntha to Square Feet – ForgeKit",
       "description": "Convert Guntha (guntha) to Square Foot (sq ft) directly in your browser with full land area comparison table."
-    }
+    },
+    "disclaimer": "land"
   },
   {
     "id": "bigha-to-acre",
@@ -3825,7 +3829,8 @@
     "seo": {
       "title": "Bigha to Acre Converter – ForgeKit",
       "description": "Convert Bigha (Pucca) (bigha) to Acre (acre) directly in your browser with full land area comparison table."
-    }
+    },
+    "disclaimer": "land"
   },
   {
     "id": "ground-to-sqft",
@@ -3907,7 +3912,8 @@
     "seo": {
       "title": "Ground to Square Feet – ForgeKit",
       "description": "Convert Ground (ground) to Square Foot (sq ft) directly in your browser with full land area comparison table."
-    }
+    },
+    "disclaimer": "land"
   },
   {
     "id": "acre-to-cent",
@@ -3989,7 +3995,8 @@
     "seo": {
       "title": "Acre to Cent Converter – ForgeKit",
       "description": "Convert Acre (acre) to Cent (cent) directly in your browser with full land area comparison table."
-    }
+    },
+    "disclaimer": "land"
   },
   {
     "id": "speed-converter",
@@ -8808,8 +8815,7 @@
     "seo": {
       "title": "Radiation Dose Converter – ForgeKit",
       "description": "Convert absorbed and equivalent radiation doses across Sievert (Sv), mSv, µSv, rem, mrem, Gray (Gy), and rad."
-    },
-    "disclaimer": "hardware"
+    }
   },
   {
     "id": "msv-to-mrem",
@@ -8885,8 +8891,7 @@
     "seo": {
       "title": "Millisievert to Millirem – ForgeKit",
       "description": "Convert Millisievert (mSv) to Millirem (mrem) directly in your browser with full radiation comparison table."
-    },
-    "disclaimer": "hardware"
+    }
   },
   {
     "id": "viscosity-converter",
@@ -9517,7 +9522,8 @@
     "seo": {
       "title": "International Shoe Size Converter – ForgeKit",
       "description": "Convert adult shoe sizes across US Men, US Women, UK, EU, and foot length in centimeters (CM)."
-    }
+    },
+    "disclaimer": "sizing"
   },
   {
     "id": "us-to-uk-shoe-size",
@@ -9591,7 +9597,8 @@
     "seo": {
       "title": "US to UK Shoe Size Converter – ForgeKit",
       "description": "Convert US Men (US M) to UK Size (UK) directly in your browser with full shoe size comparison table."
-    }
+    },
+    "disclaimer": "sizing"
   },
   {
     "id": "clothing-size-converter",
@@ -9645,7 +9652,8 @@
     "seo": {
       "title": "Clothing & Chest Size Converter – ForgeKit",
       "description": "Convert garment chest, waist, and hip measurements between inches, centimeters, and EU suit size equivalents."
-    }
+    },
+    "disclaimer": "sizing"
   },
   {
     "id": "ring-size-converter",
@@ -9704,7 +9712,8 @@
     "seo": {
       "title": "Ring Size & Diameter Converter – ForgeKit",
       "description": "Convert ring sizes between US Ring Size, inner diameter (mm), and inner circumference (mm)."
-    }
+    },
+    "disclaimer": "sizing"
   },
   {
     "id": "paper-size-area-converter",
@@ -11275,6 +11284,148 @@
     "seo": {
       "title": "Points to Millimeters Converter – ForgeKit",
       "description": "Convert Point (DTP) (pt) to Millimeter (mm) directly in your browser with full typography comparison table."
+    }
+  },
+  {
+    "id": "number-to-words",
+    "name": "Number to Words (Indian & International)",
+    "slug": "number-to-words",
+    "category": "converters",
+    "engine": "conversion",
+    "description": "Spell numbers out in both Indian (Lakh / Crore) and International (Million / Billion) formats.",
+    "tags": [
+      "number to words",
+      "lakh",
+      "crore",
+      "million",
+      "spelling"
+    ],
+    "aliases": [
+      "amount in words",
+      "rupees in words"
+    ],
+    "icon": "Hash",
+    "popular": true,
+    "config": {
+      "mode": "number-to-words",
+      "defaultValue": "1254321"
+    },
+    "seo": {
+      "title": "Number to Words (Indian & International) – ForgeKit",
+      "description": "Spell numbers out in both Indian (Lakh / Crore) and International (Million / Billion) formats. 100% private and free offline browser utility."
+    }
+  },
+  {
+    "id": "text-to-binary-hex-ascii",
+    "name": "Text to Binary / Hex / ASCII Converter",
+    "slug": "text-to-binary-hex-ascii",
+    "category": "converters",
+    "engine": "conversion",
+    "description": "Convert UTF-8 text into binary, hexadecimal, decimal ASCII codes, octal, and back.",
+    "tags": [
+      "binary",
+      "hex",
+      "ascii",
+      "text to binary",
+      "utf8"
+    ],
+    "aliases": [
+      "binary translator",
+      "text to hex"
+    ],
+    "icon": "Binary",
+    "config": {
+      "mode": "text-binary-hex",
+      "defaultValue": "ForgeKit"
+    },
+    "seo": {
+      "title": "Text to Binary / Hex / ASCII Converter – ForgeKit",
+      "description": "Convert UTF-8 text into binary, hexadecimal, decimal ASCII codes, octal, and back. 100% private and free offline browser utility."
+    }
+  },
+  {
+    "id": "morse-code-translator",
+    "name": "Morse Code Translator",
+    "slug": "morse-code-translator",
+    "category": "converters",
+    "engine": "conversion",
+    "description": "Encode plain text into ITU Morse code dots and dashes or decode Morse back to text.",
+    "tags": [
+      "morse",
+      "dots",
+      "dashes",
+      "cipher",
+      "signal"
+    ],
+    "aliases": [
+      "text to morse",
+      "morse decoder"
+    ],
+    "icon": "Radio",
+    "config": {
+      "mode": "morse-code",
+      "defaultValue": "HELLO FORGEKIT"
+    },
+    "seo": {
+      "title": "Morse Code Translator – ForgeKit",
+      "description": "Encode plain text into ITU Morse code dots and dashes or decode Morse back to text. 100% private and free offline browser utility."
+    }
+  },
+  {
+    "id": "rot13-caesar-cipher",
+    "name": "ROT13 & Caesar Cipher Converter",
+    "slug": "rot13-caesar-cipher",
+    "category": "converters",
+    "engine": "conversion",
+    "description": "Encode or decode ROT13 and custom Caesar shift ciphers with brute-force 25-shift preview.",
+    "tags": [
+      "rot13",
+      "caesar cipher",
+      "shift cipher",
+      "text"
+    ],
+    "aliases": [
+      "caesar shift",
+      "rot 13"
+    ],
+    "icon": "KeyRound",
+    "config": {
+      "mode": "caesar-cipher",
+      "defaultValue": "ForgeKit Offline Tools",
+      "defaultShift": 13
+    },
+    "seo": {
+      "title": "ROT13 & Caesar Cipher Converter – ForgeKit",
+      "description": "Encode or decode ROT13 and custom Caesar shift ciphers with brute-force 25-shift preview. 100% private and free offline browser utility."
+    }
+  },
+  {
+    "id": "timezone-meeting-planner",
+    "name": "Timezone Converter & Meeting Planner",
+    "slug": "timezone-meeting-planner",
+    "category": "converters",
+    "engine": "date-utility",
+    "description": "Slide UTC time to compare working-hour overlap across global cities simultaneously.",
+    "tags": [
+      "timezone",
+      "meeting planner",
+      "utc",
+      "ist",
+      "est",
+      "overlap"
+    ],
+    "aliases": [
+      "meeting time planner",
+      "time zone overlap"
+    ],
+    "icon": "Clock",
+    "popular": true,
+    "config": {
+      "mode": "timezone-planner"
+    },
+    "seo": {
+      "title": "Timezone Converter & Meeting Planner – ForgeKit",
+      "description": "Slide UTC time to compare working-hour overlap across global cities simultaneously. 100% private and free offline browser utility."
     }
   }
 ]

@@ -11,17 +11,15 @@ import { ToolCard } from '@/components/ToolCard';
 import { NotFoundPage } from './NotFoundPage';
 
 const DISCLAIMER_COPY: Record<ToolDisclaimerType, string> = {
-  investment:
-    'Illustrative estimate based on your entered assumptions—not financial advice or guaranteed returns.',
-  loan:
-    'Mathematical estimate only—actual bank interest rates, fees, and loan approval terms may vary.',
-  health:
-    'For general informational purposes only—not medical advice. Consult a qualified healthcare professional.',
-  stock: 'For reference calculations only—not investment or trading advice.',
-  hardware:
-    'Approximate estimate only—verify specifications with a certified technician or manufacturer before purchasing.',
-  security:
-    '100% client-side—your inputs and generated secrets run locally and never leave your browser.'
+  finance: 'Estimates for information only. Not financial, tax, legal or medical advice.',
+  health: 'Estimates for information only. Not medical or health advice.',
+  university: "Formula varies by university; check your university's rule.",
+  land: 'Varies by region; not for legal or property use.',
+  holidays: 'Holidays vary by country.',
+  sizing: 'Sizes vary by brand.',
+  verify: 'Verify before submitting or sharing.',
+  sha1: 'Not for passwords or security.',
+  rng: 'Not for gambling or cryptographic use.'
 };
 
 interface ToolPageProps {
@@ -153,21 +151,31 @@ export function ToolPage({
         </div>
       </header>
 
-      {/* Contextual Disclaimer Banner */}
-      {tool.disclaimer && DISCLAIMER_COPY[tool.disclaimer] && (
-        <aside
-          role="note"
-          aria-label="Tool notice"
-          className="glass px-4 sm:px-5 py-3 flex items-start gap-3 text-xs sm:text-sm fk-text-secondary"
-        >
-          {tool.disclaimer === 'security' ? (
-            <ShieldCheck className="w-4 h-4 fk-icon-accent shrink-0 mt-0.5" aria-hidden="true" />
-          ) : (
-            <Info className="w-4 h-4 fk-icon-accent shrink-0 mt-0.5" aria-hidden="true" />
+      {/* Contextual Disclaimer Banner & Local Privacy Badge */}
+      {(tool.disclaimer && DISCLAIMER_COPY[tool.disclaimer]) || tool.privacyBadge ? (
+        <div className="space-y-2.5">
+          {tool.disclaimer && DISCLAIMER_COPY[tool.disclaimer] && (
+            <aside
+              role="note"
+              aria-label="Tool notice"
+              className="glass px-4 sm:px-5 py-3 flex items-start gap-3 text-xs sm:text-sm fk-text-secondary"
+            >
+              <Info className="w-4 h-4 fk-icon-accent shrink-0 mt-0.5" aria-hidden="true" />
+              <p className="leading-relaxed">{DISCLAIMER_COPY[tool.disclaimer]}</p>
+            </aside>
           )}
-          <p className="leading-relaxed">{DISCLAIMER_COPY[tool.disclaimer]}</p>
-        </aside>
-      )}
+          {tool.privacyBadge && (
+            <div
+              role="note"
+              aria-label="Browser privacy notice"
+              className="glass px-4 sm:px-5 py-2.5 inline-flex items-center gap-2.5 text-xs sm:text-sm font-medium fk-text-primary"
+            >
+              <ShieldCheck className="w-4 h-4 fk-icon-accent shrink-0" aria-hidden="true" />
+              <span>Runs 100% in your browser — nothing is uploaded</span>
+            </div>
+          )}
+        </div>
+      ) : null}
 
       {/* Engine Mount */}
       <EngineMount tool={tool} />

@@ -1,21 +1,21 @@
-# ForgeKit — Complete Tool Directory (610 Tools)
+# ForgeKit — Complete Tool Directory (507 Tools)
 
-All 610 utilities run 100% client-side in your browser with zero backend calls and full offline PWA support.
+All 507 utilities run 100% client-side in your browser with zero backend calls and full offline PWA support.
 
 ## Categories Overview
 
 | # | Category | Registry | Tools |
 | ---: | --- | --- | ---: |
-| 1 | [Converters](#converters-152) (Unit & Data Converters) | `src/registry/converters.json` | 152 |
-| 2 | [Calculators](#calculators-154) (Math & Finance Calculators) | `src/registry/calculators.json` | 154 |
-| 3 | [Text](#text-90) (Text & Writing) | `src/registry/text.json` | 90 |
-| 4 | [Developer](#developer-82) (Developer Utilities) | `src/registry/developer.json` | 82 |
-| 5 | [Image & PDF](#image-pdf-57) (Image & PDF) | `src/registry/image-pdf.json` | 57 |
-| 6 | [Visual](#visual-43) (Visual & CSS) | `src/registry/visual.json` | 43 |
-| 7 | [Date & Everyday](#date-everyday-32) (Date & Everyday) | `src/registry/date-everyday.json` | 32 |
-| | **Total** | | **610** |
+| 1 | [Converters](#converters-157) (Unit & Data Converters) | `src/registry/converters.json` | 157 |
+| 2 | [Calculators](#calculators-160) (Math, CS & Finance Calculators) | `src/registry/calculators.json` | 160 |
+| 3 | [Text](#text-50) (Text & Writing) | `src/registry/text.json` | 50 |
+| 4 | [Developer](#developer-56) (Developer Utilities) | `src/registry/developer.json` | 56 |
+| 5 | [Image & PDF](#image-pdf-40) (Image & PDF) | `src/registry/image-pdf.json` | 40 |
+| 6 | [Visual](#visual-21) (Visual & CSS) | `src/registry/visual.json` | 21 |
+| 7 | [Date & Everyday](#date-everyday-23) (Date & Everyday) | `src/registry/date-everyday.json` | 23 |
+| | **Total** | | **507** |
 
-## Converters (152)
+## Converters (157)
 
 1. **Length Converter** — Convert instantaneously between meters, kilometers, centimeters, millimeters, miles, yards, feet, inches, and nautical miles.
 2. **Kilometers to Miles Converter** — Convert Kilometer (km) to Mile (mi) directly in your browser with full length comparison table.
@@ -169,346 +169,291 @@ All 610 utilities run 100% client-side in your browser with zero backend calls a
 150. **Sound Pressure Converter (Pa / µPa / bar)** — Convert acoustic sound pressure values across Pascal (Pa), mPa, µPa, and µbar.
 151. **Typography & Print Unit Converter (pt / pica / twip)** — Convert desktop publishing and print units across Points (pt), Picas (pc), Twips, Millimeters, and Inches.
 152. **Points to Millimeters Converter** — Convert Point (DTP) (pt) to Millimeter (mm) directly in your browser with full typography comparison table.
+153. **Number to Words (Indian & International)** — Spell numbers out in both Indian (Lakh / Crore) and International (Million / Billion) formats.
+154. **Text to Binary / Hex / ASCII Converter** — Convert UTF-8 text into binary, hexadecimal, decimal ASCII codes, octal, and back.
+155. **Morse Code Translator** — Encode plain text into ITU Morse code dots and dashes or decode Morse back to text.
+156. **ROT13 & Caesar Cipher Converter** — Encode or decode ROT13 and custom Caesar shift ciphers with brute-force 25-shift preview.
+157. **Timezone Converter & Meeting Planner** — Slide UTC time to compare working-hour overlap across global cities simultaneously.
 
-## Calculators (154)
+## Calculators (160)
 
 1. **EMI Calculator** — Calculate monthly loan EMI, total interest payable, principal vs. interest visual split, and yearly amortization schedule.
 2. **SIP Calculator** — Project Systematic Investment Plan (SIP) mutual fund wealth, total invested amount, estimated returns, and yearly growth.
 3. **Compound Interest Calculator** — Compute compound interest maturity value, effective annual yield, and period breakdown across compounding frequencies.
-4. **GST Calculator** — Add or remove GST (5%, 12%, 18%, 28%) with instant Net Amount, GST Amount, CGST/SGST split, and Gross Total.
-5. **BMI & Body Composition Calculator** — Compute Body Mass Index (BMI), WHO classification, healthy weight range, BMI Prime, and Ponderal Index.
-6. **Home Loan EMI Calculator** — Calculate monthly Home Loan EMI, total interest payable, and full yearly amortization schedule.
-7. **Car Loan EMI Calculator** — Calculate monthly Car Loan EMI, total interest payable, and full yearly amortization schedule.
-8. **Personal Loan EMI Calculator** — Calculate monthly Personal Loan EMI, total interest payable, and full yearly amortization schedule.
-9. **Education Loan EMI Calculator** — Calculate monthly Education Loan EMI, total interest payable, and full yearly amortization schedule.
-10. **Two-Wheeler / Bike Loan EMI Calculator** — Calculate monthly Two-Wheeler / Bike Loan EMI, total interest payable, and full yearly amortization schedule.
-11. **Gold Loan EMI Calculator** — Calculate monthly Gold Loan EMI, total interest payable, and full yearly amortization schedule.
-12. **Business Loan EMI Calculator** — Calculate monthly Business Loan EMI, total interest payable, and full yearly amortization schedule.
-13. **USD Mortgage Payment Calculator** — Calculate monthly USD Mortgage Payment, total interest payable, and full yearly amortization schedule.
-14. **15-Year Mortgage EMI Calculator** — Calculate monthly 15-Year Mortgage EMI, total interest payable, and full yearly amortization schedule.
-15. **30-Year Mortgage EMI Calculator** — Calculate monthly 30-Year Mortgage EMI, total interest payable, and full yearly amortization schedule.
-16. **Mutual Fund Wealth SIP Calculator** — Estimate future corpus, invested capital, and yearly returns for Mutual Fund Wealth SIP.
-17. **ELSS Tax Saver SIP Calculator** — Estimate future corpus, invested capital, and yearly returns for ELSS Tax Saver SIP.
-18. **Crorepati Target SIP Planner** — Estimate future corpus, invested capital, and yearly returns for Crorepati Target SIP Planner.
-19. **USD Monthly Investment Calculator** — Estimate future corpus, invested capital, and yearly returns for USD Monthly Investment.
-20. **Fixed Deposit (FD) Quarterly Compounding Calculator** — Project maturity value and accrued compound interest for Fixed Deposit (FD) Quarterly Compounding.
-21. **Lumpsum Mutual Fund Calculator** — Project maturity value and accrued compound interest for Lumpsum Mutual Fund.
-22. **Daily Compounding Yield Calculator** — Project maturity value and accrued compound interest for Daily Compounding Yield.
-23. **Half-Yearly Compound Interest Calculator** — Project maturity value and accrued compound interest for Half-Yearly Compound Interest.
-24. **GST 5% Calculator (Add / Remove)** — Instantly add or extract 5% GST with CGST (2.5%) and SGST (2.5%) split.
-25. **GST 12% Calculator (Add / Remove)** — Instantly add or extract 12% GST with CGST (6%) and SGST (6%) split.
-26. **GST 18% Calculator (Add / Remove)** — Instantly add or extract 18% GST with CGST (9%) and SGST (9%) split.
-27. **GST 28% Calculator (Add / Remove)** — Instantly add or extract 28% GST with CGST (14%) and SGST (14%) split.
-28. **Simple Interest Calculator** — Compute simple interest and total maturity value from principal, annual rate, and time in years.
-29. **CAGR (Compound Annual Growth Rate) Calculator** — Calculate Compound Annual Growth Rate (CAGR %) between initial and ending investment values.
-30. **ROI (Return on Investment) Calculator** — Measure Return on Investment percentage and net profit from cost and final value.
-31. **Rule of 72 (Doubling Time) Calculator** — Estimate how many years it takes to double an investment at a given annual return rate.
-32. **Recurring Deposit (RD) Calculator** — Estimate Recurring Deposit maturity amount and interest earned with quarterly compounding.
-33. **PPF (Public Provident Fund) Calculator** — Estimate long-term tax-free PPF corpus from yearly contribution and compounding tenure.
-34. **EPF Retirement Corpus Estimator** — Project Employee Provident Fund savings from monthly combined contribution, current rate, and service years.
-35. **NPS Pension Corpus Calculator** — Project National Pension System wealth and 40% annuity allocation at retirement.
-36. **Step-Up SIP Estimator** — Approximate SIP corpus with an annual step-up percentage boost.
-37. **SWP (Systematic Withdrawal) Calculator** — Estimate remaining corpus after regular monthly withdrawals and annual portfolio returns.
-38. **Inflation Purchasing Power Calculator** — Calculate future cost of today’s expenses adjusted for annual inflation.
-39. **FIRE / Retirement Corpus Calculator (25× Rule)** — Calculate your Financial Independence (FIRE) target corpus from monthly expenses and withdrawal rate.
-40. **Income Tax Estimator (India New Regime)** — Estimate annual tax liability with ₹75,000 standard deduction and New Regime progressive slabs.
-41. **HRA Tax Exemption Calculator** — Compute eligible House Rent Allowance (HRA) tax exemption under Old Regime rules.
-42. **CTC to Monthly In-Hand Salary Estimator** — Estimate monthly take-home pay from annual CTC after employer PF, employee PF, and tax deductions.
-43. **Gratuity Calculator (India)** — Calculate statutory employee gratuity using (15 × Last Drawn Salary × Years) / 26.
-44. **VAT / Sales Tax Calculator** — Compute Value Added Tax (VAT) or sales tax and total price from net amount.
-45. **Reverse VAT / Tax Extractor** — Extract pre-tax price and tax component from a tax-inclusive gross total.
-46. **Loan Prepayment Interest Impact Estimator** — Estimate interest saved when making a lump-sum principal prepayment on a loan.
-47. **Credit Card Revolving Interest Calculator** — Calculate monthly and annualized interest charges on an unpaid credit card balance.
-48. **Break-Even Point Calculator** — Find how many units you must sell to cover fixed costs given unit price and variable cost.
-49. **Profit Margin & Markup Calculator** — Calculate gross profit margin %, markup %, and net profit from cost and selling price.
-50. **Markup to Selling Price Calculator** — Compute final selling price and margin % from unit cost and desired markup percentage.
-51. **Discount & Sale Price Calculator** — Calculate sale price and money saved from original price and discount percentage.
-52. **Stacked / Double Discount Calculator** — Calculate true final price when two sequential discounts (e.g. 20% + 10% off) are applied.
-53. **Restaurant Tip & Bill Split Calculator** — Split a restaurant bill evenly across people including tip percentage.
-54. **Hourly Wage to Annual Salary Calculator** — Convert hourly pay rate into weekly, monthly, and annual salary.
-55. **Annual Salary to Hourly Rate Calculator** — Convert annual compensation into equivalent hourly, daily, and weekly rates.
-56. **Sales Commission Calculator** — Calculate sales commission earned and total payout with base salary.
-57. **Unit Price & Value Comparator** — Find exact cost per unit (gram, ml, piece) to spot the best grocery or bulk deal.
-58. **BMR (Basal Metabolic Rate) Calculator** — Calculate resting Basal Metabolic Rate (Mifflin-St Jeor equation) in kcal/day.
-59. **TDEE (Total Daily Energy Expenditure) Calculator** — Estimate daily maintenance calories based on BMR and weekly physical activity level.
-60. **Daily Water Intake Calculator** — Estimate recommended daily hydration in liters based on body weight and exercise duration.
-61. **Ideal Body Weight Calculator (Devine Formula)** — Estimate ideal body weight range based on height in centimeters.
-62. **Daily Protein Intake Calculator** — Calculate recommended daily protein in grams based on weight and fitness goal.
-63. **Target Heart Rate & Cardio Zones Calculator** — Calculate Maximum Heart Rate (220 − age) and Zone 2 fat-burn / aerobic training range.
-64. **Running Pace & Speed Calculator** — Compute running pace in min/km and average speed in km/h from distance and finish time.
-65. **Body Fat % Estimator (BMI Method)** — Estimate body fat percentage using age, weight, height, and sex via Deurenberg formula.
-66. **Waist-to-Height Ratio (WHtR) Calculator** — Check central adiposity health index (target < 0.50) from waist circumference and height.
-67. **1RM (One-Rep Max) Strength Calculator** — Estimate your barbell one-rep maximum using Epley formula from lifted weight and reps.
-68. **Sleep Cycle (90-Min) Duration Calculator** — Calculate total sleep hours and optimal 90-minute REM/deep cycles.
-69. **Daily Steps to Distance & Calories Calculator** — Convert daily step count into kilometers walked and estimated calories burned.
-70. **CGPA to Percentage Calculator (CBSE / Univ)** — Convert 10-point CGPA to Percentage using standard 9.5× multiplier or custom university scale.
-71. **Percentage to CGPA Calculator** — Convert academic percentage marks back into 10-point CGPA.
-72. **College Attendance 75% Calculator** — Check current attendance percentage and how many classes you can bunk or must attend for 75%.
-73. **Percentage Calculator (X% of Y)** — Compute X percent of Y, percentage share, and increase/decrease helpers.
-74. **Percentage Increase / Decrease Calculator** — Measure percentage growth or decline from an old value to a new value.
-75. **Quadratic Equation Roots Solver (ax² + bx + c = 0)** — Compute discriminant Δ = b² − 4ac and real roots x₁, x₂ for quadratic equations.
-76. **Permutation Calculator (nPr)** — Compute ordered arrangements nPr = n! / (n − r)! instantly.
-77. **Combination Calculator (nCr)** — Compute unordered combinations nCr = n! / (r! (n − r)!) instantly.
-78. **Z-Score (Standard Score) Calculator** — Compute statistical Z-score = (x − μ) / σ from value, population mean, and standard deviation.
-79. **Circle Area & Circumference Calculator** — Calculate circle area (πr²), circumference (2πr), and diameter from radius.
-80. **Sphere Volume & Surface Area Calculator** — Calculate sphere volume (4/3 πr³) and surface area (4πr²) from radius.
-81. **Triangle Area & Hypotenuse Calculator** — Compute triangle area (½ × base × height) and right-triangle hypotenuse.
-82. **Cylinder Volume & Surface Area Calculator** — Calculate cylinder volume (πr²h) and total surface area from radius and height.
-83. **Cone Volume & Slant Height Calculator** — Calculate right circular cone volume (⅓ πr²h) and slant height.
-84. **Ohm's Law Calculator (V = I × R & Power)** — Compute Voltage (V) and Electrical Power (W) from Current (A) and Resistance (Ω).
-85. **Electrical Current Calculator (I = P / V)** — Compute Current (Amperes) and effective Resistance (Ω) from Power (W) and Voltage (V).
-86. **Resistor Voltage Divider Calculator** — Compute output voltage Vout = Vin × R2 / (R1 + R2) for resistive voltage dividers.
-87. **Parallel & Series Resistor Calculator** — Calculate equivalent parallel and series resistance for two resistors R1 and R2.
-88. **Fuel Cost per Km & Trip Cost Calculator** — Calculate exact running fuel cost per kilometer and total trip fuel expense.
-89. **EV Charging Cost & Range Calculator** — Calculate full battery charging cost from battery kWh capacity and electricity tariff.
-90. **Speed, Distance & Travel Time Calculator** — Calculate travel time in hours and minutes from trip distance and average speed.
-91. **Kinetic Energy Calculator (½mv²)** — Compute mechanical kinetic energy in Joules from mass (kg) and velocity (m/s).
-92. **Weighted Grade Calculator** — Compute overall percentage from Exam, Assignment, and Project scores.
-93. **3-Number Mean Average Calculator** — Calculate arithmetic mean of three values.
-94. **2-Value Percentage Difference Calculator** — Find symmetric percentage difference between two positive numbers.
-95. **Ratio & Proportion Cross-Multiplier (A:B = C:X)** — Solve missing proportion value X in A : B = C : X.
-96. **Rectangle Area & Perimeter Calculator** — Compute rectangle area, perimeter, and diagonal from length and width.
-97. **Cube Volume & Surface Area Calculator** — Calculate cube volume (a³) and surface area (6a²).
-98. **Square Area & Diagonal Calculator** — Calculate area and diagonal of a square from side length.
-99. **Trapezoid Area Calculator** — Calculate trapezoid area ½(a + b)h.
-100. **Ohm Law Resistance Calculator (R = V / I)** — Compute electrical resistance in Ohms from Voltage and Current.
-101. **Capacitor Stored Energy Calculator (½CV²)** — Calculate energy stored in a capacitor in Joules.
-102. **Electricity Appliance Running Cost Calculator** — Estimate monthly electricity bill for an appliance based on wattage, hours/day, and tariff.
-103. **Solar Panel Daily Output Estimator** — Estimate daily kWh generated from solar system kW size and peak sun hours.
-104. **Freelance Day Rate & Project Fee Calculator** — Estimate project quote from estimated hours, hourly rate, and buffer %.
-105. **SaaS Annual Recurring Revenue (ARR) Calculator** — Calculate ARR and Annual Net Revenue from MRR and monthly churn %.
-106. **Customer Acquisition Cost (CAC) Calculator** — Compute Customer Acquisition Cost from total marketing spend and new customers.
-107. **Customer Lifetime Value (LTV) Calculator** — Estimate SaaS Customer Lifetime Value from ARPA, gross margin %, and monthly churn %.
-108. **ROAS (Return on Ad Spend) Calculator** — Measure Return on Ad Spend multiple from ad revenue and ad spend.
-109. **Click-Through Rate (CTR) Calculator** — Calculate ad or email Click-Through Rate % from clicks and impressions.
-110. **Conversion Rate Calculator** — Compute conversion rate % from conversions and total visitors.
-111. **CPA (Cost Per Acquisition) Calculator** — Compute Cost Per Acquisition from ad budget and total conversions.
-112. **Gross Rental Yield Calculator** — Calculate annual gross rental yield % for a real estate property.
-113. **Price-to-Rent Ratio Calculator** — Compare buying vs renting using property price divided by annual rent.
-114. **Debt-to-Income (DTI) Ratio Calculator** — Calculate monthly Debt-to-Income percentage for loan eligibility checks.
-115. **Emergency Fund Target Calculator** — Determine your 6-to-12 month emergency cash reserve goal.
-116. **Savings Rate Percentage Calculator** — Measure monthly savings rate % out of net take-home income.
-117. **Stock Average Price Calculator** — Calculate new average buy price after averaging down or up across two stock purchases.
-118. **Dividend Yield Calculator** — Compute annual dividend yield % from annual dividend per share and share price.
-119. **PE Ratio Calculator** — Compute Price-to-Earnings (P/E) multiple from stock price and EPS.
-120. **Force Calculator (F = m × a)** — Calculate mechanical force in Newtons from mass (kg) and acceleration (m/s²).
-121. **Density Calculator (ρ = m / V)** — Compute material density from mass and volume.
-122. **Gravitational Potential Energy (mgh)** — Calculate gravitational potential energy in Joules.
-123. **Ideal Gas Law Pressure Estimator (PV = nRT)** — Compute gas pressure in Pascals from moles (n), temperature (K), and volume (m³).
-124. **Molarity Concentration Calculator** — Calculate solution molarity (mol/L) from moles of solute and liters of solution.
-125. **pH from [H+] Concentration Calculator** — Calculate pH = -log₁₀([H⁺]) from hydrogen ion molarity.
-126. **BMI Imperial (lbs & inches) Calculator** — Compute Body Mass Index using US pounds and inches.
-127. **Calorie Deficit Fat Loss Pace Estimator** — Estimate weekly weight loss in kg from daily calorie deficit (7700 kcal ≈ 1 kg).
-128. **Lean Body Mass (Boer Formula) Calculator** — Estimate fat-free lean body mass in kg from weight and height.
-129. **Waist-to-Hip Ratio (WHR) Calculator** — Compute waist-to-hip ratio from waist and hip circumferences.
-130. **Marathon Finish Time Predictor** — Predict marathon (42.195 km) finish time in minutes from your target pace (min/km).
-131. **Half Marathon (21.1 km) Finish Predictor** — Predict half-marathon finish time in minutes from target min/km pace.
-132. **5K Race Time Predictor** — Calculate 5K finish time in minutes from average pace.
-133. **10K Race Time Predictor** — Calculate 10K finish time in minutes from average pace.
-134. **Caffeine Half-Life Estimator (5h Half-Life)** — Estimate remaining caffeine in mg after a given number of hours.
-135. **Screen Aspect Diagonal (Pythagoras) Calculator** — Compute display diagonal inches from width and height inches.
-136. **3D Printing Filament Cost Calculator** — Calculate material cost of a 3D print from spool price and grams used.
-137. **Audio Delay Distance Calculator (Sound Speed)** — Compute acoustic delay in milliseconds for speaker distance in meters.
-138. **Download Time Estimator** — Estimate file download time in seconds from file size (MB) and internet speed (Mbps).
-139. **Video File Size Estimator (Mbps × Minutes)** — Estimate recorded video size in GB from bitrate (Mbps) and duration (minutes).
-140. **Data Transfer Monthly Bandwidth Estimator** — Calculate total monthly bandwidth (GB) from daily active users and page weight (MB).
-141. **Probability Single Event Calculator** — Compute event probability % and odds from favorable outcomes and total outcomes.
-142. **Compound Probability (Independent Events)** — Compute P(A and B) % for two independent events.
-143. **Simple Payback Period Calculator** — Compute investment payback period in years from initial cost and annual cash inflow.
-144. **Working Capital Calculator** — Compute net working capital from current assets and current liabilities.
-145. **Current Ratio (Liquidity) Calculator** — Compute accounting Current Ratio = Current Assets / Current Liabilities.
-146. **Debt-to-Equity Ratio Calculator** — Calculate corporate Debt-to-Equity leverage ratio.
-147. **EBITDA Margin Calculator** — Compute EBITDA margin percentage from EBITDA and total revenue.
-148. **Inventory Turnover Days (DIO) Calculator** — Compute Days Inventory Outstanding from inventory value and annual COGS.
-149. **Runway Months (Startup Cash Burn) Calculator** — Calculate how many months of cash runway remain from cash balance and net monthly burn.
-150. **Paint Coverage & Cans Estimator** — Estimate liters of wall paint required from wall area (sq ft) and coats.
-151. **Tile Quantity Estimator (with 10% Waste)** — Calculate number of floor tiles needed for a room including 10% cutting waste.
-152. **AC Tonnage Room Size Estimator** — Estimate recommended Air Conditioner tonnage from room area in square feet.
-153. **UPS / Inverter Battery Backup Calculator** — Estimate inverter/UPS backup hours from battery Ah, voltage, and connected load watts.
-154. **Cloud Server Monthly Cost Estimator** — Compute monthly cloud VM cost from hourly instance price ($/hr) × 730 hours.
+4. **BMI & Body Composition Calculator** — Compute Body Mass Index (BMI), WHO classification, healthy weight range, BMI Prime, and Ponderal Index.
+5. **Home Loan EMI Calculator** — Calculate monthly Home Loan EMI, total interest payable, and full yearly amortization schedule.
+6. **Car Loan EMI Calculator** — Calculate monthly Car Loan EMI, total interest payable, and full yearly amortization schedule.
+7. **Personal Loan EMI Calculator** — Calculate monthly Personal Loan EMI, total interest payable, and full yearly amortization schedule.
+8. **Education Loan EMI Calculator** — Calculate monthly Education Loan EMI, total interest payable, and full yearly amortization schedule.
+9. **Two-Wheeler / Bike Loan EMI Calculator** — Calculate monthly Two-Wheeler / Bike Loan EMI, total interest payable, and full yearly amortization schedule.
+10. **Gold Loan EMI Calculator** — Calculate monthly Gold Loan EMI, total interest payable, and full yearly amortization schedule.
+11. **Business Loan EMI Calculator** — Calculate monthly Business Loan EMI, total interest payable, and full yearly amortization schedule.
+12. **USD Mortgage Payment Calculator** — Calculate monthly USD Mortgage Payment, total interest payable, and full yearly amortization schedule.
+13. **15-Year Mortgage EMI Calculator** — Calculate monthly 15-Year Mortgage EMI, total interest payable, and full yearly amortization schedule.
+14. **30-Year Mortgage EMI Calculator** — Calculate monthly 30-Year Mortgage EMI, total interest payable, and full yearly amortization schedule.
+15. **Mutual Fund Wealth SIP Calculator** — Estimate future corpus, invested capital, and yearly returns for Mutual Fund Wealth SIP.
+16. **ELSS SIP Calculator** — Estimate future corpus, invested capital, and yearly returns for an equity-linked systematic investment plan.
+17. **Crorepati Target SIP Planner** — Estimate future corpus, invested capital, and yearly returns for Crorepati Target SIP Planner.
+18. **USD Monthly Investment Calculator** — Estimate future corpus, invested capital, and yearly returns for USD Monthly Investment.
+19. **Fixed Deposit (FD) Quarterly Compounding Calculator** — Project maturity value and accrued compound interest for Fixed Deposit (FD) Quarterly Compounding.
+20. **Lumpsum Mutual Fund Calculator** — Project maturity value and accrued compound interest for Lumpsum Mutual Fund.
+21. **Daily Compounding Yield Calculator** — Project maturity value and accrued compound interest for Daily Compounding Yield.
+22. **Half-Yearly Compound Interest Calculator** — Project maturity value and accrued compound interest for Half-Yearly Compound Interest.
+23. **Simple Interest Calculator** — Compute simple interest and total maturity value from principal, annual rate, and time in years.
+24. **CAGR (Compound Annual Growth Rate) Calculator** — Calculate Compound Annual Growth Rate (CAGR %) between initial and ending investment values.
+25. **ROI (Return on Investment) Calculator** — Measure Return on Investment percentage and net profit from cost and final value.
+26. **Rule of 72 (Doubling Time) Calculator** — Estimate how many years it takes to double an investment at a given annual return rate.
+27. **Recurring Deposit (RD) Calculator** — Estimate Recurring Deposit maturity amount and interest earned with quarterly compounding.
+28. **Step-Up SIP Estimator** — Approximate SIP corpus with an annual step-up percentage boost.
+29. **SWP (Systematic Withdrawal) Calculator** — Estimate remaining corpus after regular monthly withdrawals and annual portfolio returns.
+30. **Inflation Purchasing Power Calculator** — Calculate future cost of today’s expenses adjusted for annual inflation.
+31. **FIRE / Retirement Corpus Calculator (25× Rule)** — Calculate your Financial Independence (FIRE) target corpus from monthly expenses and withdrawal rate.
+32. **Loan Prepayment Interest Impact Estimator** — Estimate interest saved when making a lump-sum principal prepayment on a loan.
+33. **Credit Card Revolving Interest Calculator** — Calculate monthly and annualized interest charges on an unpaid credit card balance.
+34. **Break-Even Point Calculator** — Find how many units you must sell to cover fixed costs given unit price and variable cost.
+35. **Profit Margin & Markup Calculator** — Calculate gross profit margin %, markup %, and net profit from cost and selling price.
+36. **Markup to Selling Price Calculator** — Compute final selling price and margin % from unit cost and desired markup percentage.
+37. **Discount & Sale Price Calculator** — Calculate sale price and money saved from original price and discount percentage.
+38. **Stacked / Double Discount Calculator** — Calculate true final price when two sequential discounts (e.g. 20% + 10% off) are applied.
+39. **Restaurant Tip & Bill Split Calculator** — Split a restaurant bill evenly across people including tip percentage.
+40. **Hourly Wage to Annual Salary Calculator** — Convert hourly pay rate into weekly, monthly, and annual salary.
+41. **Annual Salary to Hourly Rate Calculator** — Convert annual compensation into equivalent hourly, daily, and weekly rates.
+42. **Sales Commission Calculator** — Calculate sales commission earned and total payout with base salary.
+43. **Unit Price & Value Comparator** — Find exact cost per unit (gram, ml, piece) to spot the best grocery or bulk deal.
+44. **BMR (Basal Metabolic Rate) Calculator** — Calculate resting Basal Metabolic Rate (Mifflin-St Jeor equation) in kcal/day.
+45. **TDEE (Total Daily Energy Expenditure) Calculator** — Estimate daily maintenance calories based on BMR and weekly physical activity level.
+46. **Daily Water Intake Calculator** — Estimate recommended daily hydration in liters based on body weight and exercise duration.
+47. **Ideal Body Weight Calculator (Devine Formula)** — Estimate ideal body weight range based on height in centimeters.
+48. **Daily Protein Intake Calculator** — Calculate recommended daily protein in grams based on weight and fitness goal.
+49. **Target Heart Rate & Cardio Zones Calculator** — Calculate Maximum Heart Rate (220 − age) and Zone 2 fat-burn / aerobic training range.
+50. **Running Pace & Speed Calculator** — Compute running pace in min/km and average speed in km/h from distance and finish time.
+51. **Body Fat % Estimator (BMI Method)** — Estimate body fat percentage using age, weight, height, and sex via Deurenberg formula.
+52. **Waist-to-Height Ratio (WHtR) Calculator** — Check central adiposity health index (target < 0.50) from waist circumference and height.
+53. **1RM (One-Rep Max) Strength Calculator** — Estimate your barbell one-rep maximum using Epley formula from lifted weight and reps.
+54. **Sleep Cycle (90-Min) Duration Calculator** — Calculate total sleep hours and optimal 90-minute REM/deep cycles.
+55. **Daily Steps to Distance & Calories Calculator** — Convert daily step count into kilometers walked and estimated calories burned.
+56. **CGPA to Percentage Calculator (CBSE / Univ)** — Convert 10-point CGPA to Percentage using standard 9.5× multiplier or custom university scale.
+57. **Percentage to CGPA Calculator** — Convert academic percentage marks back into 10-point CGPA.
+58. **College Attendance 75% Calculator** — Check current attendance percentage and how many classes you can bunk or must attend for 75%.
+59. **Percentage Calculator (X% of Y)** — Compute X percent of Y, percentage share, and increase/decrease helpers.
+60. **Percentage Increase / Decrease Calculator** — Measure percentage growth or decline from an old value to a new value.
+61. **Quadratic Equation Roots Solver (ax² + bx + c = 0)** — Compute discriminant Δ = b² − 4ac and real roots x₁, x₂ for quadratic equations.
+62. **Permutation Calculator (nPr)** — Compute ordered arrangements nPr = n! / (n − r)! instantly.
+63. **Combination Calculator (nCr)** — Compute unordered combinations nCr = n! / (r! (n − r)!) instantly.
+64. **Z-Score (Standard Score) Calculator** — Compute statistical Z-score = (x − μ) / σ from value, population mean, and standard deviation.
+65. **Circle Area & Circumference Calculator** — Calculate circle area (πr²), circumference (2πr), and diameter from radius.
+66. **Sphere Volume & Surface Area Calculator** — Calculate sphere volume (4/3 πr³) and surface area (4πr²) from radius.
+67. **Triangle Area & Hypotenuse Calculator** — Compute triangle area (½ × base × height) and right-triangle hypotenuse.
+68. **Cylinder Volume & Surface Area Calculator** — Calculate cylinder volume (πr²h) and total surface area from radius and height.
+69. **Cone Volume & Slant Height Calculator** — Calculate right circular cone volume (⅓ πr²h) and slant height.
+70. **Ohm's Law Calculator** — Compute voltage (V = I × R), electrical power (W), and resistance equivalents from current and load.
+71. **Resistor Voltage Divider Calculator** — Compute output voltage Vout = Vin × R2 / (R1 + R2) for resistive voltage dividers.
+72. **Parallel & Series Resistor Calculator** — Calculate equivalent parallel and series resistance for two resistors R1 and R2.
+73. **Fuel Cost per Km & Trip Cost Calculator** — Calculate exact running fuel cost per kilometer and total trip fuel expense.
+74. **EV Charging Cost & Range Calculator** — Calculate full battery charging cost from battery kWh capacity and electricity tariff.
+75. **Speed, Distance & Travel Time Calculator** — Calculate travel time in hours and minutes from trip distance and average speed.
+76. **Kinetic Energy Calculator (½mv²)** — Compute mechanical kinetic energy in Joules from mass (kg) and velocity (m/s).
+77. **Weighted Grade Calculator** — Compute overall percentage from Exam, Assignment, and Project scores.
+78. **Statistics Calculator** — Calculate mean, median, mode, population & sample standard deviation, variance, range, min, max, and sum from any list of numbers.
+79. **2-Value Percentage Difference Calculator** — Find symmetric percentage difference between two positive numbers.
+80. **Ratio & Proportion Cross-Multiplier (A:B = C:X)** — Solve missing proportion value X in A : B = C : X.
+81. **Rectangle Area & Perimeter Calculator** — Compute rectangle area, perimeter, and diagonal from length and width.
+82. **Cube Volume & Surface Area Calculator** — Calculate cube volume (a³) and surface area (6a²).
+83. **Square Area & Diagonal Calculator** — Calculate area and diagonal of a square from side length.
+84. **Trapezoid Area Calculator** — Calculate trapezoid area ½(a + b)h.
+85. **Capacitor Stored Energy Calculator (½CV²)** — Calculate energy stored in a capacitor in Joules.
+86. **Electricity Appliance Running Cost Calculator** — Estimate monthly electricity bill for an appliance based on wattage, hours/day, and tariff.
+87. **Solar Panel Daily Output Estimator** — Estimate daily kWh generated from solar system kW size and peak sun hours.
+88. **Freelance Day Rate & Project Fee Calculator** — Estimate project quote from estimated hours, hourly rate, and buffer %.
+89. **SaaS Annual Recurring Revenue (ARR) Calculator** — Calculate ARR and Annual Net Revenue from MRR and monthly churn %.
+90. **Customer Acquisition Cost (CAC) Calculator** — Compute Customer Acquisition Cost from total marketing spend and new customers.
+91. **Customer Lifetime Value (LTV) Calculator** — Estimate SaaS Customer Lifetime Value from ARPA, gross margin %, and monthly churn %.
+92. **ROAS (Return on Ad Spend) Calculator** — Measure Return on Ad Spend multiple from ad revenue and ad spend.
+93. **Click-Through Rate (CTR) Calculator** — Calculate ad or email Click-Through Rate % from clicks and impressions.
+94. **Conversion Rate Calculator** — Compute conversion rate % from conversions and total visitors.
+95. **CPA (Cost Per Acquisition) Calculator** — Compute Cost Per Acquisition from ad budget and total conversions.
+96. **Gross Rental Yield Calculator** — Calculate annual gross rental yield % for a real estate property.
+97. **Price-to-Rent Ratio Calculator** — Compare buying vs renting using property price divided by annual rent.
+98. **Debt-to-Income (DTI) Ratio Calculator** — Calculate monthly Debt-to-Income percentage for loan eligibility checks.
+99. **Emergency Fund Target Calculator** — Determine your 6-to-12 month emergency cash reserve goal.
+100. **Savings Rate Percentage Calculator** — Measure monthly savings rate % out of net take-home income.
+101. **Stock Average Price Calculator** — Calculate new average buy price after averaging down or up across two stock purchases.
+102. **Dividend Yield Calculator** — Compute annual dividend yield % from annual dividend per share and share price.
+103. **PE Ratio Calculator** — Compute Price-to-Earnings (P/E) multiple from stock price and EPS.
+104. **Force Calculator (F = m × a)** — Calculate mechanical force in Newtons from mass (kg) and acceleration (m/s²).
+105. **Density Calculator (ρ = m / V)** — Compute material density from mass and volume.
+106. **Gravitational Potential Energy (mgh)** — Calculate gravitational potential energy in Joules.
+107. **Ideal Gas Law Pressure Estimator (PV = nRT)** — Compute gas pressure in Pascals from moles (n), temperature (K), and volume (m³).
+108. **Molarity Concentration Calculator** — Calculate solution molarity (mol/L) from moles of solute and liters of solution.
+109. **pH from [H+] Concentration Calculator** — Calculate pH = -log₁₀([H⁺]) from hydrogen ion molarity.
+110. **BMI Imperial (lbs & inches) Calculator** — Compute Body Mass Index using US pounds and inches.
+111. **Calorie Deficit Fat Loss Pace Estimator** — Estimate weekly weight loss in kg from daily calorie deficit (7700 kcal ≈ 1 kg).
+112. **Lean Body Mass (Boer Formula) Calculator** — Estimate fat-free lean body mass in kg from weight and height.
+113. **Waist-to-Hip Ratio (WHR) Calculator** — Compute waist-to-hip ratio from waist and hip circumferences.
+114. **Marathon Finish Time Predictor** — Predict marathon (42.195 km) finish time in minutes from your target pace (min/km).
+115. **Half Marathon (21.1 km) Finish Predictor** — Predict half-marathon finish time in minutes from target min/km pace.
+116. **5K Race Time Predictor** — Calculate 5K finish time in minutes from average pace.
+117. **10K Race Time Predictor** — Calculate 10K finish time in minutes from average pace.
+118. **Caffeine Half-Life Estimator (5h Half-Life)** — Estimate remaining caffeine in mg after a given number of hours.
+119. **Screen Aspect Diagonal (Pythagoras) Calculator** — Compute display diagonal inches from width and height inches.
+120. **3D Printing Filament Cost Calculator** — Calculate material cost of a 3D print from spool price and grams used.
+121. **Audio Delay Distance Calculator (Sound Speed)** — Compute acoustic delay in milliseconds for speaker distance in meters.
+122. **Download Time Estimator** — Estimate file download time in seconds from file size (MB) and internet speed (Mbps).
+123. **Video File Size Estimator (Mbps × Minutes)** — Estimate recorded video size in GB from bitrate (Mbps) and duration (minutes).
+124. **Data Transfer Monthly Bandwidth Estimator** — Calculate total monthly bandwidth (GB) from daily active users and page weight (MB).
+125. **Probability Single Event Calculator** — Compute event probability % and odds from favorable outcomes and total outcomes.
+126. **Compound Probability (Independent Events)** — Compute P(A and B) % for two independent events.
+127. **Simple Payback Period Calculator** — Compute investment payback period in years from initial cost and annual cash inflow.
+128. **Working Capital Calculator** — Compute net working capital from current assets and current liabilities.
+129. **Current Ratio (Liquidity) Calculator** — Compute accounting Current Ratio = Current Assets / Current Liabilities.
+130. **Debt-to-Equity Ratio Calculator** — Calculate corporate Debt-to-Equity leverage ratio.
+131. **EBITDA Margin Calculator** — Compute EBITDA margin percentage from EBITDA and total revenue.
+132. **Inventory Turnover Days (DIO) Calculator** — Compute Days Inventory Outstanding from inventory value and annual COGS.
+133. **Runway Months (Startup Cash Burn) Calculator** — Calculate how many months of cash runway remain from cash balance and net monthly burn.
+134. **Paint Coverage & Cans Estimator** — Estimate liters of wall paint required from wall area (sq ft) and coats.
+135. **Tile Quantity Estimator (with 10% Waste)** — Calculate number of floor tiles needed for a room including 10% cutting waste.
+136. **AC Tonnage Room Size Estimator** — Estimate recommended Air Conditioner tonnage from room area in square feet.
+137. **UPS / Inverter Battery Backup Calculator** — Estimate inverter/UPS backup hours from battery Ah, voltage, and connected load watts.
+138. **Cloud Server Monthly Cost Estimator** — Compute monthly cloud VM cost from hourly instance price ($/hr) × 730 hours.
+139. **Scientific Calculator** — Full browser scientific calculator with trig, logarithms, powers, Deg/Rad toggle, memory, and keyboard input.
+140. **Anna University CGPA & SGPA Calculator** — Calculate SGPA and CGPA using Anna University 10-point letter grades (O, A+, A, B+, B, C) and subject credits.
+141. **4.0 Scale GPA Calculator** — Compute semester or cumulative US 4.0 GPA weighted by course credit hours.
+142. **Fraction Calculator** — Add, subtract, multiply, and divide fractions with automatic simplification and mixed numbers.
+143. **GCD & LCM Calculator** — Compute Greatest Common Divisor (HCF) and Least Common Multiple for two or more integers.
+144. **Prime Checker & Factorizer** — Test primality, compute prime factorization, and list all positive divisors for any integer.
+145. **Matrix Calculator (2x2 & 3x3)** — Add, subtract, multiply matrices and compute determinants and transposes locally.
+146. **Boolean Truth Table Generator** — Generate complete Boolean truth tables from expressions using AND, OR, NOT, XOR, ->, and <->.
+147. **Karnaugh Map (K-Map) Solver** — Interactive 2, 3, and 4-variable K-Map grid with automatic SOP Boolean minimization.
+148. **Digital Logic Gate Simulator** — Test AND, OR, XOR, NAND, NOR, XNOR, and NOT logic gates with interactive binary inputs.
+149. **Two's Complement Calculator** — Convert signed decimal numbers to 4, 8, 16, or 32-bit two's complement binary and hex.
+150. **IEEE 754 Float Converter** — Inspect Sign, Exponent, Mantissa bits, and 32-bit hex layout for IEEE 754 single floats.
+151. **Bitwise Operations Calculator** — Compute AND, OR, XOR, NOT, left shift, and right shift across decimal, hex, and binary.
+152. **Gray Code & Hamming(7,4) Code** — Convert Binary ↔ Gray code and encode/detect/correct single-bit errors in Hamming(7,4).
+153. **Big-O Algorithm Cheat Sheet** — Searchable time and space complexity reference across sorting, graph, and data-structure algorithms.
+154. **4-Band Resistor Colour Code** — Decode 4-band resistor colour stripes into resistance in Ohms/kOhms/MOhms and tolerance.
+155. **GST Calculator** — Add or extract tax from a base or gross amount using your own custom user-entered tax percentage.
+156. **VAT / Sales Tax Calculator** — Compute tax amount and gross invoice total from a net price using your entered VAT or sales tax rate.
+157. **Reverse VAT / Tax Extractor** — Extract pre-tax base price and included tax amount from a gross total using your custom tax rate.
+158. **PPF Calculator** — Project long-term savings growth from monthly contributions using your own entered annual rate and duration.
+159. **EPF Calculator** — Estimate cumulative provident savings from combined monthly contributions using a user-entered interest rate.
+160. **NPS Calculator** — Simulate long-term pension savings growth from monthly investments using your entered expected return rate.
 
-## Text (90)
+## Text (50)
 
 1. **Word & Character Counter** — Count words, characters, characters without spaces, sentences, paragraphs, and estimated reading time in real time.
 2. **Case Converter** — Convert text cleanly between camelCase, PascalCase, snake_case, kebab-case, Title Case, Sentence case, UPPERCASE, and lowercase.
-3. **Text Diff Checker** — Compare two blocks of text or code line-by-line with color-coded added, removed, and unchanged highlights.
-4. **Duplicate Line Remover & Sorter** — Remove duplicate lines, trim whitespace, skip empty lines, and sort lists alphabetically (A–Z or Z–A).
+3. **Text Diff Checker** — Compare code, JSON, .env configs, CSV lists, or article drafts line-by-line with color-coded diff highlighting.
+4. **Sort & Dedupe** — Remove duplicate lines, sort alphabetically (A–Z / Z–A), trim whitespace, and strip empty lines in one click.
 5. **Slug Generator (Slugify)** — Turn any headline, title, or accented phrase into a clean URL-safe slug with customizable hyphen or underscore separators.
-6. **UPPERCASE Text Converter** — Transform strings into upper format instantaneously in your browser.
-7. **lowercase Text Converter** — Transform strings into lower format instantaneously in your browser.
-8. **Title Case Converter** — Transform strings into title format instantaneously in your browser.
-9. **Sentence case Converter** — Transform strings into sentence format instantaneously in your browser.
-10. **camelCase Converter** — Transform strings into camel format instantaneously in your browser.
-11. **PascalCase Converter** — Transform strings into pascal format instantaneously in your browser.
-12. **snake_case Converter** — Transform strings into snake format instantaneously in your browser.
-13. **kebab-case Converter** — Transform strings into kebab format instantaneously in your browser.
-14. **Reading Time Calculator** — Estimate reading time at 200 WPM along with word and paragraph counts.
-15. **Speaking Time Estimator** — Check speech length, sentence count, and word count for presentations.
-16. **Sentence Counter** — Count sentences, paragraphs, and words in essays or articles.
-17. **Paragraph Counter** — Analyze paragraph count, word density, and line count.
-18. **Character Counter (No Spaces)** — Measure exact characters with and without whitespace.
-19. **X / Twitter Post Character Counter** — Check character limits for X (Twitter) posts and threads.
-20. **Instagram Bio & Caption Counter** — Measure character count and line breaks for Instagram captions.
-21. **SEO Meta Description Length Checker** — Validate 150–160 character SEO meta descriptions in real time.
-22. **SEO Title Tag Length Checker** — Check 50–60 character SEO title tags and word count.
-23. **Essay & Blog Word Counter** — Track essay word counts, sentences, and reading time privately.
-24. **LinkedIn Post Character Counter** — Track LinkedIn post length, paragraphs, and readability stats.
-25. **YouTube Description Counter** — Verify character and word counts for YouTube video descriptions.
-26. **SMS Segment Character Counter** — Check 160-character SMS message lengths without spaces or line breaks.
-27. **Sort Lines Alphabetically (A–Z)** — Sort Lines Alphabetically (A–Z) cleanly in your browser with customizable trim and empty-line rules.
-28. **Sort Lines Reverse (Z–A)** — Sort Lines Reverse (Z–A) cleanly in your browser with customizable trim and empty-line rules.
-29. **Remove Empty Lines** — Remove Empty Lines cleanly in your browser with customizable trim and empty-line rules.
-30. **Trim Leading & Trailing Whitespace** — Trim Leading & Trailing Whitespace cleanly in your browser with customizable trim and empty-line rules.
-31. **Deduplicate Lines (Preserve Order)** — Deduplicate Lines (Preserve Order) cleanly in your browser with customizable trim and empty-line rules.
-32. **Unique Email List Cleaner** — Unique Email List Cleaner cleanly in your browser with customizable trim and empty-line rules.
-33. **Unique Keyword & Tag Sorter** — Unique Keyword & Tag Sorter cleanly in your browser with customizable trim and empty-line rules.
-34. **Sort Import Statements A–Z** — Sort Import Statements A–Z cleanly in your browser with customizable trim and empty-line rules.
-35. **Unique URL List Deduplicator** — Unique URL List Deduplicator cleanly in your browser with customizable trim and empty-line rules.
-36. **Dedupe & Sort CSV Lines** — Dedupe & Sort CSV Lines cleanly in your browser with customizable trim and empty-line rules.
-37. **Compare Code Snippets (Diff)** — Compare Code Snippets (Diff) line-by-line with added, removed, and unchanged highlights.
-38. **Compare JSON Configs (Diff)** — Compare JSON Configs (Diff) line-by-line with added, removed, and unchanged highlights.
-39. **Compare .env Files (Diff)** — Compare .env Files (Diff) line-by-line with added, removed, and unchanged highlights.
-40. **Compare Article Drafts (Diff)** — Compare Article Drafts (Diff) line-by-line with added, removed, and unchanged highlights.
-41. **Compare Prompt Versions (Diff)** — Compare Prompt Versions (Diff) line-by-line with added, removed, and unchanged highlights.
-42. **Compare CSV Lists (Diff)** — Compare CSV Lists (Diff) line-by-line with added, removed, and unchanged highlights.
-43. **Find & Replace Text** — Find & Replace Text instantaneously using literal or regular expression matching.
-44. **Regex Find & Replace** — Regex Find & Replace instantaneously using literal or regular expression matching.
-45. **Case-Insensitive Find & Replace** — Case-Insensitive Find & Replace instantaneously using literal or regular expression matching.
-46. **Comma to Newline Converter** — Comma to Newline Converter instantaneously using literal or regular expression matching.
-47. **Newline to Comma Converter** — Newline to Comma Converter instantaneously using literal or regular expression matching.
-48. **Space to Underscore Replacer** — Space to Underscore Replacer instantaneously using literal or regular expression matching.
-49. **Tab to 2 Spaces Converter** — Tab to 2 Spaces Converter instantaneously using literal or regular expression matching.
-50. **Strip All Digits from Text** — Strip All Digits from Text instantaneously using literal or regular expression matching.
-51. **Strip Punctuation from Text** — Strip Punctuation from Text instantaneously using literal or regular expression matching.
-52. **Normalize Line Breaks to Spaces** — Normalize Line Breaks to Spaces instantaneously using literal or regular expression matching.
-53. **Add Line Numbers to Text** — Add Line Numbers to Text 100% privately in your browser with live stats and one-click copy.
-54. **Remove Extra Spaces & Blank Lines** — Remove Extra Spaces & Blank Lines 100% privately in your browser with live stats and one-click copy.
-55. **Invisible & Zero-Width Character Remover** — Invisible & Zero-Width Character Remover 100% privately in your browser with live stats and one-click copy.
-56. **Zero-Width Space Detector & Cleaner** — Zero-Width Space Detector & Cleaner 100% privately in your browser with live stats and one-click copy.
-57. **Text Repeater (Repeat N Times)** — Text Repeater (Repeat N Times) 100% privately in your browser with live stats and one-click copy.
-58. **String Multiplier (10× Repeater)** — String Multiplier (10× Repeater) 100% privately in your browser with live stats and one-click copy.
-59. **CSV to Markdown Table Converter** — CSV to Markdown Table Converter 100% privately in your browser with live stats and one-click copy.
-60. **Markdown to HTML Converter** — Markdown to HTML Converter 100% privately in your browser with live stats and one-click copy.
-61. **Strip HTML Tags (HTML to Plain Text)** — Strip HTML Tags (HTML to Plain Text) 100% privately in your browser with live stats and one-click copy.
-62. **Extract Email Addresses from Text** — Extract Email Addresses from Text 100% privately in your browser with live stats and one-click copy.
-63. **Extract URLs / Links from Text** — Extract URLs / Links from Text 100% privately in your browser with live stats and one-click copy.
-64. **Extract Numbers from Text** — Extract Numbers from Text 100% privately in your browser with live stats and one-click copy.
-65. **Reverse Text (Characters)** — Reverse Text (Characters) 100% privately in your browser with live stats and one-click copy.
-66. **Reverse Word Order** — Reverse Word Order 100% privately in your browser with live stats and one-click copy.
-67. **Reverse Line Order** — Reverse Line Order 100% privately in your browser with live stats and one-click copy.
-68. **Palindrome Checker** — Palindrome Checker 100% privately in your browser with live stats and one-click copy.
-69. **Lorem Ipsum Generator (Paragraphs)** — Lorem Ipsum Generator (Paragraphs) 100% privately in your browser with live stats and one-click copy.
-70. **Lorem Ipsum Generator (Words)** — Lorem Ipsum Generator (Words) 100% privately in your browser with live stats and one-click copy.
-71. **Lorem Ipsum Generator (Sentences)** — Lorem Ipsum Generator (Sentences) 100% privately in your browser with live stats and one-click copy.
-72. **Underscore Slug Generator** — Underscore Slug Generator 100% privately in your browser with live stats and one-click copy.
-73. **URL Permalink Slugifier** — URL Permalink Slugifier 100% privately in your browser with live stats and one-click copy.
-74. **Clean Pasted PDF Text Whitespace** — Clean Pasted PDF Text Whitespace 100% privately in your browser with live stats and one-click copy.
-75. **Prefix Numbers to Prompt Steps** — Prefix Numbers to Prompt Steps 100% privately in your browser with live stats and one-click copy.
-76. **Markdown List to HTML Converter** — Markdown List to HTML Converter 100% privately in your browser with live stats and one-click copy.
-77. **Clean AI Chat Invisible Characters** — Clean AI Chat Invisible Characters 100% privately in your browser with live stats and one-click copy.
-78. **TSV/CSV Table to GitHub Markdown** — TSV/CSV Table to GitHub Markdown 100% privately in your browser with live stats and one-click copy.
-79. **Extract Phone & Numeric IDs** — Extract Phone & Numeric IDs 100% privately in your browser with live stats and one-click copy.
-80. **Blog Post Slug Converter** — Blog Post Slug Converter 100% privately in your browser with live stats and one-click copy.
-81. **SQL Table Header to Markdown** — SQL Table Header to Markdown 100% privately in your browser with live stats and one-click copy.
-82. **HTML Email Body to Plain Text** — HTML Email Body to Plain Text 100% privately in your browser with live stats and one-click copy.
-83. **Generate 100 Lorem Ipsum Words** — Generate 100 Lorem Ipsum Words 100% privately in your browser with live stats and one-click copy.
-84. **Generate 5 Lorem Ipsum Paragraphs** — Generate 5 Lorem Ipsum Paragraphs 100% privately in your browser with live stats and one-click copy.
-85. **Mirror String Backwards** — Mirror String Backwards 100% privately in your browser with live stats and one-click copy.
-86. **Sort Shopping List Alphabetically** — Sort Shopping List Alphabetically 100% privately in your browser with live stats and one-click copy.
-87. **Normalize Whitespace in JSON/Logs** — Normalize Whitespace in JSON/Logs 100% privately in your browser with live stats and one-click copy.
-88. **Repeat Test Payload 20x** — Repeat Test Payload 20x 100% privately in your browser with live stats and one-click copy.
-89. **Extract All Web Links** — Extract All Web Links 100% privately in your browser with live stats and one-click copy.
-90. **Number Lines in Code Snippet** — Number Lines in Code Snippet 100% privately in your browser with live stats and one-click copy.
+6. **Reading Time Calculator** — Estimate reading time at 200 WPM along with word and paragraph counts.
+7. **Speaking Time Estimator** — Check speech length, sentence count, and word count for presentations.
+8. **Sentence Counter** — Count sentences, paragraphs, and words in essays or articles.
+9. **Paragraph Counter** — Analyze paragraph count, word density, and line count.
+10. **Character Counter (No Spaces)** — Measure exact characters with and without whitespace.
+11. **X / Twitter Post Character Counter** — Check character limits for X (Twitter) posts and threads.
+12. **Instagram Bio & Caption Counter** — Measure character count and line breaks for Instagram captions.
+13. **SEO Meta Description Length Checker** — Validate 150–160 character SEO meta descriptions in real time.
+14. **SEO Title Tag Length Checker** — Check 50–60 character SEO title tags and word count.
+15. **Essay & Blog Word Counter** — Track essay word counts, sentences, and reading time privately.
+16. **LinkedIn Post Character Counter** — Track LinkedIn post length, paragraphs, and readability stats.
+17. **YouTube Description Counter** — Verify character and word counts for YouTube video descriptions.
+18. **SMS Segment Character Counter** — Check 160-character SMS message lengths without spaces or line breaks.
+19. **Find & Replace Text** — Find & Replace Text instantaneously using literal or regular expression matching.
+20. **Regex Find & Replace** — Regex Find & Replace instantaneously using literal or regular expression matching.
+21. **Case-Insensitive Find & Replace** — Case-Insensitive Find & Replace instantaneously using literal or regular expression matching.
+22. **Comma to Newline Converter** — Comma to Newline Converter instantaneously using literal or regular expression matching.
+23. **Newline to Comma Converter** — Newline to Comma Converter instantaneously using literal or regular expression matching.
+24. **Space to Underscore Replacer** — Space to Underscore Replacer instantaneously using literal or regular expression matching.
+25. **Tab to 2 Spaces Converter** — Tab to 2 Spaces Converter instantaneously using literal or regular expression matching.
+26. **Strip All Digits from Text** — Strip All Digits from Text instantaneously using literal or regular expression matching.
+27. **Strip Punctuation from Text** — Strip Punctuation from Text instantaneously using literal or regular expression matching.
+28. **Normalize Line Breaks to Spaces** — Normalize Line Breaks to Spaces instantaneously using literal or regular expression matching.
+29. **Add Line Numbers to Text** — Add Line Numbers to Text 100% privately in your browser with live stats and one-click copy.
+30. **Remove Extra Spaces & Blank Lines** — Remove Extra Spaces & Blank Lines 100% privately in your browser with live stats and one-click copy.
+31. **Invisible & Zero-Width Character Remover** — Invisible & Zero-Width Character Remover 100% privately in your browser with live stats and one-click copy.
+32. **Text Repeater (Repeat N Times)** — Text Repeater (Repeat N Times) 100% privately in your browser with live stats and one-click copy.
+33. **CSV to Markdown Table Converter** — CSV to Markdown Table Converter 100% privately in your browser with live stats and one-click copy.
+34. **Markdown to HTML Converter** — Markdown to HTML Converter 100% privately in your browser with live stats and one-click copy.
+35. **Strip HTML Tags (HTML to Plain Text)** — Strip HTML Tags (HTML to Plain Text) 100% privately in your browser with live stats and one-click copy.
+36. **Extract Email Addresses from Text** — Extract Email Addresses from Text 100% privately in your browser with live stats and one-click copy.
+37. **Extract URLs / Links from Text** — Extract URLs / Links from Text 100% privately in your browser with live stats and one-click copy.
+38. **Extract Numbers from Text** — Extract Numbers from Text 100% privately in your browser with live stats and one-click copy.
+39. **Reverse Text (Characters)** — Reverse Text (Characters) 100% privately in your browser with live stats and one-click copy.
+40. **Reverse Word Order** — Reverse Word Order 100% privately in your browser with live stats and one-click copy.
+41. **Reverse Line Order** — Reverse Line Order 100% privately in your browser with live stats and one-click copy.
+42. **Palindrome Checker** — Palindrome Checker 100% privately in your browser with live stats and one-click copy.
+43. **Lorem Ipsum Generator** — Generate customizable placeholder paragraphs, sentences, or exact word counts locally in your browser.
+44. **Extract Phone & Numeric IDs** — Extract Phone & Numeric IDs 100% privately in your browser with live stats and one-click copy.
+45. **Word Frequency Counter** — Rank the most frequently used words in your writing with occurrence counts and percentage share.
+46. **Readability Score (Flesch-Kincaid)** — Measure Flesch Reading Ease and Kincaid Grade Level to ensure clear, accessible prose.
+47. **Fancy Unicode Text Generator** — Convert normal text into Bold, Italic, Monospace, Small Caps, Bubble, and Squared Unicode styles.
+48. **Markdown Live Previewer** — Write Markdown on the left and inspect styled headings, code blocks, lists, and HTML output live.
+49. **Remove Line Breaks** — Join wrapped PDF or email lines into clean paragraphs using spaces, commas, or direct joins.
+50. **Text-to-Speech Reader** — Listen to any article or note read aloud locally via your browser Web Speech API with speed and pitch controls.
 
-## Developer (82)
+## Developer (56)
 
 1. **JSON Formatter & Validator** — Pretty-print, minify, and validate JSON payloads with line/column syntax error reporting and byte size metrics.
 2. **Base64 Encoder / Decoder** — Encode and decode UTF-8 text safely to and from Base64, including Unicode and emoji characters.
 3. **JWT Decoder** — Inspect JSON Web Token (JWT) header, payload claims, and expiration status locally without sending tokens to any server.
 4. **Regex Tester** — Test regular expressions with live highlighted matches, flag toggles (g, i, m, s), and capture group extraction.
-5. **UUID v4 Generator** — Generate cryptographically random RFC 4122 UUID v4 identifiers in bulk with uppercase and hyphen toggles.
-6. **JSON Minifier & Compactor** — JSON Minifier & Compactor running locally in your browser with line and column syntax checking.
-7. **JSON Syntax Validator** — JSON Syntax Validator running locally in your browser with line and column syntax checking.
-8. **JSON Pretty Printer (Beautifier)** — JSON Pretty Printer (Beautifier) running locally in your browser with line and column syntax checking.
-9. **package.json Formatter** — package.json Formatter running locally in your browser with line and column syntax checking.
-10. **tsconfig.json Validator** — tsconfig.json Validator running locally in your browser with line and column syntax checking.
-11. **API JSON Payload Formatter** — API JSON Payload Formatter running locally in your browser with line and column syntax checking.
-12. **GeoJSON Formatter & Validator** — GeoJSON Formatter & Validator running locally in your browser with line and column syntax checking.
-13. **Webhook JSON Body Minifier** — Webhook JSON Body Minifier running locally in your browser with line and column syntax checking.
-14. **Base64 Encoder (UTF-8)** — Base64 Encoder (UTF-8) running 100% locally in your browser.
-15. **Base64 Decoder (UTF-8)** — Base64 Decoder (UTF-8) running 100% locally in your browser.
-16. **Basic Auth Header Base64 Encoder** — Basic Auth Header Base64 Encoder running 100% locally in your browser.
-17. **Kubernetes Secret Base64 Encoder** — Kubernetes Secret Base64 Encoder running 100% locally in your browser.
-18. **URL Encoder (encodeURIComponent)** — URL Encoder (encodeURIComponent) running 100% locally in your browser.
-19. **URL Decoder (decodeURIComponent)** — URL Decoder (decodeURIComponent) running 100% locally in your browser.
-20. **OAuth Redirect URI Decoder** — OAuth Redirect URI Decoder running 100% locally in your browser.
-21. **HTML Entity Encoder (Escape)** — HTML Entity Encoder (Escape) running 100% locally in your browser.
-22. **HTML Entity Decoder (Unescape)** — HTML Entity Decoder (Unescape) running 100% locally in your browser.
-23. **XML Special Character Escaper** — XML Special Character Escaper running 100% locally in your browser.
-24. **CSV to JSON Converter** — CSV to JSON Converter running 100% locally in your browser.
-25. **JSON Array to CSV Converter** — JSON Array to CSV Converter running 100% locally in your browser.
-26. **Email Regex Tester** — Pre-configured Email Regex Tester with live match highlighting and capture group details.
-27. **URL Regex Tester** — Pre-configured URL Regex Tester with live match highlighting and capture group details.
-28. **Phone Number Regex Tester** — Pre-configured Phone Number Regex Tester with live match highlighting and capture group details.
-29. **IPv4 Address Regex Tester** — Pre-configured IPv4 Address Regex Tester with live match highlighting and capture group details.
-30. **Hex Color Regex Tester** — Pre-configured Hex Color Regex Tester with live match highlighting and capture group details.
-31. **Semver Regex Tester** — Pre-configured Semver Regex Tester with live match highlighting and capture group details.
-32. **UUID Regex Tester** — Pre-configured UUID Regex Tester with live match highlighting and capture group details.
-33. **ISO Date (YYYY-MM-DD) Regex Tester** — Pre-configured ISO Date (YYYY-MM-DD) Regex Tester with live match highlighting and capture group details.
-34. **Slug Regex Tester** — Pre-configured Slug Regex Tester with live match highlighting and capture group details.
-35. **JWT Format Regex Tester** — Pre-configured JWT Format Regex Tester with live match highlighting and capture group details.
-36. **HTML Tag Regex Matcher** — Pre-configured HTML Tag Regex Matcher with live match highlighting and capture group details.
-37. **Hashtag Regex Extractor** — Pre-configured Hashtag Regex Extractor with live match highlighting and capture group details.
-38. **IPv6 Regex Matcher** — Pre-configured IPv6 Regex Matcher with live match highlighting and capture group details.
-39. **Digit Sequence Regex Tester** — Pre-configured Digit Sequence Regex Tester with live match highlighting and capture group details.
-40. **Batch UUID v4 Generator (20×)** — Batch UUID v4 Generator (20×) running 100% locally in your browser.
-41. **Single UUID v4 Generator** — Single UUID v4 Generator running 100% locally in your browser.
-42. **GUID Generator (10×)** — GUID Generator (10×) running 100% locally in your browser.
-43. **SHA-256 Hash Generator** — SHA-256 Hash Generator running 100% locally in your browser.
-44. **SHA-512 Hash Generator** — SHA-512 Hash Generator running 100% locally in your browser.
-45. **SHA-1 Checksum Generator** — SHA-1 Checksum Generator running 100% locally in your browser.
-46. **SRI Payload SHA-256 Hasher** — SRI Payload SHA-256 Hasher running 100% locally in your browser.
-47. **API Webhook Payload SHA-256** — API Webhook Payload SHA-256 running 100% locally in your browser.
-48. **Unix Timestamp Converter** — Unix Timestamp Converter running 100% locally in your browser.
-49. **Epoch Seconds to ISO Date** — Epoch Seconds to ISO Date running 100% locally in your browser.
-50. **ISO Date to Unix Epoch** — ISO Date to Unix Epoch running 100% locally in your browser.
-51. **Milliseconds Timestamp Converter** — Milliseconds Timestamp Converter running 100% locally in your browser.
-52. **Log Timestamp Decoder** — Log Timestamp Decoder running 100% locally in your browser.
-53. **Chmod Permission Calculator** — Chmod Permission Calculator running 100% locally in your browser.
-54. **Chmod 755 Reference** — Chmod 755 Reference running 100% locally in your browser.
-55. **Chmod 644 Reference** — Chmod 644 Reference running 100% locally in your browser.
-56. **Chmod 600 Private Key Helper** — Chmod 600 Private Key Helper running 100% locally in your browser.
-57. **URL Query String Parser (to JSON)** — URL Query String Parser (to JSON) running 100% locally in your browser.
-58. **UTM Campaign Parameter Inspector** — UTM Campaign Parameter Inspector running 100% locally in your browser.
-59. **.env to JSON Converter** — .env to JSON Converter running 100% locally in your browser.
-60. **Docker .env Variables Parser** — Docker .env Variables Parser running 100% locally in your browser.
-61. **Cron Expression Explainer** — Cron Expression Explainer running 100% locally in your browser.
-62. **Every-5-Minutes Cron Inspector** — Every-5-Minutes Cron Inspector running 100% locally in your browser.
-63. **Midnight Daily Cron Explainer** — Midnight Daily Cron Explainer running 100% locally in your browser.
-64. **HTTP Status Code Reference** — HTTP Status Code Reference running 100% locally in your browser.
-65. **HTTP 4xx Client Error Lookup** — HTTP 4xx Client Error Lookup running 100% locally in your browser.
-66. **HTTP 5xx Server Error Lookup** — HTTP 5xx Server Error Lookup running 100% locally in your browser.
-67. **MIME Type Lookup** — MIME Type Lookup running 100% locally in your browser.
-68. **Image MIME Types Reference** — Image MIME Types Reference running 100% locally in your browser.
-69. **Semver Version Comparator** — Semver Version Comparator running 100% locally in your browser.
-70. **npm Package Semver Checker** — npm Package Semver Checker running 100% locally in your browser.
-71. **JWT Expiry Status Checker** — JWT Expiry Status Checker running 100% locally in your browser.
-72. **JWT Claims & Header Inspector** — JWT Claims & Header Inspector running 100% locally in your browser.
-73. **GraphQL Variables JSON Formatter** — GraphQL Variables JSON Formatter running 100% locally in your browser.
-74. **cURL JSON Body Minifier** — cURL JSON Body Minifier running 100% locally in your browser.
-75. **ESLint / Prettier Config Formatter** — ESLint / Prettier Config Formatter running 100% locally in your browser.
-76. **Bearer Token Base64 Inspector** — Bearer Token Base64 Inspector running 100% locally in your browser.
-77. **Data URI Text Base64 Encoder** — Data URI Text Base64 Encoder running 100% locally in your browser.
-78. **Form URL-Encoded Query Parser** — Form URL-Encoded Query Parser running 100% locally in your browser.
-79. **REST API 2xx Success Status Guide** — REST API 2xx Success Status Guide running 100% locally in your browser.
-80. **Web Font & Asset MIME Reference** — Web Font & Asset MIME Reference running 100% locally in your browser.
-81. **Git Tag Semver Comparator** — Git Tag Semver Comparator running 100% locally in your browser.
-82. **JSON Array Validator** — JSON Array Validator running 100% locally in your browser.
+5. **UUID Generator** — Generate single or batch RFC 4122 UUID v4 / GUID identifiers with customizable count, hyphens, and uppercase options.
+6. **URL Encoder (encodeURIComponent)** — URL Encoder (encodeURIComponent) running 100% locally in your browser.
+7. **URL Decoder (decodeURIComponent)** — URL Decoder (decodeURIComponent) running 100% locally in your browser.
+8. **OAuth Redirect URI Decoder** — OAuth Redirect URI Decoder running 100% locally in your browser.
+9. **HTML Entity Encoder (Escape)** — HTML Entity Encoder (Escape) running 100% locally in your browser.
+10. **HTML Entity Decoder (Unescape)** — HTML Entity Decoder (Unescape) running 100% locally in your browser.
+11. **XML Special Character Escaper** — XML Special Character Escaper running 100% locally in your browser.
+12. **CSV to JSON Converter** — CSV to JSON Converter running 100% locally in your browser.
+13. **JSON Array to CSV Converter** — JSON Array to CSV Converter running 100% locally in your browser.
+14. **Email Regex Tester** — Pre-configured Email Regex Tester with live match highlighting and capture group details.
+15. **URL Regex Tester** — Pre-configured URL Regex Tester with live match highlighting and capture group details.
+16. **Phone Number Regex Tester** — Pre-configured Phone Number Regex Tester with live match highlighting and capture group details.
+17. **IPv4 Address Regex Tester** — Pre-configured IPv4 Address Regex Tester with live match highlighting and capture group details.
+18. **Hex Color Regex Tester** — Pre-configured Hex Color Regex Tester with live match highlighting and capture group details.
+19. **Semver Regex Tester** — Pre-configured Semver Regex Tester with live match highlighting and capture group details.
+20. **UUID Regex Tester** — Pre-configured UUID Regex Tester with live match highlighting and capture group details.
+21. **ISO Date (YYYY-MM-DD) Regex Tester** — Pre-configured ISO Date (YYYY-MM-DD) Regex Tester with live match highlighting and capture group details.
+22. **Slug Regex Tester** — Pre-configured Slug Regex Tester with live match highlighting and capture group details.
+23. **JWT Format Regex Tester** — Pre-configured JWT Format Regex Tester with live match highlighting and capture group details.
+24. **HTML Tag Regex Matcher** — Pre-configured HTML Tag Regex Matcher with live match highlighting and capture group details.
+25. **Hashtag Regex Extractor** — Pre-configured Hashtag Regex Extractor with live match highlighting and capture group details.
+26. **IPv6 Regex Matcher** — Pre-configured IPv6 Regex Matcher with live match highlighting and capture group details.
+27. **Digit Sequence Regex Tester** — Pre-configured Digit Sequence Regex Tester with live match highlighting and capture group details.
+28. **SHA-256 Hash Generator** — SHA-256 Hash Generator running 100% locally in your browser.
+29. **SHA-512 Hash Generator** — SHA-512 Hash Generator running 100% locally in your browser.
+30. **SHA-1 Checksum Generator** — SHA-1 Checksum Generator running 100% locally in your browser.
+31. **Unix Timestamp Converter** — Unix Timestamp Converter running 100% locally in your browser.
+32. **Epoch Seconds to ISO Date** — Epoch Seconds to ISO Date running 100% locally in your browser.
+33. **ISO Date to Unix Epoch** — ISO Date to Unix Epoch running 100% locally in your browser.
+34. **Milliseconds Timestamp Converter** — Milliseconds Timestamp Converter running 100% locally in your browser.
+35. **Log Timestamp Decoder** — Log Timestamp Decoder running 100% locally in your browser.
+36. **Chmod Calculator** — Convert Linux file permissions between octal (755, 644, 600) and symbolic (rwxr-xr-x) notation with instant presets.
+37. **URL Query String Parser (to JSON)** — URL Query String Parser (to JSON) running 100% locally in your browser.
+38. **.env to JSON Converter** — .env to JSON Converter running 100% locally in your browser.
+39. **Cron Explainer** — Translate 5-field cron schedules into readable English with built-in presets for 5-minute, hourly, and midnight runs.
+40. **HTTP Status Code Reference** — HTTP Status Code Reference running 100% locally in your browser.
+41. **MIME Type Lookup** — MIME Type Lookup running 100% locally in your browser.
+42. **Semver Version Comparator** — Semver Version Comparator running 100% locally in your browser.
+43. **MD5 Hash Generator** — Compute RFC 1321 MD5 128-bit hexadecimal checksums instantly for any input string.
+44. **HMAC Signature Generator** — Generate keyed HMAC-SHA256, HMAC-SHA512, and HMAC-SHA1 signatures locally via Web Crypto.
+45. **AES-256 Encrypt & Decrypt** — Encrypt and decrypt sensitive text locally with AES-GCM and PBKDF2 passphrase derivation.
+46. **JSON ↔ YAML Converter** — Convert between JSON objects and clean YAML configuration files bidirectionally.
+47. **XML ↔ JSON Converter** — Transform XML feeds and config documents to JSON and back cleanly inside the browser.
+48. **JSON to TypeScript Interface** — Infer typed TypeScript interfaces automatically from sample JSON payloads.
+49. **JSONPath Expression Tester** — Evaluate JSONPath queries like $.items[*].name live against any JSON payload.
+50. **HTML / CSS / JS Formatter & Minifier** — Beautify or minify HTML, CSS, and JavaScript snippets in one offline workspace.
+51. **SQL Query Formatter** — Format, uppercase keywords, indent clauses, or minify SQL queries instantly.
+52. **cURL to Fetch / Axios Converter** — Convert cURL terminal commands into ready-to-paste JavaScript Fetch and Axios code.
+53. **User-Agent Parser** — Decode browser, OS, rendering engine, and device type from any User-Agent header.
+54. **Fake Test Data Generator** — Generate sample user records, emails, roles, and UUIDs in JSON or CSV format offline.
+55. **IP / CIDR Subnet Calculator** — Compute network, broadcast, usable host range, subnet mask, and wildcard from IPv4 CIDR.
+56. **ASCII & Unicode Reference Table** — Searchable ASCII 0–127 table (Dec/Hex/Oct) plus instant Unicode U+ code-point inspector.
 
-## Image & PDF (57)
+## Image & PDF (40)
 
 1. **Image Compressor & Converter (WebP/PNG/JPG)** — Compress and convert images between WebP, JPEG, and PNG locally using HTML5 Canvas with live file size comparison.
-2. **Image Resizer** — Resize images to exact pixel dimensions with optional aspect-ratio locking and instant PNG, WebP, or JPEG export.
+2. **Image Resizer** — Resize any image locally on HTML5 Canvas with built-in presets for Instagram, YouTube, LinkedIn, X, Passport, OG, HD/4K, and PWA icons.
 3. **QR Code Generator** — Generate crisp QR codes for URLs, text, or UPI payment links with custom colors, sizes, and PNG/SVG download.
 4. **Image to Base64** — Encode any PNG, JPEG, WebP, or SVG image into a copyable Data URL or raw Base64 string for HTML and CSS.
 5. **PDF Merger** — Combine multiple PDF documents in any order 100% locally in your browser with zero server uploads.
@@ -526,122 +471,74 @@ All 610 utilities run 100% client-side in your browser with zero backend calls a
 17. **Avatar & Profile Photo Compressor** — Avatar & Profile Photo Compressor running 100% client-side on HTML5 Canvas with instant download.
 18. **Screenshot PNG to WebP Converter** — Screenshot PNG to WebP Converter running 100% client-side on HTML5 Canvas with instant download.
 19. **Thumbnail JPEG Optimizer** — Thumbnail JPEG Optimizer running 100% client-side on HTML5 Canvas with instant download.
-20. **Instagram Square Resizer (1080×1080)** — Resize any photo to 1080×1080px cleanly in your browser.
-21. **Instagram Portrait Resizer (1080×1350)** — Resize any photo to 1080×1350px cleanly in your browser.
-22. **Instagram Story Resizer (1080×1920)** — Resize any photo to 1080×1920px cleanly in your browser.
-23. **YouTube Thumbnail Resizer (1280×720)** — Resize any photo to 1280×720px cleanly in your browser.
-24. **LinkedIn Banner Resizer (1584×396)** — Resize any photo to 1584×396px cleanly in your browser.
-25. **LinkedIn Post Image Resizer (1200×627)** — Resize any photo to 1200×627px cleanly in your browser.
-26. **X / Twitter Header Resizer (1500×500)** — Resize any photo to 1500×500px cleanly in your browser.
-27. **X / Twitter Post Resizer (1200×675)** — Resize any photo to 1200×675px cleanly in your browser.
-28. **Facebook Cover Resizer (820×312)** — Resize any photo to 820×312px cleanly in your browser.
-29. **Passport Photo Resizer (413×531)** — Resize any photo to 413×531px cleanly in your browser.
-30. **Favicon 32×32 PNG Resizer** — Resize any photo to 32×32px cleanly in your browser.
-31. **Favicon 64×64 PNG Resizer** — Resize any photo to 64×64px cleanly in your browser.
-32. **PWA App Icon 192×192 Resizer** — Resize any photo to 192×192px cleanly in your browser.
-33. **PWA App Icon 512×512 Resizer** — Resize any photo to 512×512px cleanly in your browser.
-34. **Open Graph OG Image Resizer (1200×630)** — Resize any photo to 1200×630px cleanly in your browser.
-35. **HD 720p Image Resizer (1280×720)** — Resize any photo to 1280×720px cleanly in your browser.
-36. **Full HD 1080p Image Resizer (1920×1080)** — Resize any photo to 1920×1080px cleanly in your browser.
-37. **4K UHD Image Resizer (3840×2160)** — Resize any photo to 3840×2160px cleanly in your browser.
-38. **Square Product 1000×1000 Resizer** — Resize any photo to 1000×1000px cleanly in your browser.
-39. **PNG to Base64 Data URL** — PNG to Base64 Data URL for inline HTML/CSS embedding without external HTTP requests.
-40. **SVG to Data URL Encoder** — SVG to Data URL Encoder for inline HTML/CSS embedding without external HTTP requests.
-41. **WebP to Base64 Encoder** — WebP to Base64 Encoder for inline HTML/CSS embedding without external HTTP requests.
-42. **CSS Background Data URI Generator** — CSS Background Data URI Generator for inline HTML/CSS embedding without external HTTP requests.
-43. **Website URL QR Code Generator** — Website URL QR Code Generator with PNG and crisp vector SVG download.
-44. **Wi-Fi Network QR Code Generator** — Wi-Fi Network QR Code Generator with PNG and crisp vector SVG download.
-45. **UPI Payment QR Code Generator** — UPI Payment QR Code Generator with PNG and crisp vector SVG download.
-46. **Email (mailto) QR Code Generator** — Email (mailto) QR Code Generator with PNG and crisp vector SVG download.
-47. **Phone Call (tel) QR Code Generator** — Phone Call (tel) QR Code Generator with PNG and crisp vector SVG download.
-48. **WhatsApp Chat QR Code Generator** — WhatsApp Chat QR Code Generator with PNG and crisp vector SVG download.
-49. **SMS Text QR Code Generator** — SMS Text QR Code Generator with PNG and crisp vector SVG download.
-50. **vCard Contact QR Code Generator** — vCard Contact QR Code Generator with PNG and crisp vector SVG download.
-51. **Event & App Link QR Generator** — Event & App Link QR Generator with PNG and crisp vector SVG download.
-52. **High-Resolution SVG QR Generator** — High-Resolution SVG QR Generator with PNG and crisp vector SVG download.
-53. **PDF Splitter (By Page Range)** — PDF Splitter (By Page Range) 100% locally in your browser using client-side pdf-lib.
-54. **Extract PDF Pages** — Extract PDF Pages 100% locally in your browser using client-side pdf-lib.
-55. **PDF First Pages Extractor** — PDF First Pages Extractor 100% locally in your browser using client-side pdf-lib.
-56. **Combine & Reorder PDFs** — Combine & Reorder PDFs 100% locally in your browser using client-side pdf-lib.
-57. **Join PDF Invoices & Receipts** — Join PDF Invoices & Receipts 100% locally in your browser using client-side pdf-lib.
+20. **Website URL QR Code Generator** — Website URL QR Code Generator with PNG and crisp vector SVG download.
+21. **Wi-Fi Network QR Code Generator** — Wi-Fi Network QR Code Generator with PNG and crisp vector SVG download.
+22. **UPI Payment QR Code Generator** — UPI Payment QR Code Generator with PNG and crisp vector SVG download.
+23. **Email (mailto) QR Code Generator** — Email (mailto) QR Code Generator with PNG and crisp vector SVG download.
+24. **Phone Call (tel) QR Code Generator** — Phone Call (tel) QR Code Generator with PNG and crisp vector SVG download.
+25. **WhatsApp Chat QR Code Generator** — WhatsApp Chat QR Code Generator with PNG and crisp vector SVG download.
+26. **SMS Text QR Code Generator** — SMS Text QR Code Generator with PNG and crisp vector SVG download.
+27. **vCard Contact QR Code Generator** — vCard Contact QR Code Generator with PNG and crisp vector SVG download.
+28. **Event & App Link QR Generator** — Event & App Link QR Generator with PNG and crisp vector SVG download.
+29. **High-Resolution SVG QR Generator** — High-Resolution SVG QR Generator with PNG and crisp vector SVG download.
+30. **PDF Splitter (By Page Range)** — PDF Splitter (By Page Range) 100% locally in your browser using client-side pdf-lib.
+31. **Image to PDF Converter** — Combine multiple JPG, PNG, or WebP images into a single A4 or fit-to-image PDF in your browser.
+32. **PDF Compressor** — Shrink PDF file size offline using lossless stream packing or adjustable JPEG page compression.
+33. **PDF to JPG Converter** — Render every page of a PDF document into downloadable high-resolution JPG images locally.
+34. **PDF Page Manager & Watermark** — Rotate, reorder, delete PDF pages, stamp text watermarks, and add page numbers 100% locally.
+35. **Image Cropper** — Crop PNG, JPG, and WebP images with custom coordinates or 1:1, 16:9, and 4:3 aspect presets.
+36. **Image Rotate & Flip** — Rotate photos by 90 or 180 degrees and flip horizontally or vertically offline.
+37. **OCR — Image to Text** — Extract editable text from screenshots, scans, and photos offline using client-side Tesseract OCR.
+38. **EXIF Viewer & Metadata Remover** — Inspect camera EXIF tags inside JPEG photos and strip hidden metadata for privacy before sharing.
+39. **SVG Optimizer & Minifier** — Strip comments, editor metadata, and redundant whitespace from SVG icons cleanly in-browser.
+40. **ICO & Favicon Pack Generator** — Generate multi-resolution favicon.ico files and 16px, 32px, 48px, and 180px PNG icons locally.
 
-## Visual (43)
+## Visual (21)
 
 1. **HEX / RGB / HSL / OKLCH Color Converter** — Convert colors seamlessly between HEX, RGB, HSL, and modern CSS OKLCH with live swatch preview and sliders.
 2. **WCAG Color Contrast Checker** — Verify foreground and background color pairs against WCAG 2.1 AA and AAA accessibility contrast standards.
 3. **CSS Gradient Generator** — Design multi-stop linear, radial, and conic CSS gradients with live angle and stop controls.
-4. **Liquid Glass / Glassmorphism Generator** — Craft frosted Liquid Glass CSS cards with live backdrop blur, saturation, fill opacity, border highlight, and radius controls.
+4. **Glassmorphism Generator** — Craft frosted glassmorphism CSS cards with live backdrop blur, saturation, fill opacity, border highlight, and radius controls.
 5. **CSS Box-Shadow Generator** — Tune X/Y offsets, blur, spread, color, opacity, and inset shadows visually with one-click CSS export.
 6. **HEX to RGB Color Converter** — HEX to RGB Color Converter with real-time preview and one-click CSS export.
 7. **RGB to HEX Color Converter** — RGB to HEX Color Converter with real-time preview and one-click CSS export.
 8. **HEX to HSL Color Converter** — HEX to HSL Color Converter with real-time preview and one-click CSS export.
 9. **RGB to OKLCH Color Converter** — RGB to OKLCH Color Converter with real-time preview and one-click CSS export.
-10. **Modern CSS OKLCH Color Picker** — Modern CSS OKLCH Color Picker with real-time preview and one-click CSS export.
-11. **Emerald Green Color Inspector** — Emerald Green Color Inspector with real-time preview and one-click CSS export.
-12. **Slate Dark Surface HEX Converter** — Slate Dark Surface HEX Converter with real-time preview and one-click CSS export.
-13. **Amber Accent Color Converter** — Amber Accent Color Converter with real-time preview and one-click CSS export.
-14. **Rose Accent Color Converter** — Rose Accent Color Converter with real-time preview and one-click CSS export.
-15. **WCAG AA Body Text Contrast Checker** — WCAG AA Body Text Contrast Checker with real-time preview and one-click CSS export.
-16. **WCAG AAA High Contrast Checker** — WCAG AAA High Contrast Checker with real-time preview and one-click CSS export.
-17. **Light Mode Text Contrast Checker** — Light Mode Text Contrast Checker with real-time preview and one-click CSS export.
-18. **Button Foreground Contrast Auditor** — Button Foreground Contrast Auditor with real-time preview and one-click CSS export.
-19. **CSS Linear Gradient Maker** — CSS Linear Gradient Maker with real-time preview and one-click CSS export.
-20. **CSS Radial Gradient Maker** — CSS Radial Gradient Maker with real-time preview and one-click CSS export.
-21. **CSS Conic Gradient Maker** — CSS Conic Gradient Maker with real-time preview and one-click CSS export.
-22. **Aurora Mesh Gradient Builder** — Aurora Mesh Gradient Builder with real-time preview and one-click CSS export.
-23. **Glass Button Gradient Designer** — Glass Button Gradient Designer with real-time preview and one-click CSS export.
-24. **Frosted Navbar Glass CSS Maker** — Frosted Navbar Glass CSS Maker with real-time preview and one-click CSS export.
-25. **Dark Mode Glass Card Generator** — Dark Mode Glass Card Generator with real-time preview and one-click CSS export.
-26. **Light Mode Glass Surface Generator** — Light Mode Glass Surface Generator with real-time preview and one-click CSS export.
-27. **Subtle UI Card Shadow Generator** — Subtle UI Card Shadow Generator with real-time preview and one-click CSS export.
-28. **Neon Glow Box-Shadow Generator** — Neon Glow Box-Shadow Generator with real-time preview and one-click CSS export.
-29. **Inset Neumorphic Shadow Generator** — Inset Neumorphic Shadow Generator with real-time preview and one-click CSS export.
-30. **CSS Border-Radius Generator** — CSS Border-Radius Generator with real-time preview and one-click CSS export.
-31. **4-Corner Asymmetric Radius Builder** — 4-Corner Asymmetric Radius Builder with real-time preview and one-click CSS export.
-32. **Squircle Card Border Radius Helper** — Squircle Card Border Radius Helper with real-time preview and one-click CSS export.
-33. **Fluid Typography clamp() Generator** — Fluid Typography clamp() Generator with real-time preview and one-click CSS export.
-34. **Responsive H1 Heading clamp() Calculator** — Responsive H1 Heading clamp() Calculator with real-time preview and one-click CSS export.
-35. **Responsive Body Font clamp() Calculator** — Responsive Body Font clamp() Calculator with real-time preview and one-click CSS export.
-36. **CSS Text-Shadow Generator** — CSS Text-Shadow Generator with real-time preview and one-click CSS export.
-37. **Neon Glow Text-Shadow Designer** — Neon Glow Text-Shadow Designer with real-time preview and one-click CSS export.
-38. **CSS Filter Playground (Blur/Contrast/Hue)** — CSS Filter Playground (Blur/Contrast/Hue) with real-time preview and one-click CSS export.
-39. **Grayscale & Vintage CSS Filter Tester** — Grayscale & Vintage CSS Filter Tester with real-time preview and one-click CSS export.
-40. **Hue-Rotate & Saturate Filter Maker** — Hue-Rotate & Saturate Filter Maker with real-time preview and one-click CSS export.
-41. **Aspect Ratio Calculator (16:9 / 4:3 / CSS)** — Aspect Ratio Calculator (16:9 / 4:3 / CSS) with real-time preview and one-click CSS export.
-42. **16:9 Video Aspect Ratio Checker** — 16:9 Video Aspect Ratio Checker with real-time preview and one-click CSS export.
-43. **CSS aspect-ratio Property Helper** — CSS aspect-ratio Property Helper with real-time preview and one-click CSS export.
+10. **CSS Border-Radius Generator** — CSS Border-Radius Generator with real-time preview and one-click CSS export.
+11. **Fluid Typography clamp() Generator** — Fluid Typography clamp() Generator with real-time preview and one-click CSS export.
+12. **CSS Text-Shadow Generator** — CSS Text-Shadow Generator with real-time preview and one-click CSS export.
+13. **CSS Filter Playground (Blur/Contrast/Hue)** — CSS Filter Playground (Blur/Contrast/Hue) with real-time preview and one-click CSS export.
+14. **Aspect Ratio Calculator (16:9 / 4:3 / CSS)** — Aspect Ratio Calculator (16:9 / 4:3 / CSS) with real-time preview and one-click CSS export.
+15. **Colour Palette Generator** — Generate harmonious Complementary, Analogous, Triadic, Tetradic, and Monochromatic palettes.
+16. **Colour Palette from Image** — Extract dominant colour swatches from any uploaded photo locally using an HTML5 Canvas.
+17. **CSS Grid & Flexbox Generator** — Interactively configure CSS Grid columns or Flexbox alignment with live preview and copyable CSS.
+18. **Clip-Path & Keyframe Generator** — Pick polygon clip-path shapes and @keyframes motion presets with instant CSS export.
+19. **SVG Blob & Wave Generator** — Create organic SVG blobs and layered section waves with randomization and one-click SVG download.
+20. **Tailwind Colour Shade Generator** — Generate a full 50–950 Tailwind CSS tint and shade scale from any brand HEX colour.
+21. **Colour-Blindness Simulator** — Preview how colours appear under Protanopia, Deuteranopia, Tritanopia, and Achromatopsia.
 
-## Date & Everyday (32)
+## Date & Everyday (23)
 
 1. **Password Generator** — Generate cryptographically secure passwords with custom length, character sets, entropy bits, and strength rating.
 2. **Age Calculator** — Calculate exact age in years, months, days, total weeks, total hours, and days until your next birthday.
 3. **Date Difference Calculator** — Find total days, weeks, business weekdays, and weekend days between any two calendar dates.
 4. **World Clock** — Track live local time, UTC offsets, and dates across global cities and timezones in real time.
-5. **Pomodoro Focus Timer** — Stay focused with a Liquid Glass 25/5/15 Pomodoro timer, progress ring, and completed session tracking.
-6. **IST / India Live Clock** — IST / India Live Clock running 100% locally in your browser.
-7. **US Eastern (New York) Live Clock** — US Eastern (New York) Live Clock running 100% locally in your browser.
-8. **US Pacific (San Francisco) Live Clock** — US Pacific (San Francisco) Live Clock running 100% locally in your browser.
-9. **London (GMT/BST) Live Clock** — London (GMT/BST) Live Clock running 100% locally in your browser.
-10. **UTC Coordinated Universal Clock** — UTC Coordinated Universal Clock running 100% locally in your browser.
-11. **Tokyo (JST) Live Clock** — Tokyo (JST) Live Clock running 100% locally in your browser.
-12. **Working & Business Days Calculator** — Working & Business Days Calculator running 100% locally in your browser.
-13. **Project Sprint Days Counter** — Project Sprint Days Counter running 100% locally in your browser.
-14. **Add Days to Date Calculator** — Add Days to Date Calculator running 100% locally in your browser.
-15. **Subtract Days from Date Calculator** — Subtract Days from Date Calculator running 100% locally in your browser.
-16. **Add Weeks to Date Calculator** — Add Weeks to Date Calculator running 100% locally in your browser.
-17. **Add Months to Date Calculator** — Add Months to Date Calculator running 100% locally in your browser.
-18. **Exact DOB & Birthday Countdown** — Exact DOB & Birthday Countdown running 100% locally in your browser.
-19. **Deep Work 50/10 Pomodoro Timer** — Deep Work 50/10 Pomodoro Timer running 100% locally in your browser.
-20. **Countdown Timer** — Countdown Timer running 100% locally in your browser.
-21. **5-Minute Quick Break Timer** — 5-Minute Quick Break Timer running 100% locally in your browser.
-22. **15-Minute Standup Countdown Timer** — 15-Minute Standup Countdown Timer running 100% locally in your browser.
-23. **Online Lap Stopwatch** — Online Lap Stopwatch running 100% locally in your browser.
-24. **Strong 24-Char Password Generator** — Strong 24-Char Password Generator running 100% locally in your browser.
-25. **Numeric PIN Code Generator** — Numeric PIN Code Generator running 100% locally in your browser.
-26. **Memorable Passphrase Generator** — Memorable Passphrase Generator running 100% locally in your browser.
-27. **Dice Roller (2d6)** — Dice Roller (2d6) running 100% locally in your browser.
-28. **Coin Flipper (Heads / Tails)** — Coin Flipper (Heads / Tails) running 100% locally in your browser.
-29. **Random Number Generator (RNG)** — Random Number Generator (RNG) running 100% locally in your browser.
-30. **Random Name / Raffle Picker** — Random Name / Raffle Picker running 100% locally in your browser.
-31. **Random Team Splitter** — Random Team Splitter running 100% locally in your browser.
-32. **Yes / No Quick Decision Flipper** — Yes / No Quick Decision Flipper running 100% locally in your browser.
+5. **Pomodoro & Countdown Timer** — Focus timer with instant presets for Classic 25/5, Deep Work 50/10, 15m Standup, and 5m Quick Break.
+6. **Working & Business Days Calculator** — Working & Business Days Calculator running 100% locally in your browser.
+7. **Project Sprint Days Counter** — Project Sprint Days Counter running 100% locally in your browser.
+8. **Add Days to Date Calculator** — Add Days to Date Calculator running 100% locally in your browser.
+9. **Subtract Days from Date Calculator** — Subtract Days from Date Calculator running 100% locally in your browser.
+10. **Add Weeks to Date Calculator** — Add Weeks to Date Calculator running 100% locally in your browser.
+11. **Add Months to Date Calculator** — Add Months to Date Calculator running 100% locally in your browser.
+12. **Exact DOB & Birthday Countdown** — Exact DOB & Birthday Countdown running 100% locally in your browser.
+13. **Online Lap Stopwatch** — Online Lap Stopwatch running 100% locally in your browser.
+14. **Numeric PIN Code Generator** — Numeric PIN Code Generator running 100% locally in your browser.
+15. **Memorable Passphrase Generator** — Memorable Passphrase Generator running 100% locally in your browser.
+16. **Randomizer (RNG, Dice, Coin & Yes/No)** — All-in-one client-side randomizer: random number range, 2d6 dice roller, coin flipper, Yes/No oracle, name picker, and team splitter.
+17. **Random Name / Raffle Picker** — Random Name / Raffle Picker running 100% locally in your browser.
+18. **Random Team Splitter** — Random Team Splitter running 100% locally in your browser.
+19. **Typing Speed Test (WPM & Accuracy)** — Measure your live words-per-minute (WPM) typing speed and character accuracy offline.
+20. **Week Number & Day-of-Week Finder** — Find the ISO 8601 week number, day of year, quarter, and weekday for any calendar date.
+21. **Leap Year Checker** — Check if any year is a leap year, inspect Gregorian divisibility rules, and see nearest leap years.
+22. **Spin the Wheel Decision Maker** — Add custom choices and spin a colorful interactive prize wheel to pick winners fairly.
+23. **Local Offline Notes & To-Do List** — Private scratchpad notes and daily to-do checklist automatically saved in browser localStorage.

@@ -604,7 +604,8 @@
     "seo": {
       "title": "Wi-Fi Network QR Code Generator – ForgeKit",
       "description": "Wi-Fi Network QR Code Generator with PNG and crisp vector SVG download."
-    }
+    },
+    "privacyBadge": true
   },
   {
     "id": "upi-payment-qr-generator",
@@ -630,7 +631,8 @@
     "seo": {
       "title": "UPI Payment QR Code Generator – ForgeKit",
       "description": "UPI Payment QR Code Generator with PNG and crisp vector SVG download."
-    }
+    },
+    "disclaimer": "verify"
   },
   {
     "id": "email-qr-generator",
@@ -837,6 +839,282 @@
     "seo": {
       "title": "PDF Splitter (By Page Range) – ForgeKit",
       "description": "PDF Splitter (By Page Range) 100% locally in your browser using client-side pdf-lib."
+    }
+  },
+  {
+    "id": "image-to-pdf",
+    "name": "Image to PDF Converter",
+    "slug": "image-to-pdf",
+    "category": "image-pdf",
+    "engine": "canvas-pdf",
+    "description": "Combine multiple JPG, PNG, or WebP images into a single A4 or fit-to-image PDF in your browser.",
+    "tags": [
+      "image",
+      "pdf",
+      "jpg to pdf",
+      "png to pdf",
+      "combine"
+    ],
+    "aliases": [
+      "jpg to pdf",
+      "png to pdf",
+      "photos to pdf"
+    ],
+    "icon": "FileText",
+    "popular": true,
+    "config": {
+      "mode": "image-to-pdf"
+    },
+    "seo": {
+      "title": "Image to PDF Converter – ForgeKit",
+      "description": "Combine multiple JPG, PNG, or WebP images into a single A4 or fit-to-image PDF in your browser. 100% private and free offline browser utility."
+    }
+  },
+  {
+    "id": "pdf-compressor",
+    "name": "PDF Compressor",
+    "slug": "pdf-compressor",
+    "category": "image-pdf",
+    "engine": "canvas-pdf",
+    "description": "Shrink PDF file size offline using lossless stream packing or adjustable JPEG page compression.",
+    "tags": [
+      "pdf",
+      "compress",
+      "reduce size",
+      "shrink"
+    ],
+    "aliases": [
+      "compress pdf",
+      "reduce pdf size"
+    ],
+    "icon": "FileText",
+    "popular": true,
+    "config": {
+      "mode": "pdf-compress",
+      "defaultQuality": 0.72
+    },
+    "seo": {
+      "title": "PDF Compressor – ForgeKit",
+      "description": "Shrink PDF file size offline using lossless stream packing or adjustable JPEG page compression. 100% private and free offline browser utility."
+    }
+  },
+  {
+    "id": "pdf-to-jpg",
+    "name": "PDF to JPG Converter",
+    "slug": "pdf-to-jpg",
+    "category": "image-pdf",
+    "engine": "canvas-pdf",
+    "description": "Render every page of a PDF document into downloadable high-resolution JPG images locally.",
+    "tags": [
+      "pdf",
+      "jpg",
+      "convert",
+      "render",
+      "images"
+    ],
+    "aliases": [
+      "pdf to image",
+      "pdf to png"
+    ],
+    "icon": "Image",
+    "popular": true,
+    "config": {
+      "mode": "pdf-to-jpg"
+    },
+    "seo": {
+      "title": "PDF to JPG Converter – ForgeKit",
+      "description": "Render every page of a PDF document into downloadable high-resolution JPG images locally. 100% private and free offline browser utility."
+    }
+  },
+  {
+    "id": "pdf-page-manager",
+    "name": "PDF Page Manager & Watermark",
+    "slug": "pdf-page-manager",
+    "category": "image-pdf",
+    "engine": "canvas-pdf",
+    "description": "Rotate, reorder, delete PDF pages, stamp text watermarks, and add page numbers 100% locally.",
+    "tags": [
+      "pdf",
+      "rotate",
+      "reorder",
+      "delete pages",
+      "watermark",
+      "page numbers"
+    ],
+    "aliases": [
+      "rotate pdf",
+      "watermark pdf",
+      "organize pdf"
+    ],
+    "icon": "FileText",
+    "config": {
+      "mode": "pdf-page-manager"
+    },
+    "seo": {
+      "title": "PDF Page Manager & Watermark – ForgeKit",
+      "description": "Rotate, reorder, delete PDF pages, stamp text watermarks, and add page numbers 100% locally. 100% private and free offline browser utility."
+    }
+  },
+  {
+    "id": "image-cropper",
+    "name": "Image Cropper",
+    "slug": "image-cropper",
+    "category": "image-pdf",
+    "engine": "canvas-pdf",
+    "description": "Crop PNG, JPG, and WebP images with custom coordinates or 1:1, 16:9, and 4:3 aspect presets.",
+    "tags": [
+      "image",
+      "crop",
+      "cut",
+      "trim",
+      "aspect ratio"
+    ],
+    "aliases": [
+      "crop image",
+      "photo cropper"
+    ],
+    "icon": "Crop",
+    "config": {
+      "mode": "image-crop"
+    },
+    "seo": {
+      "title": "Image Cropper – ForgeKit",
+      "description": "Crop PNG, JPG, and WebP images with custom coordinates or 1:1, 16:9, and 4:3 aspect presets. 100% private and free offline browser utility."
+    }
+  },
+  {
+    "id": "image-rotate-flip",
+    "name": "Image Rotate & Flip",
+    "slug": "image-rotate-flip",
+    "category": "image-pdf",
+    "engine": "canvas-pdf",
+    "description": "Rotate photos by 90 or 180 degrees and flip horizontally or vertically offline.",
+    "tags": [
+      "image",
+      "rotate",
+      "flip",
+      "mirror"
+    ],
+    "aliases": [
+      "rotate image",
+      "flip image",
+      "mirror photo"
+    ],
+    "icon": "RotateCw",
+    "config": {
+      "mode": "image-rotate-flip"
+    },
+    "seo": {
+      "title": "Image Rotate & Flip – ForgeKit",
+      "description": "Rotate photos by 90 or 180 degrees and flip horizontally or vertically offline. 100% private and free offline browser utility."
+    }
+  },
+  {
+    "id": "image-ocr-text",
+    "name": "OCR — Image to Text",
+    "slug": "image-ocr-text",
+    "category": "image-pdf",
+    "engine": "canvas-pdf",
+    "description": "Extract editable text from screenshots, scans, and photos offline using client-side Tesseract OCR.",
+    "tags": [
+      "ocr",
+      "image to text",
+      "tesseract",
+      "scan",
+      "extract text"
+    ],
+    "aliases": [
+      "extract text from image",
+      "photo to text"
+    ],
+    "icon": "ScanText",
+    "popular": true,
+    "config": {
+      "mode": "image-ocr"
+    },
+    "seo": {
+      "title": "OCR — Image to Text – ForgeKit",
+      "description": "Extract editable text from screenshots, scans, and photos offline using client-side Tesseract OCR. 100% private and free offline browser utility."
+    }
+  },
+  {
+    "id": "exif-viewer-remover",
+    "name": "EXIF Viewer & Metadata Remover",
+    "slug": "exif-viewer-remover",
+    "category": "image-pdf",
+    "engine": "canvas-pdf",
+    "description": "Inspect camera EXIF tags inside JPEG photos and strip hidden metadata for privacy before sharing.",
+    "tags": [
+      "exif",
+      "metadata",
+      "privacy",
+      "strip exif",
+      "photo tags"
+    ],
+    "aliases": [
+      "remove exif",
+      "exif cleaner"
+    ],
+    "icon": "ShieldCheck",
+    "config": {
+      "mode": "exif-viewer-stripper"
+    },
+    "seo": {
+      "title": "EXIF Viewer & Metadata Remover – ForgeKit",
+      "description": "Inspect camera EXIF tags inside JPEG photos and strip hidden metadata for privacy before sharing. 100% private and free offline browser utility."
+    }
+  },
+  {
+    "id": "svg-optimizer",
+    "name": "SVG Optimizer & Minifier",
+    "slug": "svg-optimizer",
+    "category": "image-pdf",
+    "engine": "canvas-pdf",
+    "description": "Strip comments, editor metadata, and redundant whitespace from SVG icons cleanly in-browser.",
+    "tags": [
+      "svg",
+      "optimize",
+      "minify",
+      "clean",
+      "vector"
+    ],
+    "aliases": [
+      "minify svg",
+      "svgo"
+    ],
+    "icon": "Sparkles",
+    "config": {
+      "mode": "svg-optimizer"
+    },
+    "seo": {
+      "title": "SVG Optimizer & Minifier – ForgeKit",
+      "description": "Strip comments, editor metadata, and redundant whitespace from SVG icons cleanly in-browser. 100% private and free offline browser utility."
+    }
+  },
+  {
+    "id": "favicon-pack-generator",
+    "name": "ICO & Favicon Pack Generator",
+    "slug": "favicon-pack-generator",
+    "category": "image-pdf",
+    "engine": "canvas-pdf",
+    "description": "Generate multi-resolution favicon.ico files and 16px, 32px, 48px, and 180px PNG icons locally.",
+    "tags": [
+      "favicon",
+      "ico",
+      "app icon",
+      "apple touch icon"
+    ],
+    "aliases": [
+      "png to ico",
+      "favicon maker"
+    ],
+    "icon": "Sparkles",
+    "config": {
+      "mode": "favicon-pack"
+    },
+    "seo": {
+      "title": "ICO & Favicon Pack Generator – ForgeKit",
+      "description": "Generate multi-resolution favicon.ico files and 16px, 32px, 48px, and 180px PNG icons locally. 100% private and free offline browser utility."
     }
   }
 ]

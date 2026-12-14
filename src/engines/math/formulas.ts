@@ -22,6 +22,7 @@ export interface FormulaFieldConfig {
   step?: number;
   suffix?: string;
   prefix?: string;
+  placeholder?: string;
   options?: FormulaFieldOption[];
 }
 
@@ -450,7 +451,7 @@ export function calculateCompoundInterest(
 
 export function calculateGst(inputs: FormulaInputs, currencySymbol = '₹'): FormulaResult {
   const amount = Math.max(0, toNumber(inputs.amount, 1000));
-  const gstRate = Math.max(0, toNumber(inputs.gstRate, 18));
+  const gstRate = Math.max(0, toNumber(inputs.gstRate, 0));
   const mode = String(inputs.mode ?? 'add');
 
   let netAmount = 0;

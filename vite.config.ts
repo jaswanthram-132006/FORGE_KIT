@@ -1,7 +1,27 @@
 import { defineConfig } from 'vite';
 import react from '@vitejs/plugin-react';
 import { VitePWA } from 'vite-plugin-pwa';
+import fs from 'node:fs';
 import path from 'node:path';
+
+function getLiveToolCount(): number {
+  const registryDir = path.resolve(__dirname, './src/registry');
+  const files = [
+    'converters.json',
+    'calculators.json',
+    'text.json',
+    'developer.json',
+    'image-pdf.json',
+    'visual.json',
+    'date-everyday.json'
+  ];
+  return files.reduce((sum, file) => {
+    const items = JSON.parse(fs.readFileSync(path.join(registryDir, file), 'utf8'));
+    return sum + (Array.isArray(items) ? items.length : 0);
+  }, 0);
+}
+
+const LIVE_TOOL_COUNT = getLiveToolCount();
 
 export default defineConfig({
   plugins: [
@@ -10,9 +30,9 @@ export default defineConfig({
       registerType: 'autoUpdate',
       includeAssets: ['favicon.svg', 'robots.txt'],
       manifest: {
-        name: 'ForgeKit — Browser Utility Workspace',
+        name: `ForgeKit — ${LIVE_TOOL_COUNT} Browser Utilities`,
         short_name: 'ForgeKit',
-        description: 'Free utility tools forged in your browser.',
+        description: `${LIVE_TOOL_COUNT} free utility tools forged in your browser.`,
         theme_color: '#0b1020',
         background_color: '#0b1020',
         display: 'standalone',
